@@ -26,6 +26,7 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isWakingUp, setIsWakingUp] = useState(false);
   const [sessionId, setSessionId] = useState(() => "session_" + Math.random().toString(36).substring(2, 10));
   const [messages, setMessages] = useState<{ role: string; content: string }[]>([
     {
@@ -68,9 +69,9 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
     };
   }, []);
 
-  // Ping consultant backend in background to mitigate cold start
+  // Ping consultant backend health endpoint in background to mitigate cold start
   useEffect(() => {
-    fetch(aiConsultantUrl).catch(() => {});
+    fetch(`${aiConsultantUrl}/health`).catch(() => {});
   }, [aiConsultantUrl]);
 
   // নতুন মেসেজ এলে অটো-স্ক্রল করে নিচে চলে যাবে
@@ -121,12 +122,21 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
     // Add empty assistant message to UI that we will stream text into
     setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
     setIsLoading(true);
+    setIsWakingUp(false);
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
     const controller = new AbortController();
     abortControllerRef.current = controller;
+
+    let timedOut = false;
+    let receivedContent = false;
+    const wakeTimer = setTimeout(() => setIsWakingUp(true), 5000);
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 35000);
 
     try {
       const response = await fetch(`${aiConsultantUrl}/api/chat/stream`, {
@@ -136,8 +146,12 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
         signal: controller.signal,
       });
 
+      clearTimeout(wakeTimer);
+      clearTimeout(timeoutId);
+      setIsWakingUp(false);
+
       if (!response.ok) {
-        throw new Error("Network response was not ok");
+        throw new Error(`Network response was not ok (${response.status})`);
       }
 
       setIsLoading(false); // Stop bounce loader once stream starts
@@ -170,6 +184,7 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
                   try {
                     const data = JSON.parse(jsonStr);
                     if (data.content) {
+                      receivedContent = true;
                       setMessages((prev) => {
                         const lastIndex = prev.length - 1;
                         return prev.map((msg, i) =>
@@ -195,6 +210,7 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
             try {
               const data = JSON.parse(jsonStr);
               if (data.content) {
+                receivedContent = true;
                 setMessages((prev) => {
                   const lastIndex = prev.length - 1;
                   return prev.map((msg, i) =>
@@ -210,25 +226,35 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
           }
         }
       }
+
+      if (!receivedContent) {
+        throw new Error("Empty response from AI Consultant");
+      }
     } catch (err: unknown) {
-      if (err instanceof Error && err.name === "AbortError") {
+      clearTimeout(wakeTimer);
+      clearTimeout(timeoutId);
+      setIsWakingUp(false);
+
+      if (err instanceof Error && err.name === "AbortError" && !timedOut) {
         return; // User reset session or dispatched new message, quiet cancel
       }
 
       setIsLoading(false);
       const isBangla = /[\u0980-\u09FF]/.test(userMessage);
       const errorText = isBangla
-        ? "সার্ভার এরর! দয়া করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা সরাসরি আমাদের সাথে যোগাযোগ করুন: contact@zenivixon.com"
-        : "Unable to connect to the consultant service right now. Please try again shortly or contact us directly at contact@zenivixon.com.";
+        ? timedOut
+          ? "সার্ভার চালু হতে একটু সময় নিচ্ছে। দয়া করে কয়েক সেকেন্ড পর আবার মেসেজ দিন।"
+          : "সার্ভার এরর! দয়া করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা সরাসরি আমাদের সাথে যোগাযোগ করুন: contact@zenivixon.com"
+        : timedOut
+          ? "The AI server is waking up and took too long to respond. Please send your message again in a few seconds."
+          : "Unable to connect to the consultant service right now. Please try again shortly or contact us directly at contact@zenivixon.com.";
 
       setMessages((prev) => {
-        const newMessages = [...prev];
-        if (newMessages.length > 0 && newMessages[newMessages.length - 1].role === "assistant" && !newMessages[newMessages.length - 1].content) {
-          newMessages[newMessages.length - 1].content = errorText;
-        } else {
-          newMessages.push({ role: "assistant", content: errorText });
+        const lastIndex = prev.length - 1;
+        if (lastIndex >= 0 && prev[lastIndex].role === "assistant" && !prev[lastIndex].content) {
+          return prev.map((msg, i) => (i === lastIndex ? { ...msg, content: errorText } : msg));
         }
-        return newMessages;
+        return [...prev, { role: "assistant", content: errorText }];
       });
     }
   };
@@ -322,25 +348,30 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
 
               {/* Messages Area with smooth overscroll-contain */}
               <div className="flex-1 p-3 sm:p-3.5 overflow-y-auto overscroll-contain bg-gradient-to-b from-slate-950 via-slate-900/95 to-slate-950 flex flex-col gap-3 scroll-smooth">
-                {messages.map((msg, idx) => (
-                  <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"} transition-all duration-200`}>
-                    <div
-                      className={`max-w-[88%] sm:max-w-[85%] p-3 sm:p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-wrap shadow-md ${
-                        msg.role === "user"
-                          ? "bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white rounded-br-none shadow-blue-500/25 border border-blue-400/20"
-                          : "bg-slate-900/90 text-slate-100 border border-white/10 rounded-bl-none shadow-black/40 backdrop-blur-md"
-                      }`}
-                    >
-                      {msg.content}
+                {messages.map((msg, idx) =>
+                  msg.role === "assistant" && !msg.content ? null : (
+                    <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"} transition-all duration-200`}>
+                      <div
+                        className={`max-w-[88%] sm:max-w-[85%] p-3 sm:p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-wrap shadow-md ${
+                          msg.role === "user"
+                            ? "bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white rounded-br-none shadow-blue-500/25 border border-blue-400/20"
+                            : "bg-slate-900/90 text-slate-100 border border-white/10 rounded-bl-none shadow-black/40 backdrop-blur-md"
+                        }`}
+                      >
+                        {msg.content}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                )}
                 {isLoading && (
                   <div className="flex justify-start">
                     <div className="bg-slate-900/90 border border-white/10 p-3 rounded-2xl rounded-bl-none shadow-sm flex gap-2 items-center">
                       <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" />
                       <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }} />
                       <div className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }} />
+                      {isWakingUp && (
+                        <span className="text-[11px] text-slate-400 ml-1.5">Waking up AI server...</span>
+                      )}
                     </div>
                   </div>
                 )}
