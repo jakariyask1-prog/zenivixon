@@ -240,9 +240,14 @@ export function InteractiveAgentSimulator() {
     if (!el) return;
 
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      setIsInViewport(true);
-      triggerSimulation(1000);
-      return;
+      const fallbackTimer = setTimeout(() => {
+        setIsInViewport(true);
+        triggerSimulation(1000);
+      }, 0);
+      return () => {
+        clearTimeout(fallbackTimer);
+        clearAllTimers();
+      };
     }
 
     const observer = new IntersectionObserver(

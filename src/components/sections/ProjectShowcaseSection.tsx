@@ -13,16 +13,24 @@ export function ProjectShowcaseSection() {
   const [activeVideo, setActiveVideo] = useState<{ title: string; url: string; image?: string } | null>(null);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
-  useEffect(() => {
-    setIsVideoLoaded(false);
-  }, [activeVideo]);
   const [inlinePlaying, setInlinePlaying] = useState<{ [slug: string]: boolean }>({});
+
+  const openVideo = (video: { title: string; url: string; image?: string }) => {
+    setIsVideoLoaded(false);
+    setActiveVideo(video);
+  };
+
+  const closeVideo = () => {
+    setIsVideoLoaded(false);
+    setActiveVideo(null);
+  };
 
   useEffect(() => {
     if (!activeVideo) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveVideo(null);
+        setIsVideoLoaded(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -101,7 +109,7 @@ export function ProjectShowcaseSection() {
                       )}
                       <div className="absolute top-2 right-2 flex items-center gap-1.5 z-20">
                         <button
-                          onClick={() => setActiveVideo({ title: project.title, url: project.videoUrl!, image: project.image })}
+                          onClick={() => openVideo({ title: project.title, url: project.videoUrl!, image: project.image })}
                           className="p-1.5 rounded-lg bg-black/70 hover:bg-black/90 text-white text-xs backdrop-blur-sm cursor-pointer"
                           title="Fullscreen Modal"
                         >
@@ -135,7 +143,7 @@ export function ProjectShowcaseSection() {
                             <span>Play Live Here</span>
                           </button>
                           <button
-                            onClick={() => setActiveVideo({ title: project.title, url: project.videoUrl!, image: project.image })}
+                            onClick={() => openVideo({ title: project.title, url: project.videoUrl!, image: project.image })}
                             className="px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg hover:bg-white dark:hover:bg-slate-800 transition-all transform hover:scale-105 cursor-pointer"
                             title="Open in Popup Modal"
                           >
@@ -239,7 +247,7 @@ export function ProjectShowcaseSection() {
         {activeVideo && (
           <div
             className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-            onClick={() => setActiveVideo(null)}
+            onClick={() => closeVideo()}
             role="dialog"
             aria-modal="true"
             aria-label={`Demo: ${activeVideo.title}`}
@@ -256,7 +264,7 @@ export function ProjectShowcaseSection() {
                   </h4>
                 </div>
                 <button
-                  onClick={() => setActiveVideo(null)}
+                  onClick={() => closeVideo()}
                   aria-label="Close video demo"
                   className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer"
                 >
@@ -332,7 +340,7 @@ export function ProjectShowcaseSection() {
               </div>
 
               <div className="flex justify-end pt-2">
-                <Button variant="secondary" size="sm" onClick={() => setActiveVideo(null)}>
+                <Button variant="secondary" size="sm" onClick={() => closeVideo()}>
                   Close Preview
                 </Button>
               </div>

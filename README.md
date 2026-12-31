@@ -10,7 +10,7 @@
 
 | Layer | Technology |
 |---|---|
-| **Framework** | Next.js 16.3 (App Router, Turbopack) |
+| **Framework** | Next.js 16.5 (App Router, Turbopack) |
 | **Runtime / Language** | React 19, TypeScript 5 |
 | **Styling** | Tailwind CSS v4 |
 | **Typography** | Plus Jakarta Sans (Headings & UI) + Inter (Body Copy) |

@@ -21,13 +21,23 @@ export function ProjectsCatalog() {
   const [activeVideo, setActiveVideo] = useState<{ title: string; url: string; image?: string } | null>(null);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
-  useEffect(() => {
+  const openVideo = (video: { title: string; url: string; image?: string }) => {
     setIsVideoLoaded(false);
+    setActiveVideo(video);
+  };
+
+  const closeVideo = () => {
+    setIsVideoLoaded(false);
+    setActiveVideo(null);
+  };
+
+  useEffect(() => {
     if (!activeVideo) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveVideo(null);
+        setIsVideoLoaded(false);
       }
     };
 
@@ -149,7 +159,7 @@ export function ProjectsCatalog() {
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        setActiveVideo({ title: project.title, url: project.videoUrl!, image: project.image });
+                        openVideo({ title: project.title, url: project.videoUrl!, image: project.image });
                       }}
                       className="pointer-events-auto px-2.5 py-1 rounded-full bg-blue-600/90 hover:bg-blue-600 text-white backdrop-blur-md border border-blue-400/30 text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-md shadow-blue-600/30 transition-transform active:scale-95 cursor-pointer"
                       title="Watch live system demonstration"
@@ -166,7 +176,7 @@ export function ProjectsCatalog() {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        setActiveVideo({ title: project.title, url: project.videoUrl!, image: project.image });
+                        openVideo({ title: project.title, url: project.videoUrl!, image: project.image });
                       }}
                       className="px-4 py-2 rounded-xl bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-2xl hover:scale-105 transition-transform cursor-pointer"
                     >
@@ -241,7 +251,7 @@ export function ProjectsCatalog() {
 
               {project.videoUrl && (
                 <button
-                  onClick={() => setActiveVideo({ title: project.title, url: project.videoUrl!, image: project.image })}
+                  onClick={() => openVideo({ title: project.title, url: project.videoUrl!, image: project.image })}
                   className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors cursor-pointer shrink-0"
                   title="Watch Video Demonstration"
                 >
@@ -258,7 +268,7 @@ export function ProjectsCatalog() {
       {activeVideo && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200"
-          onClick={() => setActiveVideo(null)}
+          onClick={() => closeVideo()}
         >
           <div
             className="relative w-full max-w-4xl max-h-[94vh] flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-6 space-y-4 overflow-hidden"
@@ -272,7 +282,7 @@ export function ProjectsCatalog() {
                 </h4>
               </div>
               <button
-                onClick={() => setActiveVideo(null)}
+                onClick={() => closeVideo()}
                 aria-label="Close video demo"
                 className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer shrink-0"
               >
@@ -348,7 +358,7 @@ export function ProjectsCatalog() {
 
             <div className="flex justify-end pt-2">
               <button
-                onClick={() => setActiveVideo(null)}
+                onClick={() => closeVideo()}
                 className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 Close Preview
