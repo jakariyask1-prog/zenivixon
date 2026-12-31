@@ -9,6 +9,16 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ProjectDownload {
+  label: string;
+  url: string;
+  description?: string;
+  fileSize?: string;
+  checksum?: string;
+  badge?: string;
+  primary?: boolean;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -28,4 +38,5 @@ export interface Project {
   downloadUrl?: string;
   downloadLabel?: string;
   downloadChecksum?: string;
+  downloads?: ProjectDownload[];
 }

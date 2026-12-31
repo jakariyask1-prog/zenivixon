@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { CheckCircle2, ArrowLeft, ArrowRight, ArrowUpRight, Layers, Cpu, ShieldCheck, PlayCircle, Download } from "lucide-react";
 import { getYoutubeEmbedUrl } from "@/lib/utils";
+import type { ProjectDownload } from "@/types/project";
 
 interface Props {
   params: Promise<{
@@ -42,6 +43,22 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!project) {
     notFound();
   }
+
+  const downloadItems: ProjectDownload[] =
+    project.downloads && project.downloads.length > 0
+      ? project.downloads
+      : project.downloadUrl
+        ? [
+            {
+              label: project.downloadLabel || "Download Software (.exe)",
+              url: project.downloadUrl,
+              checksum: project.downloadChecksum,
+              primary: true,
+            },
+          ]
+        : [];
+
+  const checksumItems = downloadItems.filter((item) => Boolean(item.checksum));
 
   return (
     <>
@@ -108,34 +125,73 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
 
         {/* Software Download Banner (if available) */}
-        {project.downloadUrl && (
-          <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-xl shadow-blue-600/10 flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/20">
-            <div className="space-y-2 text-center sm:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-                <ShieldCheck className="w-4 h-4 text-emerald-300" />
-                <span>Verified Release &bull; Windows .exe</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold font-heading">
-                Download {project.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-blue-100 max-w-xl leading-relaxed">
-                Download the standalone Windows setup package and run {project.title} directly on your machine.
-              </p>
-              {project.downloadChecksum && (
-                <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-blue-200/90 font-mono">
-                  <span className="font-semibold text-white/90">SHA-256:</span>
-                  <span className="select-all break-all opacity-90">{project.downloadChecksum}</span>
+        {downloadItems.length > 0 && (
+          <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-xl shadow-blue-600/10 border border-white/20 space-y-5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
+                  <ShieldCheck aria-hidden="true" className="w-4 h-4 text-emerald-300" />
+                  <span>Verified Release &bull; Windows .exe</span>
                 </div>
-              )}
+                <h3 className="text-xl sm:text-2xl font-bold font-heading">
+                  Download {project.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-blue-100 max-w-xl leading-relaxed mx-auto lg:mx-0">
+                  {downloadItems.length > 1
+                    ? `Choose the recommended Windows setup installer or the always-latest portable executable to run ${project.title} directly on your machine.`
+                    : `Download the standalone Windows setup package and run ${project.title} directly on your machine.`}
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 w-full lg:w-auto">
+                {downloadItems.map((item, idx) => {
+                  const isPrimary = item.primary ?? idx === 0;
+                  return (
+                    <a
+                      key={item.url}
+                      href={item.url}
+                      download
+                      className={
+                        isPrimary
+                          ? "inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-6 py-3.5 rounded-2xl bg-white text-blue-600 hover:bg-blue-50 font-bold text-sm shadow-lg hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                          : "inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm font-bold text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      }
+                    >
+                      <Download
+                        aria-hidden="true"
+                        className={
+                          isPrimary
+                            ? "w-5 h-5 text-blue-600 shrink-0 transition-transform group-hover:translate-y-0.5"
+                            : "w-5 h-5 text-white shrink-0 transition-transform group-hover:translate-y-0.5"
+                        }
+                      />
+                      <span>{item.label}</span>
+                      {item.fileSize && (
+                        <span className="opacity-80 font-medium text-xs">
+                          ({item.fileSize})
+                        </span>
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-            <a
-              href={project.downloadUrl}
-              download
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white text-blue-600 hover:bg-blue-50 font-bold text-sm sm:text-base shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer group"
-            >
-              <Download className="w-5 h-5 text-blue-600 transition-transform group-hover:translate-y-0.5" />
-              <span>{project.downloadLabel || "Download Software (.exe)"}</span>
-            </a>
+            {checksumItems.length > 0 && (
+              <div className="pt-4 mt-2 border-t border-white/15 space-y-1.5">
+                {checksumItems.map((item) => (
+                  <div
+                    key={`${item.url}-checksum`}
+                    className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[11px] text-blue-100/95 font-mono"
+                  >
+                    <span className="font-semibold text-white">
+                      {item.label} SHA-256:
+                    </span>
+                    <code className="select-all break-all opacity-95">
+                      {item.checksum}
+                    </code>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -239,31 +295,60 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {/* Software Download Sidebar Card */}
-            {project.downloadUrl && (
+            {downloadItems.length > 0 && (
               <div className="p-6 rounded-2xl bg-white dark:bg-[#0b1120] border-2 border-blue-500/40 dark:border-blue-500/50 shadow-md space-y-4 text-center">
                 <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
-                  <Download className="w-6 h-6 animate-bounce" />
+                  <Download aria-hidden="true" className="w-6 h-6 animate-bounce" />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-[#0F172A] dark:text-white font-heading">
-                    Official Software Setup
+                    {downloadItems.length > 1
+                      ? "Official Windows Downloads"
+                      : "Official Software Setup"}
                   </h4>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mt-1">
-                    Direct standalone executable installer for Windows (.exe).
+                    {downloadItems.length > 1
+                      ? "Direct setup installer (v3.2.2) or always-latest standalone Windows executable (.exe)."
+                      : "Direct standalone executable installer for Windows (.exe)."}
                   </p>
                 </div>
-                <a
-                  href={project.downloadUrl}
-                  download
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>{project.downloadLabel || "Download Setup"}</span>
-                </a>
-                {project.downloadChecksum && (
-                  <div className="pt-1 text-[10px] text-slate-500 dark:text-slate-400 font-mono text-left bg-slate-50 dark:bg-slate-900/60 p-2 rounded-lg border border-slate-200 dark:border-slate-800 break-all select-all">
-                    <span className="font-semibold block text-slate-700 dark:text-slate-300 mb-0.5">SHA-256 Checksum:</span>
-                    {project.downloadChecksum}
+                <div className="space-y-2.5">
+                  {downloadItems.map((item, idx) => {
+                    const isPrimary = item.primary ?? idx === 0;
+                    return (
+                      <a
+                        key={item.url}
+                        href={item.url}
+                        download
+                        className={
+                          isPrimary
+                            ? "w-full inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                            : "w-full inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-xs hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                        }
+                      >
+                        <Download aria-hidden="true" className="w-4 h-4 shrink-0" />
+                        <span>{item.label}</span>
+                        {item.fileSize && (
+                          <span className="opacity-80 font-medium text-[11px]">
+                            ({item.fileSize})
+                          </span>
+                        )}
+                      </a>
+                    );
+                  })}
+                </div>
+                {checksumItems.length > 0 && (
+                  <div className="pt-1 space-y-2 text-[10px] text-slate-500 dark:text-slate-400 font-mono text-left bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                    {checksumItems.map((item) => (
+                      <div key={`${item.url}-sidebar-checksum`}>
+                        <span className="font-semibold block text-slate-700 dark:text-slate-300 mb-0.5">
+                          {item.label} SHA-256:
+                        </span>
+                        <code className="break-all select-all">
+                          {item.checksum}
+                        </code>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>

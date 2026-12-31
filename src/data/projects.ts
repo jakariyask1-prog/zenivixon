@@ -46,12 +46,34 @@ export const PROJECTS_DATA: Project[] = [
       "Smart document publishing engine with native NotoSansBengali font embedding for flawless Bengali rendering",
       "Standalone Windows installer package (.exe) with Keyring credential encryption & auto-update support",
     ],
-    status: "Production Workstation v2.0 & Windows Release",
+    status: "Production Workstation v3.2.2 & Windows Release",
     downloadUrl:
-      "https://github.com/jakariyask1-prog/jakariya-ai-studio/releases/download/version2.0/Jakariya_AI_Studio_Setup_v2.0.0.exe",
-    downloadLabel: "Download Setup v2.0.0 (.exe)",
+      "https://github.com/jakariyask1-prog/jakariya-ai-studio-with-live-human-voice-releases/releases/download/v3.2.2/Jakariya_AI_Studio_Setup_v3.2.2.exe",
+    downloadLabel: "Download Setup v3.2.2 (.exe)",
     downloadChecksum:
-      "c242e1ddeb1f7e60e3cd2f262b349cdad4b475b0bd4004cbfbfa16f972d24a23",
+      "c0d271b6506452d9b7d1a59b9456a3e44d648579490e53b96ee7b7d05a4e94fc",
+    downloads: [
+      {
+        label: "Download Setup v3.2.2 (.exe)",
+        url: "https://github.com/jakariyask1-prog/jakariya-ai-studio-with-live-human-voice-releases/releases/download/v3.2.2/Jakariya_AI_Studio_Setup_v3.2.2.exe",
+        description: "Recommended Windows Setup Installer (v3.2.2)",
+        fileSize: "576 MB",
+        checksum:
+          "c0d271b6506452d9b7d1a59b9456a3e44d648579490e53b96ee7b7d05a4e94fc",
+        badge: "Recommended",
+        primary: true,
+      },
+      {
+        label: "Download Portable Latest (.exe)",
+        url: "https://github.com/jakariyask1-prog/jakariya-ai-studio-with-live-human-voice-releases/releases/latest/download/Jakariya.AI.Studio.exe",
+        description: "Standalone Executable (Always Latest Release)",
+        fileSize: "593 MB",
+        checksum:
+          "93c2ad0fd7323295152e2acf8cbffe05663372f59ac5ee9ebc0270c3654c35cd",
+        badge: "Always Latest",
+        primary: false,
+      },
+    ],
   },
   {
     slug: "zenivixon-web-platform",
