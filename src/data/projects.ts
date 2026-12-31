@@ -38,7 +38,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     featured: true,
     image: "/images/projects/jakariya-ai-studio.png",
-    videoUrl: "", // Paste your YouTube link here (e.g. "https://youtu.be/...")
+    videoUrl: "https://youtu.be/7X4GrZNyxSg",
     deliverables: [
       "Central ProviderRegistry managing 16 AI engines with automated health checks & dynamic failover",
       "Autonomous ReAct agent with 12 tools (code editor, terminal shell, Python REPL, web search, AST diagnostics)",
