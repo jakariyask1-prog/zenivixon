@@ -15,9 +15,9 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const solutionIcons: Record<string, React.ReactNode> = {
   "/solutions/ai-agents": <Bot className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-  "/solutions/ai-automation": <Cpu className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-  "/solutions/software-web-development": <Globe className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-  "/solutions/ai-integration": <Network className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+  "/solutions/ai-automation": <Cpu className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
+  "/solutions/software-web-development": <Globe className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />,
+  "/solutions/ai-integration": <Network className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
 };
 
 export function Navbar() {
@@ -224,7 +224,7 @@ export function Navbar() {
               WhatsApp
             </Button>
             <Button
-              variant="primary"
+              variant="glowing"
               size="sm"
               href="/start-a-project"
               icon={<ArrowRight className="w-4 h-4" />}
@@ -308,7 +308,7 @@ export function Navbar() {
               Chat on WhatsApp
             </Button>
             <Button
-              variant="primary"
+              variant="glowing"
               size="md"
               href="/start-a-project"
               onClick={closeMenu}

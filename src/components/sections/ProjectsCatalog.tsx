@@ -63,7 +63,7 @@ export function ProjectsCatalog() {
 
   return (
     <div className="space-y-8 sm:space-y-10 md:space-y-12">
-      {/* Segmented Luxury Category Filter Bar */}
+      {/* 🌟 Segmented Luxury Category Filter Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800/80 pb-5 sm:pb-6">
         <div
           className="w-full sm:w-auto min-w-0 max-w-full flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none no-scrollbar touch-pan-x"
@@ -102,12 +102,12 @@ export function ProjectsCatalog() {
 
         {/* Portfolio Live Counter */}
         <div className="text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center gap-2 shrink-0 self-start sm:self-auto">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
           <span>Showing {filteredProjects.length} Verified Deliveries</span>
         </div>
       </div>
 
-      {/* Ultra-Clean & Attractive Projects Grid */}
+      {/* 🌟 Ultra-Clean & Attractive Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 md:gap-8">
         {filteredProjects.length === 0 && (
           <div className="col-span-full text-center py-20 space-y-3">
@@ -130,7 +130,7 @@ export function ProjectsCatalog() {
             <div className="absolute top-0 inset-x-8 h-[2px] bg-gradient-to-r from-transparent via-blue-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-t-3xl" />
 
             <div className="space-y-4 flex-1 flex flex-col">
-              {/* Premium Thumbnail Showcase Card */}
+              {/* 🌟 Premium Thumbnail Showcase Card */}
               <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900/90 border border-slate-200/60 dark:border-slate-800/60 group/thumb shadow-xs">
                 <Link
                   href={`/projects/${project.slug}`}
@@ -164,7 +164,7 @@ export function ProjectsCatalog() {
                       className="pointer-events-auto px-2.5 py-1 rounded-full bg-blue-600/90 hover:bg-blue-600 text-white backdrop-blur-md border border-blue-400/30 text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-md shadow-blue-600/30 transition-transform active:scale-95 cursor-pointer"
                       title="Watch live system demonstration"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                       <span>Live Demo</span>
                     </button>
                   )}
@@ -264,7 +264,7 @@ export function ProjectsCatalog() {
         ))}
       </div>
 
-      {/* Ultra-Fast Instant Video Demonstration Modal */}
+      {/* 🌟 Ultra-Fast Instant Video Demonstration Modal */}
       {activeVideo && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200"
@@ -306,7 +306,7 @@ export function ProjectsCatalog() {
                   <div className="relative z-20 flex flex-col items-center gap-3 p-4 text-center">
                     <div className="relative">
                       <div className="w-12 h-12 rounded-full border-2 border-blue-500/20 border-t-blue-500 animate-spin" />
-                      <PlayCircle className="w-6 h-6 text-blue-400 absolute inset-0 m-auto" />
+                      <PlayCircle className="w-6 h-6 text-blue-400 absolute inset-0 m-auto animate-pulse" />
                     </div>
                     <div className="space-y-1">
                       <p className="text-xs sm:text-sm font-bold text-white font-heading tracking-wide">
@@ -341,7 +341,7 @@ export function ProjectsCatalog() {
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-white text-center p-8">
                   <div className="space-y-3">
-                    <PlayCircle className="w-12 h-12 text-blue-400 mx-auto" />
+                    <PlayCircle className="w-12 h-12 text-blue-400 mx-auto animate-pulse" />
                     <p className="text-sm font-semibold">Live System Demonstration</p>
                     <a
                       href={activeVideo.url}

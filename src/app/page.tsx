@@ -2,18 +2,30 @@ import React from "react";
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/sections/HeroSection";
 
-// Below-the-fold sections load asynchronously
+// High-performance dynamic code splitting: Below-the-fold sections load asynchronously
+const AgentSimulatorSection = dynamic(
+  () => import("@/components/sections/AgentSimulatorSection").then((m) => m.AgentSimulatorSection)
+);
 const WhatWeDoSection = dynamic(
   () => import("@/components/sections/WhatWeDoSection").then((m) => m.WhatWeDoSection)
+);
+const EngineeringStackSection = dynamic(
+  () => import("@/components/sections/EngineeringStackSection").then((m) => m.EngineeringStackSection)
+);
+const BeforeAfterComparisonSection = dynamic(
+  () => import("@/components/sections/BeforeAfterComparisonSection").then((m) => m.BeforeAfterComparisonSection)
+);
+const RoiCalculatorSection = dynamic(
+  () => import("@/components/sections/RoiCalculatorSection").then((m) => m.RoiCalculatorSection)
+);
+const HowWeWorkSection = dynamic(
+  () => import("@/components/sections/HowWeWorkSection").then((m) => m.HowWeWorkSection)
 );
 const ProjectShowcaseSection = dynamic(
   () => import("@/components/sections/ProjectShowcaseSection").then((m) => m.ProjectShowcaseSection)
 );
 const VideoShowcaseSection = dynamic(
   () => import("@/components/sections/VideoShowcaseSection").then((m) => m.VideoShowcaseSection)
-);
-const HowWeWorkSection = dynamic(
-  () => import("@/components/sections/HowWeWorkSection").then((m) => m.HowWeWorkSection)
 );
 const PilotSprintSection = dynamic(
   () => import("@/components/sections/PilotSprintSection").then((m) => m.PilotSprintSection)
@@ -28,37 +40,61 @@ const FinalCtaSection = dynamic(
 export default function HomePage() {
   return (
     <>
-      {/* 01. Hero */}
+      {/* 01. Hero Section (Immediate Above-the-fold Render) */}
       <HeroSection />
 
-      {/* 02. What We Do */}
+      {/* 02. 🤖 Interactive Live AI Agent Simulator */}
       <div className="section-lazy">
+        <AgentSimulatorSection />
+      </div>
+
+      {/* 03. What We Do */}
+      <div data-aos="fade-up" className="section-lazy">
         <WhatWeDoSection />
       </div>
 
-      {/* 03. Production Projects */}
+      {/* 04. ⚡ Core Architecture & Engineering Stack Ecosystem */}
       <div className="section-lazy">
-        <ProjectShowcaseSection />
+        <EngineeringStackSection />
       </div>
 
-      {/* 04. Live System Demonstrations */}
-      <div className="section-lazy">
-        <VideoShowcaseSection />
+      {/* 05. 🚀 Before vs After Workflow Transformation */}
+      <div data-aos="fade-up" className="section-lazy">
+        <BeforeAfterComparisonSection />
       </div>
 
-      {/* 05. How We Work */}
-      <div className="section-lazy">
+      {/* 06. 💰 Interactive ROI & Cost-Savings Calculator */}
+      <div data-aos="fade-up" className="section-lazy">
+        <RoiCalculatorSection />
+      </div>
+
+      {/* 07. How We Work */}
+      <div data-aos="fade-up" className="section-lazy">
         <HowWeWorkSection />
       </div>
 
-      {/* 06. 7-Day Pilot Sprint & Why ZENIVIXON */}
-      <div className="section-lazy">
+      {/* 08. Project Showcase */}
+      <div data-aos="fade-up" className="section-lazy">
+        <ProjectShowcaseSection />
+      </div>
+
+      {/* 09. 🎬 Video Showcase + Animated Stats */}
+      <div data-aos="fade-up" className="section-lazy">
+        <VideoShowcaseSection />
+      </div>
+
+      {/* 10. 🛡️ 7-Day Pilot Sprint */}
+      <div data-aos="fade-up" className="section-lazy">
         <PilotSprintSection />
+      </div>
+
+      {/* 11. Why ZENIVIXON */}
+      <div data-aos="fade-up" className="section-lazy">
         <WhyZenivixonSection />
       </div>
 
-      {/* 07. Final CTA & Direct Intake */}
-      <div className="section-lazy">
+      {/* 12. Final CTA */}
+      <div data-aos="fade-up" className="section-lazy">
         <FinalCtaSection />
       </div>
     </>

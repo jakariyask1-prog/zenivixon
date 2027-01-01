@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, Sparkles } from "lucide-react";
 import { AboutVideo } from "@/types/aboutVideo";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
@@ -121,6 +121,7 @@ export function VideoCard({
         {/* Quick action bar */}
         <div className="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-heading font-semibold text-blue-600 dark:text-blue-400">
           <span className="inline-flex items-center gap-1">
+            <Sparkles className="w-3 h-3" />
             {video.videoUrl ? "Live Video" : "Real Preview"}
           </span>
           <span className="text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all">

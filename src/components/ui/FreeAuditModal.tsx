@@ -232,7 +232,7 @@ export function FreeAuditModal({ isOpen, onClose }: FreeAuditModalProps) {
                 {/* Submit */}
                 <Button
                   type="submit"
-                  variant="primary"
+                  variant="glowing"
                   size="md"
                   disabled={loading}
                   className="w-full justify-center cursor-pointer"

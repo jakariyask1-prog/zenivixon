@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { CentralAiPipelineSection } from "@/components/sections/CentralAiPipelineSection";
 import { SOLUTIONS_DATA } from "@/data/solutions";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -14,10 +15,10 @@ export const metadata: Metadata = {
 };
 
 const iconMap: Record<string, React.ReactNode> = {
-  "ai-agents": <Bot className="w-8 h-8 text-blue-600 dark:text-blue-400" />,
-  "ai-automation": <Cpu className="w-8 h-8 text-blue-600 dark:text-blue-400" />,
-  "software-web-development": <Globe className="w-8 h-8 text-blue-600 dark:text-blue-400" />,
-  "ai-integration": <Network className="w-8 h-8 text-blue-600 dark:text-blue-400" />,
+  "ai-agents": <Bot className="w-8 h-8 text-blue-600" />,
+  "ai-automation": <Cpu className="w-8 h-8 text-cyan-600" />,
+  "software-web-development": <Globe className="w-8 h-8 text-indigo-600" />,
+  "ai-integration": <Network className="w-8 h-8 text-purple-600" />,
 };
 
 export default function SolutionsPage() {
@@ -29,6 +30,9 @@ export default function SolutionsPage() {
         description="We focus on four core pillars: 24/7 AI customer support agents, intelligent workflow automation, modern web and custom software development, and seamless enterprise system integration."
         breadcrumbs={[{ label: "Solutions" }]}
       />
+
+      {/* ⚡ Step 2: Animated Data-Flow Pipeline & Central AI Hub */}
+      <CentralAiPipelineSection />
 
       <div className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Solution Pillar Cards */}

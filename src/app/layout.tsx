@@ -1,18 +1,15 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { COMPANY_INFO, SITE_METADATA } from "@/lib/constants";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { CursorGlow } from "@/components/ui/CursorGlow";
 import { PageTransition } from "@/components/providers/PageTransition";
 import Script from "next/script";
 import ChatWidget from "@/components/ChatWidget";
 import { AosProvider } from "@/components/providers/AosProvider";
-
-export const viewport: Viewport = {
-  colorScheme: "light dark",
-};
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-heading",
@@ -137,6 +134,7 @@ export default function RootLayout({
                 })
               }}
             />
+            <CursorGlow />
             <div className="flex flex-col min-h-screen relative w-full overflow-x-hidden">
               <Navbar />
               <main className="flex-1 flex flex-col">

@@ -10,13 +10,18 @@ import { Department, TeamMember } from "@/types/team";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { AmbientOrbs } from "@/components/ui/AmbientOrbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { BusinessLegalSection } from "@/components/about/BusinessLegalSection";
+import { AboutVideoSection } from "@/components/about/videos/AboutVideoSection";
+import { GlobalSystemTelemetrySection } from "@/components/sections/GlobalSystemTelemetrySection";
+import { ClientVideoMarqueeSection } from "@/components/sections/ClientVideoMarqueeSection";
 import {
   CheckCircle2,
   ArrowUpRight,
   ShieldCheck,
   Award,
+  Sparkles,
   ChevronRight,
   Layers,
   Cpu,
@@ -55,25 +60,25 @@ const STATS_DATA = [
     description: "Grounded & Validated AI, deterministic software design",
   },
   {
-    icon: <Cpu className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-    value: 100,
-    suffix: "%",
-    label: "Full Code & IP Ownership",
-    description: "Clients retain full ownership of all source code, workflows, and pipelines",
+    icon: <Cpu className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
+    value: 99,
+    suffix: ".8%",
+    label: "Enterprise Uptime & SLA",
+    description: "Resilient cloud infrastructure with active telemetry",
   },
   {
-    icon: <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+    icon: <Clock className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />,
     value: 24,
     suffix: "/7",
     label: "Autonomous AI Operations",
-    description: "Continuous automated workflows with human escalation",
+    description: "Continuous self-healing automated workflows",
   },
   {
-    icon: <ShieldAlert className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-    value: 7,
+    icon: <ShieldAlert className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+    value: 14,
     suffix: "-Day",
     label: "Pilot Sprints",
-    description: "Focused proof-of-concept deployed on your workflow",
+    description: "Rapid production-grade MVP deployment",
   },
 ];
 
@@ -100,11 +105,17 @@ export function AboutContent() {
 
   return (
     <div className="relative overflow-hidden bg-[#FCFDFE] dark:bg-[#020817] text-[#0F172A] dark:text-slate-100 transition-colors duration-300">
+      {/* Ambient background lights */}
+      <AmbientOrbs />
+
       {/* Hero / Page Header Section */}
       <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-[#F1F5F9]/80 via-[#F8FAFC]/50 to-[#FCFDFE] dark:from-[#0f172a]/80 dark:via-[#070d1d]/60 dark:to-[#020817]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb Navigation */}
-          <nav
+          <motion.nav
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6 font-medium"
           >
@@ -116,30 +127,54 @@ export function AboutContent() {
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
             <span className="text-blue-600 dark:text-blue-400 font-semibold">About</span>
-          </nav>
+          </motion.nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-8 space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-heading">
-                About ZENIVIXON Technologies
-              </p>
+            <div className="lg:col-span-8 space-y-5">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold font-heading uppercase tracking-widest shadow-sm"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 animate-pulse" />
+                ABOUT ZENIVIXON TECHNOLOGIES
+              </motion.div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-[1.12] font-heading">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-[1.12] font-heading"
+              >
                 Focused on Practical AI &amp;{" "}
-                <span className="text-blue-600 dark:text-blue-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 dark:from-blue-400 dark:via-cyan-300 dark:to-indigo-400">
                   Reliable Engineering.
                 </span>
-              </h1>
+              </motion.h1>
 
-              <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed"
+              >
                 We are an AI-first technology company built on a single conviction: enterprise software and AI must solve real business problems, operate with deterministic reliability, and integrate with your existing systems.
-              </p>
+              </motion.p>
             </div>
 
-            {/* Global Delivery Note */}
-            <div className="lg:col-span-4 p-5 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+            {/* Quick Live Status Badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="lg:col-span-4 p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-md shadow-slate-200/50 dark:shadow-none space-y-2"
+            >
               <div className="flex items-center gap-2">
-                <span className="inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
                 <span className="text-xs font-bold uppercase tracking-wider font-heading text-slate-800 dark:text-slate-200">
                   Global Delivery Hub
                 </span>
@@ -147,7 +182,7 @@ export function AboutContent() {
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Serving forward-thinking enterprises &amp; B2B clients across the US, UK, Europe, Canada &amp; Australia.
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -188,6 +223,9 @@ export function AboutContent() {
           </div>
         </div>
       </section>
+
+      {/* 24/7 Global System Telemetry & Edge Infrastructure Infographic */}
+      <GlobalSystemTelemetrySection />
 
       {/* Main Content Area */}
       <div className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32">
@@ -259,17 +297,26 @@ export function AboutContent() {
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={0.1}>
-            <div className="relative rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 p-8 sm:p-10 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 items-center overflow-hidden">
+            <div className="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 sm:p-10 md:p-12 shadow-xl shadow-slate-200/60 dark:shadow-none grid grid-cols-1 lg:grid-cols-12 gap-10 items-center overflow-hidden">
+              {/* Animated decorative glow aura behind card */}
+              <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-blue-500/10 via-cyan-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
               {/* Founder Large Portrait (5 cols) */}
               <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="w-full max-w-md aspect-[5/6] relative rounded-2xl bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-md">
-                  <Image
-                    src={founder.image}
-                    alt={founder.name}
-                    fill
-                    className="object-cover object-top"
-                    priority
-                  />
+                <div className="w-full max-w-md aspect-[5/6] relative rounded-3xl shadow-xl bg-slate-950 group overflow-hidden">
+                  {/* Live Rotating Animation Border */}
+                  <div className="absolute -inset-[50%] z-0 animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_180deg,#3b82f6_270deg,#06b6d4_360deg)]" />
+                  <div className="absolute inset-[3px] rounded-[22px] bg-slate-950 z-10 overflow-hidden">
+                    <Image
+                      src={founder.image}
+                      alt={founder.name}
+                      fill
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      priority
+                    />
+                    {/* Subtle gradient vignette overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  </div>
                 </div>
                 <div className="mt-4 flex items-center gap-2 text-xs font-heading text-slate-600 dark:text-slate-300 font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                   <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -449,27 +496,32 @@ export function AboutContent() {
                   <div className="space-y-6 relative z-10">
                     {/* Large Standard Portrait & Role Header */}
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
-                        {member.isOpenRole ? (
-                          <div className="w-full h-full flex flex-col items-center justify-center p-4 bg-slate-900 text-center">
-                            <div className="w-11 h-11 rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-2.5">
-                              <UserPlus className="w-5 h-5 text-blue-400" />
+                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-2xl bg-slate-950 shadow-sm overflow-hidden group/member">
+                        {/* Live Rotating Animation Border */}
+                        <div className="absolute -inset-[50%] z-0 animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_180deg,#3b82f6_270deg,#06b6d4_360deg)]" />
+                        <div className="absolute inset-[3px] rounded-[14px] bg-slate-950 z-10 overflow-hidden flex items-center justify-center">
+                          {member.isOpenRole ? (
+                            <div className="w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-br from-blue-950/60 via-slate-950 to-indigo-950/60 text-center relative overflow-hidden group/hiring">
+                              <div className="absolute inset-0 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:14px_14px] opacity-30" />
+                              <div className="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-400/40 flex items-center justify-center text-blue-400 mb-2.5 shadow-lg shadow-blue-500/20 group-hover/hiring:scale-110 transition-transform duration-300">
+                                <UserPlus className="w-6 h-6 animate-pulse text-blue-400" />
+                              </div>
+                              <span className="text-[11px] font-heading font-extrabold uppercase tracking-widest text-blue-300">
+                                We&apos;re Hiring
+                              </span>
+                              <span className="text-[10px] text-slate-400 mt-1 font-mono">
+                                Open Role
+                              </span>
                             </div>
-                            <span className="text-[11px] font-heading font-bold uppercase tracking-widest text-blue-300">
-                              We&apos;re Hiring
-                            </span>
-                            <span className="text-[10px] text-slate-400 mt-1 font-mono">
-                              Open Role
-                            </span>
-                          </div>
-                        ) : (
-                          <Image
-                            src={member.image}
-                            alt={member.name}
-                            fill
-                            className="object-cover"
-                          />
-                        )}
+                          ) : (
+                            <Image
+                              src={member.image}
+                              alt={member.name}
+                              fill
+                              className="object-cover transition-transform duration-500 group-hover/member:scale-105"
+                            />
+                          )}
+                        </div>
                       </div>
                       <div className="sm:col-span-7 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -477,8 +529,8 @@ export function AboutContent() {
                             {member.department}
                           </Badge>
                           {member.isOpenRole && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold font-heading uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold font-heading uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800 shadow-xs">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                               We&apos;re Hiring
                             </span>
                           )}
@@ -505,8 +557,9 @@ export function AboutContent() {
                     {/* Professional Qualities */}
                     {member.qualities && (
                       <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                        <div className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-heading">
-                          Core Qualities:
+                        <div className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-heading flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                          <span>Core Qualities:</span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           {member.qualities.map((qual, idx) => (
@@ -599,8 +652,8 @@ export function AboutContent() {
                             </motion.a>
                           )}
                         </div>
-                        <span className="text-xs font-heading text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/80">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                        <span className="text-xs font-heading text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/80">
+                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                           Verified Specialist
                         </span>
                       </>
@@ -611,6 +664,12 @@ export function AboutContent() {
             </AnimatePresence>
           </motion.div>
         </section>
+
+        {/* The People Behind ZENIVIXON: Human-Centered Video Experience */}
+        <AboutVideoSection />
+
+        {/* Real Client Dialogue & Video Reviews: Perpetual Moving Marquee */}
+        <ClientVideoMarqueeSection />
 
         {/* The ZENIVIXON Advantage: Why Choose Us vs Legacy Agencies */}
         <section className="space-y-10">
@@ -734,10 +793,17 @@ export function AboutContent() {
 
         {/* Scalable Growth Statement CTA Banner */}
         <ScrollReveal direction="up">
-          <div className="rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 p-8 sm:p-12 md:p-14 text-center space-y-5 shadow-xs">
-            <p className="text-xs font-heading uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-semibold">
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            transition={{ duration: 0.3 }}
+            className="rounded-3xl bg-gradient-to-b from-[#F8FAFC] to-[#EFF6FF] dark:from-[#0b1120] dark:to-[#070d1d] border border-blue-200/80 dark:border-blue-900/60 p-8 sm:p-12 md:p-16 text-center space-y-6 shadow-xl shadow-blue-500/5 relative overflow-hidden"
+          >
+            {/* Background glowing circular flare */}
+            <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+
+            <span className="text-xs font-heading uppercase tracking-widest text-blue-600 dark:text-blue-400 font-bold px-3.5 py-1 rounded-full bg-blue-100/80 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 inline-block">
               Focused today. Built for tomorrow.
-            </p>
+            </span>
 
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] dark:text-white font-heading max-w-3xl mx-auto">
               Partner with ZENIVIXON for your AI &amp; Software initiatives.
@@ -747,11 +813,12 @@ export function AboutContent() {
               Let us review your workflow and discuss how practical AI systems and modern software can elevate your business efficiency.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-3.5 pt-2">
+            <div className="flex flex-wrap justify-center gap-4 pt-4">
               <Button
-                variant="primary"
+                variant="glowing"
                 size="lg"
                 href="/start-a-project"
+                className="shadow-lg shadow-blue-600/20"
               >
                 Start Your AI Project
               </Button>
@@ -764,7 +831,7 @@ export function AboutContent() {
                 Chat on WhatsApp
               </Button>
             </div>
-          </div>
+          </motion.div>
         </ScrollReveal>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
 
 export interface PageHeaderProps {
   badge?: string;
@@ -46,9 +47,9 @@ export function PageHeader({
 
         <div className="max-w-3xl space-y-4">
           {badge && (
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-heading">
+            <Badge variant="blue" size="sm">
               {badge}
-            </p>
+            </Badge>
           )}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-tight font-heading">
             {title}

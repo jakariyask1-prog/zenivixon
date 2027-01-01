@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { HumanVsAiBenchmarkSection } from "@/components/sections/HumanVsAiBenchmarkSection";
 import { ProjectsCatalog } from "@/components/sections/ProjectsCatalog";
 import { Button } from "@/components/ui/Button";
 import { COMPANY_INFO } from "@/lib/constants";
@@ -21,14 +22,17 @@ export default function ProjectsPage() {
         breadcrumbs={[{ label: "Projects" }]}
       />
 
-      {/* 01. Flagship Production Projects Catalog */}
+      {/* 🌟 01. Flagship Production Projects Catalog */}
       <section className="py-10 sm:py-14 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ProjectsCatalog />
         </div>
       </section>
 
-      {/* 02. Bottom High-Conversion CTA */}
+      {/* 📊 02. Technical Benchmark: Human vs Autonomous AI Performance (Edge-to-edge section with full background) */}
+      <HumanVsAiBenchmarkSection />
+
+      {/* 03. Bottom High-Conversion CTA */}
       <section className="py-14 sm:py-18 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-gradient-to-b from-[#F7F9FC] to-white dark:from-[#0b1120] dark:to-[#070d1d] border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-10 md:p-14 text-center space-y-6 shadow-sm relative overflow-hidden">

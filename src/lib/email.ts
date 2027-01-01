@@ -77,7 +77,7 @@ function generateClientEmailHtml(data: LeadEmailData): string {
               <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #F0F9FF; border-radius: 12px; border: 1px solid #BAE6FD; margin: 20px 0;">
                 <tr>
                   <td style="padding: 14px 20px; border-bottom: 1px solid #BAE6FD; font-size: 11px; font-weight: 800; color: #0284C7; text-transform: uppercase; letter-spacing: 1px;">
-                    Preliminary Engineering Assessment &amp; Initial Insight
+                    🤖 Preliminary Engineering Assessment &amp; Initial Insight
                   </td>
                 </tr>
                 <tr>
@@ -92,7 +92,7 @@ ${escapeHtml(data.clientReplyHtml)}
               <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #F8FAFC; border-radius: 12px; border: 1px solid #E2E8F0; margin: 20px 0; font-size: 13px;">
                 <tr>
                   <td style="padding: 16px 20px; border-bottom: 1px solid #E2E8F0; font-weight: 700; color: #0F172A;">
-                    Summary of Received Details:
+                    📋 Summary of Received Details:
                   </td>
                 </tr>
                 <tr>
@@ -230,7 +230,7 @@ function generateAdminEmailHtml(data: LeadEmailData): string {
                 <tr>
                   <td>
                     <span style="display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; ${isBrief ? "background: #1E3A8A; color: #60A5FA; border: 1px solid #3B82F6;" : "background: #064E3B; color: #34D399; border: 1px solid #10B981;"}">
-                      ${isBrief ? "NEW PROJECT BRIEF INTAKE" : "NEW DIRECT CONTACT INQUIRY"}
+                      ${isBrief ? "🚀 NEW PROJECT BRIEF INTAKE" : "🟢 NEW DIRECT CONTACT INQUIRY"}
                     </span>
                     <h1 style="font-size: 22px; font-weight: 800; color: #FFFFFF; margin: 12px 0 4px 0;">
                       ${escapeHtml(data.name)}
@@ -251,7 +251,7 @@ function generateAdminEmailHtml(data: LeadEmailData): string {
               
               <!-- Client Contact Block -->
               <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #38BDF8; margin-bottom: 12px;">
-                Client Contact Details
+                👤 Client Contact Dossier
               </div>
               <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #070E1E; border-radius: 12px; border: 1px solid #1E293B; margin-bottom: 24px; font-size: 13px;">
                 <tr>
@@ -300,7 +300,7 @@ function generateAdminEmailHtml(data: LeadEmailData): string {
 
               <!-- Project Scoping & Requirements Block -->
               <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #38BDF8; margin-bottom: 12px;">
-                Project &amp; Technical Scope
+                🎯 Project &amp; Technical Scope
               </div>
               <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #070E1E; border-radius: 12px; border: 1px solid #1E293B; margin-bottom: 24px; font-size: 13px;">
                 <tr>
@@ -341,7 +341,7 @@ function generateAdminEmailHtml(data: LeadEmailData): string {
 
               <!-- Requirements / Message Block -->
               <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #38BDF8; margin-bottom: 12px;">
-                Submitted Problem Statement / Message
+                💬 Submitted Problem Statement / Message
               </div>
               <div style="background-color: #070E1E; border-radius: 12px; border: 1px solid #1E293B; padding: 20px; font-size: 14px; color: #F1F5F9; line-height: 1.7; white-space: pre-wrap; margin-bottom: 28px;">
 ${escapeHtml(data.problemDescription || data.message || "No additional text provided.")}
@@ -352,11 +352,11 @@ ${escapeHtml(data.problemDescription || data.message || "No additional text prov
                 <tr>
                   <td align="center">
                     <a href="mailto:${escapeHtml(data.email)}?subject=Re:%20ZENIVIXON%20-%20${encodeURIComponent(data.service)}" style="display: inline-block; background-color: #2563EB; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 10px; margin-right: 12px;">
-                      Reply by Email
+                      ✉️ Reply by Email
                     </a>
                     ${cleanPhone ? `
                     <a href="https://wa.me/${escapeHtml(cleanPhone)}?text=Hi%20${encodeURIComponent(data.name)}%2C%20this%20is%20ZENIVIXON%20Technologies." target="_blank" style="display: inline-block; background-color: #059669; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 10px;">
-                      Open WhatsApp Chat
+                      💬 Open WhatsApp Chat
                     </a>` : ""}
                   </td>
                 </tr>
@@ -402,8 +402,8 @@ export async function sendLeadEmails(data: LeadEmailData) {
     : `Thank you for contacting ZENIVIXON TECHNOLOGIES`;
 
   const adminSubject = isBrief
-    ? `New Project Brief: ${data.name}${data.company ? ` (${data.company})` : ""} — ${data.service}`
-    : `New Contact Lead: ${data.name}${data.company ? ` (${data.company})` : ""}`;
+    ? `🚀 New Project Brief: ${data.name}${data.company ? ` (${data.company})` : ""} — ${data.service}`
+    : `🟢 New Contact Lead: ${data.name}${data.company ? ` (${data.company})` : ""}`;
 
   const clientHtml = generateClientEmailHtml(data);
   const adminHtml = generateAdminEmailHtml(data);
