@@ -10,6 +10,12 @@ import { AmbientOrbs } from "@/components/ui/AmbientOrbs";
 import { PROJECTS_DATA } from "@/data/projects";
 import { getYoutubeEmbedUrl } from "@/lib/utils";
 
+const SHORT_TAB_LABELS: Record<string, string> = {
+  "jakariya-ai-studio": "Jakariya AI Studio",
+  "zenivixon-web-platform": "ZENIVIXON Web Platform",
+  "zenivixon-autonomous-inbound-engine": "Autonomous Inbound Engine",
+};
+
 const features = [
   { icon: <Bot className="w-4 h-4" />, text: "AI Agents & Autonomous Loops", color: "bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800" },
   { icon: <Cpu className="w-4 h-4" />, text: "Intelligent Workflow Automation", color: "bg-cyan-50 dark:bg-cyan-950/30 text-cyan-700 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800" },
@@ -99,7 +105,7 @@ export function VideoShowcaseSection() {
 
         {/* Project Selector Tab Bar */}
         <motion.div
-          className="flex items-center justify-start lg:justify-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none px-2"
+          className="flex items-center justify-start lg:justify-center gap-2.5 overflow-x-auto snap-x scroll-px-4 pb-4 mb-8 scrollbar-none no-scrollbar px-2"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
@@ -108,25 +114,28 @@ export function VideoShowcaseSection() {
         >
           {videoProjects.map((p, idx) => {
             const isSelected = p.slug === activeProject.slug;
+            const tabLabel = SHORT_TAB_LABELS[p.slug] || p.title.split(":")[0];
             return (
               <button
                 key={p.slug}
+                type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => {
+                onClick={(e) => {
                   setSelectedSlug(p.slug);
                   setHasInteracted(true);
                   setIsYoutubeLoaded(true);
+                  e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
                 }}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold font-heading transition-all shrink-0 flex items-center gap-2 cursor-pointer ${
+                className={`relative px-4 py-2.5 rounded-xl text-xs font-bold font-heading border transition-colors shrink-0 snap-start flex items-center gap-2 cursor-pointer after:content-[''] after:absolute after:inset-x-3 after:bottom-0 after:border-b-2 after:rounded-full after:transition-opacity ${
                   isSelected
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30 ring-2 ring-blue-500/50 scale-[1.02]"
-                    : "bg-white dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    ? "bg-blue-600 text-white border-blue-500 shadow-lg shadow-blue-600/30 after:border-cyan-300 after:opacity-100"
+                    : "bg-white dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 after:opacity-0"
                 }`}
               >
-                <span className={`w-2 h-2 rounded-full ${isSelected ? "bg-white animate-pulse" : "bg-blue-500"}`} />
-                <span className="font-mono text-[11px] opacity-75">0{idx + 1}.</span>
-                <span className="truncate max-w-[150px] sm:max-w-none">{p.title}</span>
+                <span className={`w-2 h-2 rounded-full shrink-0 ${isSelected ? "bg-white animate-pulse" : "bg-blue-500"}`} />
+                <span className="font-mono text-[11px] opacity-75 shrink-0">0{idx + 1}.</span>
+                <span className="whitespace-nowrap">{tabLabel}</span>
               </button>
             );
           })}

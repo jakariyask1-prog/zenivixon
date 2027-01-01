@@ -114,27 +114,36 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Premium Cover Photo Section (Restored Floating + Aurora Glow) */}
-        <motion.div className="mt-16 sm:mt-20 w-full max-w-6xl mx-auto relative group">
+        {/* Premium Cover Photo Section (Restored Floating + Aurora Glow, Harmonized Light/Dark Frame) */}
+        <motion.div className="mt-10 sm:mt-14 w-full max-w-6xl mx-auto relative group">
           {/* Animated Glowing Aurora Backdrop */}
           <div className="absolute -inset-2 sm:-inset-4 bg-gradient-to-r from-blue-500/30 via-cyan-400/30 to-indigo-500/30 blur-2xl rounded-[3rem] opacity-70 animate-[glow_4s_ease-in-out_infinite_alternate] z-0" />
 
           {/* Levitating Glass Container */}
-          <div className="p-2 sm:p-3 rounded-[2.5rem] bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-white/60 dark:border-white/10 shadow-2xl shadow-blue-900/20 relative z-10 animate-[float_6s_ease-in-out_infinite]">
-            <div className="rounded-3xl overflow-hidden relative border border-slate-200/50 dark:border-slate-800/50 bg-slate-100 dark:bg-slate-900">
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
+          <div className="p-2 sm:p-3 rounded-[2rem] sm:rounded-[2.5rem] bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/90 dark:border-blue-400/20 shadow-2xl shadow-blue-900/15 dark:shadow-blue-950/60 relative z-10 animate-[float_6s_ease-in-out_infinite]">
+            <div className="rounded-[1.5rem] sm:rounded-3xl overflow-hidden relative border border-slate-200/80 dark:border-slate-700/70 bg-white dark:bg-slate-950">
+              {/* Soft adaptive vignette in dark mode so bright poster tones blend smoothly into dark canvas */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-20" />
+              <div className="hidden dark:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(2,8,23,0.42)_100%)] pointer-events-none z-10" />
               <Image
                 src="/cover-photo.webp"
                 alt="ZENIVIXON Platform Integration"
                 width={1200}
                 height={675}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
-                className="w-full h-auto object-cover img-hover-effect transform group-hover:scale-105 transition-all duration-700 ease-out cursor-pointer"
+                className="w-full h-auto object-cover img-hover-effect dark:brightness-[0.93] dark:contrast-[1.03] transform group-hover:scale-[1.02] transition-all duration-700 ease-out cursor-pointer"
                 priority
               />
             </div>
           </div>
         </motion.div>
+
+        {/* Visual Bridge Connector from Cover Visual to Live Control Plane */}
+        <div aria-hidden="true" className="hidden sm:flex flex-col items-center my-2 relative z-10">
+          <div className="w-2 h-2 rounded-full bg-blue-500/70 dark:bg-cyan-400/80 shadow-[0_0_10px_rgba(6,182,212,0.65)]" />
+          <div className="w-px h-8 bg-gradient-to-b from-blue-500/60 via-cyan-400/50 to-indigo-500/60" />
+          <div className="w-1.5 h-1.5 rounded-full bg-indigo-500/70 dark:bg-blue-400/80" />
+        </div>
 
         {/* Adaptive Interactive Platform Showcase Below Cover Photo */}
         <HeroPlatformShowcase />

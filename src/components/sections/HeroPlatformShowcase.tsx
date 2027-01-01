@@ -77,7 +77,7 @@ export function HeroPlatformShowcase() {
   const activeTab = WORKSPACE_TABS.find((t) => t.id === activeTabId) || WORKSPACE_TABS[0];
 
   return (
-    <div className="mt-14 sm:mt-18 w-full max-w-6xl mx-auto relative group">
+    <div className="mt-6 sm:mt-2 w-full max-w-6xl mx-auto relative group">
       {/* Subtle Ambient Aura Backdrop */}
       <div
         aria-hidden="true"

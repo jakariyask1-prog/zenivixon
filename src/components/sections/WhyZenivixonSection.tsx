@@ -119,7 +119,7 @@ export function WhyZenivixonSection() {
               <div className="flex items-center gap-2 text-xs font-bold font-heading uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
                 DIRECT HEAD-TO-HEAD COMPARISON
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white font-heading">
+              <h3 id="comparison-table-heading" className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white font-heading">
                 Big Reputed Agencies vs. ZENIVIXON
               </h3>
             </div>
@@ -128,35 +128,52 @@ export function WhyZenivixonSection() {
             </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
+          <div
+            tabIndex={0}
+            role="region"
+            aria-labelledby="comparison-table-heading"
+            className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
+          >
+            <table className="w-full text-left border-collapse max-md:block">
+              <caption className="sr-only">
+                Direct head-to-head comparison between Traditional Big Agencies and ZENIVIXON Technologies
+              </caption>
+              <thead className="max-md:hidden">
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider font-heading text-slate-500 dark:text-slate-400 bg-slate-50/40 dark:bg-slate-900/40">
-                  <th className="py-4 px-6 font-bold">Key Consideration</th>
-                  <th className="py-4 px-6 font-bold text-red-600/90 dark:text-red-400/90">
+                  <th scope="col" className="py-4 px-6 font-bold">Key Consideration</th>
+                  <th scope="col" className="py-4 px-6 font-bold text-red-600/90 dark:text-red-400/90">
                     Traditional Big Agencies
                   </th>
-                  <th className="py-4 px-6 font-bold text-emerald-600 dark:text-emerald-400 bg-blue-50/50 dark:bg-blue-950/20">
+                  <th scope="col" className="py-4 px-6 font-bold text-emerald-600 dark:text-emerald-400 bg-blue-50/50 dark:bg-blue-950/20">
                     ZENIVIXON Technologies
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm max-md:block max-md:divide-y-0 max-md:p-4 max-md:space-y-4">
                 {comparisonData.map((row, idx) => (
                   <tr
                     key={idx}
-                    className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors"
+                    className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors max-md:block max-md:rounded-2xl max-md:border max-md:border-slate-200 max-md:dark:border-slate-800 max-md:bg-slate-50/50 max-md:dark:bg-slate-950/60 max-md:overflow-hidden max-md:shadow-xs"
                   >
-                    <td className="py-4 px-6 font-bold text-slate-800 dark:text-slate-200 font-heading">
+                    <th
+                      scope="row"
+                      className="py-4 px-6 font-bold text-slate-800 dark:text-slate-200 font-heading text-left max-md:block max-md:px-4 max-md:py-3 max-md:bg-slate-100/90 max-md:dark:bg-slate-800/80 max-md:border-b max-md:border-slate-200 max-md:dark:border-slate-700/80 max-md:text-xs max-md:uppercase max-md:tracking-wider"
+                    >
                       {row.feature}
-                    </td>
-                    <td className="py-4 px-6 text-slate-500 dark:text-slate-400">
+                    </th>
+                    <td
+                      data-label="Traditional Big Agencies"
+                      className="py-4 px-6 text-slate-500 dark:text-slate-400 max-md:block max-md:px-4 max-md:py-3 max-md:border-b max-md:border-slate-200/70 max-md:dark:border-slate-800/70 max-md:before:content-[attr(data-label)] max-md:before:block max-md:before:text-[10px] max-md:before:font-heading max-md:before:font-bold max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-red-600/90 max-md:dark:before:text-red-400/90 max-md:before:mb-1.5"
+                    >
                       <div className="flex items-center gap-2">
                         <XCircle className="w-4 h-4 text-red-500 shrink-0" />
                         <span>{row.legacy}</span>
                       </div>
                     </td>
-                    <td className="py-4 px-6 font-semibold text-slate-900 dark:text-white bg-blue-50/30 dark:bg-blue-950/10">
+                    <td
+                      data-label="ZENIVIXON Technologies"
+                      className="py-4 px-6 font-semibold text-slate-900 dark:text-white bg-blue-50/30 dark:bg-blue-950/10 max-md:block max-md:px-4 max-md:py-3 max-md:bg-blue-50/60 max-md:dark:bg-blue-950/25 max-md:before:content-[attr(data-label)] max-md:before:block max-md:before:text-[10px] max-md:before:font-heading max-md:before:font-bold max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-emerald-600 max-md:dark:before:text-emerald-400 max-md:before:mb-1.5"
+                    >
                       <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                         <span>{row.zenivixon}</span>
