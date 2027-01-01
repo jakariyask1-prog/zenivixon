@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 interface ChatWidgetProps {
   apiUrl?: string;
@@ -24,6 +25,8 @@ export function toggleZenivixonChat() {
 
 export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
+  const [fabLabelIndex, setFabLabelIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isWakingUp, setIsWakingUp] = useState(false);
@@ -34,6 +37,16 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
       content: "Hello! I am the ZENIVIXON AI Consultant. How can I help you automate or grow your business today?",
     },
   ]);
+
+  const fabLabels = ["Ask anything", "Ask AI Consultant"];
+
+  useEffect(() => {
+    if (isOpen || shouldReduceMotion) return;
+    const timer = setInterval(() => {
+      setFabLabelIndex((prev) => (prev + 1) % 2);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, [isOpen, shouldReduceMotion]);
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -411,23 +424,42 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="pointer-events-auto transition-all duration-300 relative group flex items-center justify-center gap-2.5 sm:gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 p-0.5 rounded-full shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 cursor-pointer hover:-translate-y-0.5 active:scale-95"
+          className="pointer-events-auto transition-all duration-300 relative group flex items-center justify-center gap-2.5 sm:gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-1 rounded-full shadow-2xl hover:shadow-blue-500/50 cursor-pointer hover:scale-105 active:scale-95"
           aria-label="Open AI Consultant Chat"
         >
-          <div className="relative flex items-center gap-2.5 sm:gap-3 bg-slate-900/20 backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 rounded-full border border-white/20 overflow-hidden">
+          <div className="absolute inset-0 bg-blue-500/35 rounded-full blur-md group-hover:blur-lg transition-all animate-pulse motion-reduce:animate-none" />
+          <div className="relative flex items-center gap-2.5 sm:gap-3 bg-slate-950/35 backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 rounded-full border border-white/25 overflow-hidden">
             {/* Shine effect */}
-            <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 pointer-events-none" />
+            <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12 pointer-events-none" />
 
             <div className="relative flex items-center justify-center">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 mr-1.5 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-              <svg className="text-white relative z-10 w-4.5 h-4.5 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <div className="absolute inset-0 bg-cyan-300/40 rounded-full animate-ping motion-reduce:animate-none" style={{ animationDuration: "3s" }} />
+              <svg className="text-white relative z-10 w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z" />
               </svg>
             </div>
 
-            <span className="text-white font-semibold text-xs sm:text-sm tracking-wide whitespace-nowrap">
-              Ask AI Consultant
-            </span>
+            <div className="relative h-5 min-w-[126px] sm:min-w-[142px] overflow-hidden flex items-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={fabLabels[fabLabelIndex]}
+                  initial={shouldReduceMotion ? false : { y: 14, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={shouldReduceMotion ? undefined : { y: -14, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-white font-semibold text-xs sm:text-sm tracking-wide whitespace-nowrap inline-flex items-center gap-1"
+                >
+                  {fabLabels[fabLabelIndex]}
+                  {fabLabelIndex === 0 && (
+                    <span className="inline-flex gap-0.5 ml-0.5">
+                      <span className="animate-bounce motion-reduce:animate-none" style={{ animationDelay: "0ms" }}>.</span>
+                      <span className="animate-bounce motion-reduce:animate-none" style={{ animationDelay: "150ms" }}>.</span>
+                      <span className="animate-bounce motion-reduce:animate-none" style={{ animationDelay: "300ms" }}>.</span>
+                    </span>
+                  )}
+                </motion.span>
+              </AnimatePresence>
+            </div>
           </div>
         </button>
       )}

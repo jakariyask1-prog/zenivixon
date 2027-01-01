@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Play,
   ShieldCheck,
@@ -18,6 +17,7 @@ import { ABOUT_VIDEOS } from "@/data/aboutVideos";
 import { VideoModal } from "./VideoModal";
 import { Button } from "@/components/ui/Button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { PortraitGlowFrame } from "@/components/ui/PortraitGlowFrame";
 
 export function AboutVideoSection() {
   const [modalVideo, setModalVideo] = useState<AboutVideo | null>(null);
@@ -133,52 +133,42 @@ export function AboutVideoSection() {
 
               <div className="space-y-5 relative z-10">
                 {/* 16:9 Cinematic Video Viewport with Scroll-Revealed Conic Glow */}
-                <div className="aspect-video w-full relative rounded-2xl bg-slate-950 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-md group/viewport">
-                  <motion.div
-                    aria-hidden="true"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 0.75 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
-                    className="absolute -inset-[50%] z-0 pointer-events-none"
-                  >
-                    <div className="w-full h-full animate-[spin_5s_linear_infinite] motion-reduce:animate-none bg-[conic-gradient(from_0deg,transparent_0_180deg,#3b82f6_270deg,#06b6d4_360deg)]" />
-                  </motion.div>
+                <PortraitGlowFrame
+                  className="aspect-video w-full rounded-2xl shadow-md group/viewport"
+                  innerClassName="rounded-[13px] bg-slate-950"
+                >
+                  <Image
+                    src={video.thumbnail}
+                    alt={video.title}
+                    fill
+                    sizes="(max-width: 768px) 350px, 480px"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                  />
 
-                  <div className="absolute inset-[2.5px] rounded-[13.5px] bg-slate-950 z-10 overflow-hidden">
-                    <Image
-                      src={video.thumbnail}
-                      alt={video.title}
-                      fill
-                      sizes="(max-width: 768px) 350px, 480px"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
-                    />
+                  {/* Dark Vignette Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30 pointer-events-none" />
 
-                    {/* Dark Vignette Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30 pointer-events-none" />
-
-                    {/* Center Play Button (active when videoUrl is populated) */}
-                    {video.videoUrl && (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-14 h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-xl shadow-blue-600/40 border border-blue-400/50 group-hover:scale-110 group-hover:bg-blue-500 transition-all duration-300">
-                          <Play className="w-6 h-6 ml-1 fill-white" />
-                        </div>
+                  {/* Center Play Button (active when videoUrl is populated) */}
+                  {video.videoUrl && (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-14 h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-xl shadow-blue-600/40 border border-blue-400/50 group-hover:scale-110 group-hover:bg-blue-500 transition-all duration-300">
+                        <Play className="w-6 h-6 ml-1 fill-white" />
                       </div>
-                    )}
-
-                    {/* Top-Left Category Badge */}
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-heading font-extrabold uppercase tracking-wider text-blue-300 shadow-sm flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                      <span>{video.category}</span>
                     </div>
+                  )}
 
-                    {/* Top-Right Duration Badge */}
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-300" />
-                      <span>{video.duration}</span>
-                    </div>
+                  {/* Top-Left Category Badge */}
+                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-heading font-extrabold uppercase tracking-wider text-blue-300 shadow-sm flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                    <span>{video.category}</span>
                   </div>
-                </div>
+
+                  {/* Top-Right Duration Badge */}
+                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-slate-300" />
+                    <span>{video.duration}</span>
+                  </div>
+                </PortraitGlowFrame>
 
                 {/* Director Identity & Verified Badge */}
                 <div className="space-y-1.5">

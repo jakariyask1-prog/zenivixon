@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { AmbientOrbs } from "@/components/ui/AmbientOrbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { PortraitGlowFrame } from "@/components/ui/PortraitGlowFrame";
 import { BusinessLegalSection } from "@/components/about/BusinessLegalSection";
 import { AboutVideoSection } from "@/components/about/videos/AboutVideoSection";
 import { GlobalSystemTelemetrySection } from "@/components/sections/GlobalSystemTelemetrySection";
@@ -302,7 +303,10 @@ export function AboutContent() {
 
               {/* Founder Large Portrait (5 cols) */}
               <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="w-full max-w-md aspect-[5/6] relative rounded-3xl shadow-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 group-hover:border-blue-400/50 dark:group-hover:border-blue-500/40 transition-colors group overflow-hidden">
+                <PortraitGlowFrame
+                  className="w-full max-w-md aspect-[5/6] rounded-3xl group"
+                  innerClassName="rounded-[21px]"
+                >
                   <Image
                     src={founder.image}
                     alt={founder.name}
@@ -312,7 +316,7 @@ export function AboutContent() {
                   />
                   {/* Subtle gradient vignette overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                </div>
+                </PortraitGlowFrame>
                 <div className="mt-4 flex items-center gap-2 text-xs font-heading text-slate-600 dark:text-slate-300 font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                   <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span>Verified Executive Profile &bull; ZENIVIXON</span>
@@ -491,27 +495,17 @@ export function AboutContent() {
                   <div className="space-y-6 relative z-10">
                     {/* Large Standard Portrait & Role Header */}
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 shadow-sm overflow-hidden group/member">
-                        {/* Smooth Scroll-Revealed Rotating Conic Glow */}
-                        <motion.div
-                          aria-hidden="true"
-                          initial={{ opacity: 0 }}
-                          whileInView={{ opacity: 0.85 }}
-                          viewport={{ once: true, amount: 0.35 }}
-                          transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
-                          className="absolute -inset-[50%] z-0 pointer-events-none"
-                        >
-                          <div className="w-full h-full animate-[spin_5s_linear_infinite] motion-reduce:animate-none bg-[conic-gradient(from_0deg,transparent_0_180deg,#3b82f6_270deg,#06b6d4_360deg)]" />
-                        </motion.div>
-                        <div className="absolute inset-[2.5px] rounded-[13.5px] bg-slate-100 dark:bg-slate-950 z-10 overflow-hidden">
-                          <Image
-                            src={member.image}
-                            alt={member.name}
-                            fill
-                            className="object-cover object-top transition-transform duration-500 group-hover/member:scale-105"
-                          />
-                        </div>
-                      </div>
+                      <PortraitGlowFrame
+                        className="sm:col-span-5 aspect-[5/6] rounded-2xl group/member"
+                        innerClassName="rounded-[13px]"
+                      >
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          className="object-cover object-top transition-transform duration-500 group-hover/member:scale-105"
+                        />
+                      </PortraitGlowFrame>
                       <div className="sm:col-span-7 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge variant="blue" size="sm" className="font-semibold text-xs">
