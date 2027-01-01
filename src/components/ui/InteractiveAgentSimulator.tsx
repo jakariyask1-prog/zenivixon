@@ -303,10 +303,10 @@ export function InteractiveAgentSimulator() {
   };
 
   const getStageStatusText = () => {
-    if (activeStage === 1) return "⚡ Step 1/4: Ingesting Webhook & Intent Analysis...";
-    if (activeStage === 2) return "🧠 Step 2/4: Reasoning with Qdrant Vector & Tool Calls...";
-    if (activeStage === 3) return "🔄 Step 3/4: Deterministic Database & CRM Synchronization...";
-    return "✅ Step 4/4: Verified Autonomous Resolution Delivered in Sub-Seconds";
+    if (activeStage === 1) return "Step 1/4: Ingesting Webhook & Intent Analysis...";
+    if (activeStage === 2) return "Step 2/4: Reasoning with Qdrant Vector & Tool Calls...";
+    if (activeStage === 3) return "Step 3/4: Deterministic Database & CRM Synchronization...";
+    return "Step 4/4: Verified Autonomous Resolution Delivered in Sub-Seconds";
   };
 
   return (

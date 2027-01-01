@@ -136,10 +136,10 @@ export function WhyZenivixonSection() {
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider font-heading text-slate-500 dark:text-slate-400 bg-slate-50/40 dark:bg-slate-900/40">
                   <th className="py-4 px-6 font-bold">Key Consideration</th>
                   <th className="py-4 px-6 font-bold text-red-600/90 dark:text-red-400/90">
-                    ❌ Traditional Big Agencies
+                    Traditional Big Agencies
                   </th>
                   <th className="py-4 px-6 font-bold text-emerald-600 dark:text-emerald-400 bg-blue-50/50 dark:bg-blue-950/20">
-                    ✅ ZENIVIXON Technologies
+                    ZENIVIXON Technologies
                   </th>
                 </tr>
               </thead>

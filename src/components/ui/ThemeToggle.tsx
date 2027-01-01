@@ -42,7 +42,7 @@ export function ThemeToggle() {
             : "bg-white/95 border-blue-300/60 text-blue-600 shadow-[0_0_14px_rgba(37,99,235,0.2)] hover:border-blue-500 hover:text-cyan-600 hover:shadow-[0_0_20px_rgba(6,182,212,0.35)] focus:ring-blue-500 focus:ring-offset-white"
         }`}
         aria-label={isDark ? "Switch to Day Mode (Light)" : "Switch to Night Mode (Dark)"}
-        title={isDark ? "☀️ Switch to Day Mode" : "🌙 Switch to Night Mode"}
+        title={isDark ? "Switch to Day Mode" : "Switch to Night Mode"}
       >
         {/* Subtle hover shine sweep */}
         <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12 pointer-events-none" />
