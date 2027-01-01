@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import {
   Play,
-  Sparkles,
   ShieldCheck,
   Clock,
   ArrowUpRight,
@@ -33,7 +32,7 @@ export function AboutVideoSection() {
     setIsModalOpen(false);
   };
 
-  // Duplicate the 3 leadership videos once to create a seamless, continuous perpetual rail
+  // Duplicate the 3 leadership videos once to create a seamless horizontal rail
   const marqueeItems = [...ABOUT_VIDEOS, ...ABOUT_VIDEOS];
 
   return (
@@ -42,23 +41,17 @@ export function AboutVideoSection() {
       aria-label="Meet the Leadership Behind ZENIVIXON"
       className="relative py-12 md:py-18 space-y-10 overflow-hidden"
     >
-      {/* Decorative ambient background glows */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-500/10 dark:bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/3 -right-32 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-600/15 rounded-full blur-3xl pointer-events-none" />
-
       {/* Section Header */}
       <div className="space-y-6">
         <ScrollReveal direction="up">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold font-heading uppercase tracking-widest shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 animate-pulse" />
-                <span>EXECUTIVE LEADERSHIP &amp; CORE DIRECTORS</span>
-              </div>
+              <p className="text-xs font-semibold font-heading uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
+                Executive Leadership &amp; Core Directors
+              </p>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white font-heading tracking-tight leading-tight">
-                Meet the Leadership{" "}
-                <span className="text-gradient-animated">Behind ZENIVIXON</span>
+                Meet the Leadership Behind ZENIVIXON
               </h2>
 
               <p className="text-base sm:text-lg font-medium text-blue-600 dark:text-blue-400 font-heading">
@@ -70,14 +63,11 @@ export function AboutVideoSection() {
               </p>
             </div>
 
-            {/* Smart Status & Interaction Badge */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm max-w-xs space-y-1.5 shrink-0">
+            {/* Interaction Hint */}
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs max-w-xs space-y-1 shrink-0">
               <div className="flex items-center gap-2 text-xs font-heading font-bold text-slate-800 dark:text-slate-200">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span>Smart Kinetic Glide</span>
+                <span className="inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                <span>Leadership Recordings</span>
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                 Hover any card to pause motion &bull; Click to watch full recording.
@@ -93,16 +83,16 @@ export function AboutVideoSection() {
           </span>
           {ABOUT_VIDEOS.map((item) => {
             const getIcon = () => {
-              if (item.category === "Founder & CEO") return <Crown className="w-3.5 h-3.5 text-amber-500" />;
-              if (item.category === "Co-Founder") return <Cpu className="w-3.5 h-3.5 text-cyan-500" />;
-              return <Layers className="w-3.5 h-3.5 text-blue-500" />;
+              if (item.category === "Founder & CEO") return <Crown className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />;
+              if (item.category === "Co-Founder") return <Cpu className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />;
+              return <Layers className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />;
             };
 
             return (
               <button
                 key={item.id}
                 onClick={() => handleOpenModal(item)}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-heading font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all cursor-pointer shadow-xs hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-heading font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
               >
                 {getIcon()}
                 <span>{item.name} ({item.category})</span>
@@ -113,7 +103,7 @@ export function AboutVideoSection() {
         </div>
       </div>
 
-      {/* Cinematic Panoramic Moving Marquee Rail */}
+      {/* Horizontal Rail */}
       <div
         className="relative w-full overflow-hidden"
         style={{
@@ -128,48 +118,38 @@ export function AboutVideoSection() {
             <div
               key={`${video.id}-${idx}`}
               onClick={() => handleOpenModal(video)}
-              className="w-[350px] sm:w-[440px] md:w-[480px] shrink-0 rounded-3xl bg-white/95 dark:bg-[#0b1120] border border-slate-200/90 dark:border-slate-800/90 shadow-xl hover:shadow-2xl hover:border-blue-400 dark:hover:border-blue-500 p-6 flex flex-col justify-between transition-all duration-300 group cursor-pointer hover:-translate-y-2 select-none relative overflow-hidden"
+              className="w-[350px] sm:w-[440px] md:w-[480px] shrink-0 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs p-5 flex flex-col justify-between transition-all duration-200 group cursor-pointer select-none relative overflow-hidden premium-card-hover"
             >
-              {/* Animated Aurora Backdrop on Card Hover */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-blue-500/10 via-cyan-500/10 to-transparent rounded-full blur-3xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
-
               <div className="space-y-5 relative z-10">
-                {/* 16:9 Cinematic Video Viewport with Conic Glow Border */}
-                <div className="aspect-video w-full relative rounded-2xl bg-slate-950 overflow-hidden shadow-md group/viewport">
-                  {/* Rotating Conic Gradient Beam */}
-                  <div className="absolute -inset-[50%] z-0 animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_180deg,#3b82f6_270deg,#06b6d4_360deg)] opacity-60 group-hover:opacity-100 transition-opacity" />
+                {/* 16:9 Video Viewport */}
+                <div className="aspect-video w-full relative rounded-xl bg-slate-950 overflow-hidden border border-slate-200 dark:border-slate-800 group/viewport">
+                  <Image
+                    src={video.thumbnail}
+                    alt={video.title}
+                    fill
+                    sizes="(max-width: 768px) 350px, 480px"
+                    className="object-cover transition-opacity duration-300 opacity-90 group-hover:opacity-100"
+                  />
 
-                  {/* Inner Container */}
-                  <div className="absolute inset-[2.5px] rounded-[14px] bg-slate-950 z-10 overflow-hidden">
-                    <Image
-                      src={video.thumbnail}
-                      alt={video.title}
-                      fill
-                      sizes="(max-width: 768px) 350px, 480px"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
-                    />
+                  {/* Dark Vignette Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30 pointer-events-none" />
 
-                    {/* Dark Vignette Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30 pointer-events-none" />
-
-                    {/* Center Glowing Play Beacon Button */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-14 h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-xl shadow-blue-600/40 border border-blue-400/50 group-hover:scale-115 group-hover:bg-blue-500 transition-all duration-300">
-                        <Play className="w-6 h-6 ml-1 fill-white" />
-                      </div>
+                  {/* Center Play Button */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-blue-600 group-hover:bg-blue-500 text-white flex items-center justify-center shadow-lg transition-colors">
+                      <Play className="w-5 h-5 ml-0.5 fill-white" />
                     </div>
+                  </div>
 
-                    {/* Top-Left Category Badge */}
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-heading font-extrabold uppercase tracking-wider text-blue-300 shadow-sm flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-                      <span>{video.category}</span>
-                    </div>
+                  {/* Top-Left Category Badge */}
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 border border-white/15 text-[10px] font-heading font-semibold uppercase tracking-wider text-slate-100">
+                    <span>{video.category}</span>
+                  </div>
 
-                    {/* Top-Right Duration Badge */}
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-300" />
-                      <span>{video.duration}</span>
-                    </div>
+                  {/* Top-Right Duration Badge */}
+                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-950/80 border border-white/15 text-[10px] font-mono text-white flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-slate-300" />
+                    <span>{video.duration}</span>
                   </div>
                 </div>
 

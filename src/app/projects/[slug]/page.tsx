@@ -126,17 +126,17 @@ export default async function ProjectDetailPage({ params }: Props) {
 
         {/* Software Download Banner (if available) */}
         {downloadItems.length > 0 && (
-          <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-xl shadow-blue-600/10 border border-white/20 space-y-5">
+          <div className="rounded-2xl p-6 sm:p-8 bg-[#0F172A] dark:bg-[#0b1120] text-white shadow-md border border-slate-800 space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="space-y-2 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-                  <ShieldCheck aria-hidden="true" className="w-4 h-4 text-emerald-300" />
+                <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-blue-400">
+                  <ShieldCheck aria-hidden="true" className="w-4 h-4 text-emerald-400" />
                   <span>Verified Release &bull; Windows .exe</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold font-heading">
+                <h3 className="text-xl sm:text-2xl font-bold font-heading text-white">
                   Download {project.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-blue-100 max-w-xl leading-relaxed mx-auto lg:mx-0">
+                <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed mx-auto lg:mx-0">
                   {downloadItems.length > 1
                     ? `Choose the recommended Windows setup installer or the always-latest portable executable to run ${project.title} directly on your machine.`
                     : `Download the standalone Windows setup package and run ${project.title} directly on your machine.`}
@@ -152,18 +152,11 @@ export default async function ProjectDetailPage({ params }: Props) {
                       download
                       className={
                         isPrimary
-                          ? "inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-6 py-3.5 rounded-2xl bg-white text-blue-600 hover:bg-blue-50 font-bold text-sm shadow-lg hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                          : "inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm font-bold text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                          ? "inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                          : "inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
                       }
                     >
-                      <Download
-                        aria-hidden="true"
-                        className={
-                          isPrimary
-                            ? "w-5 h-5 text-blue-600 shrink-0 transition-transform group-hover:translate-y-0.5"
-                            : "w-5 h-5 text-white shrink-0 transition-transform group-hover:translate-y-0.5"
-                        }
-                      />
+                      <Download aria-hidden="true" className="w-4 h-4 shrink-0" />
                       <span>{item.label}</span>
                       {item.fileSize && (
                         <span className="opacity-80 font-medium text-xs">
@@ -176,16 +169,16 @@ export default async function ProjectDetailPage({ params }: Props) {
               </div>
             </div>
             {checksumItems.length > 0 && (
-              <div className="pt-4 mt-2 border-t border-white/15 space-y-1.5">
+              <div className="pt-4 border-t border-slate-800 space-y-1.5">
                 {checksumItems.map((item) => (
                   <div
                     key={`${item.url}-checksum`}
-                    className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[11px] text-blue-100/95 font-mono"
+                    className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[11px] text-slate-400 font-mono"
                   >
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-slate-200">
                       {item.label} SHA-256:
                     </span>
-                    <code className="select-all break-all opacity-95">
+                    <code className="select-all break-all text-slate-300">
                       {item.checksum}
                     </code>
                   </div>
@@ -296,9 +289,9 @@ export default async function ProjectDetailPage({ params }: Props) {
 
             {/* Software Download Sidebar Card */}
             {downloadItems.length > 0 && (
-              <div className="p-6 rounded-2xl bg-white dark:bg-[#0b1120] border-2 border-blue-500/40 dark:border-blue-500/50 shadow-md space-y-4 text-center">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
-                  <Download aria-hidden="true" className="w-6 h-6 animate-bounce" />
+              <div className="p-6 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 text-center">
+                <div className="w-11 h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
+                  <Download aria-hidden="true" className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-[#0F172A] dark:text-white font-heading">
@@ -322,8 +315,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                         download
                         className={
                           isPrimary
-                            ? "w-full inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                            : "w-full inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-xs hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                            ? "w-full inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                            : "w-full inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-0.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                         }
                       >
                         <Download aria-hidden="true" className="w-4 h-4 shrink-0" />

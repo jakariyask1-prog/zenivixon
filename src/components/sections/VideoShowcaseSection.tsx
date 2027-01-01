@@ -6,15 +6,14 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { Play, Pause, Volume2, VolumeX, Maximize2, Bot, Cpu, Globe, Network, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import { AmbientOrbs } from "@/components/ui/AmbientOrbs";
 import { PROJECTS_DATA } from "@/data/projects";
 import { getYoutubeEmbedUrl } from "@/lib/utils";
 
 const features = [
-  { icon: <Bot className="w-4 h-4" />, text: "AI Agents & Autonomous Loops", color: "bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800" },
-  { icon: <Cpu className="w-4 h-4" />, text: "Intelligent Workflow Automation", color: "bg-cyan-50 dark:bg-cyan-950/30 text-cyan-700 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800" },
-  { icon: <Globe className="w-4 h-4" />, text: "Modern Web & SaaS Development", color: "bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800" },
-  { icon: <Network className="w-4 h-4" />, text: "Enterprise Vector RAG & CRM Sync", color: "bg-purple-50 dark:bg-purple-950/30 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-800" },
+  { icon: <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "AI Agents & Autonomous Loops" },
+  { icon: <Cpu className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "Intelligent Workflow Automation" },
+  { icon: <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "Modern Web & SaaS Development" },
+  { icon: <Network className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "Enterprise Vector RAG & CRM Sync" },
 ];
 
 export function VideoShowcaseSection() {
@@ -71,26 +70,24 @@ export function VideoShowcaseSection() {
 
   return (
     <section
+      id="demos"
       ref={sectionRef}
-      className="py-16 md:py-24 border-t border-slate-200/80 dark:border-slate-800/80 bg-[#F7F9FC] dark:bg-[#070d1d] relative overflow-hidden transition-colors duration-300"
+      className="py-16 md:py-24 border-t border-slate-200/80 dark:border-slate-800/80 bg-[#FCFDFE] dark:bg-[#020817] relative overflow-hidden transition-colors duration-300"
     >
-      <AmbientOrbs />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
         <motion.div
           className="text-center max-w-3xl mx-auto mb-10 md:mb-12"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.17, 0.55, 0.55, 1] }}
+          transition={{ duration: 0.45, ease: [0.17, 0.55, 0.55, 1] }}
         >
-          <Badge variant="blue" size="sm" className="font-semibold text-xs tracking-widest mb-4">
-            LIVE SYSTEM DEMONSTRATIONS
-          </Badge>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-heading mb-3">
+            Live System Demonstrations
+          </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight mb-4">
-            See ZENIVIXON{" "}
-            <span className="text-gradient-animated">In Action</span>
+            See ZENIVIXON In Action
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
             Watch real-time live demonstrations of our deployed systems — explore our desktop AI workstations, enterprise web platforms, semantic RAG pipelines, and autonomous swarms operating in production.
@@ -98,11 +95,8 @@ export function VideoShowcaseSection() {
         </motion.div>
 
         {/* Project Selector Tab Bar */}
-        <motion.div
+        <div
           className="flex items-center justify-start lg:justify-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none px-2"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.1 }}
           role="tablist"
           aria-label="Live Demo Projects"
         >
@@ -118,39 +112,30 @@ export function VideoShowcaseSection() {
                   setHasInteracted(true);
                   setIsYoutubeLoaded(true);
                 }}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold font-heading transition-all shrink-0 flex items-center gap-2 cursor-pointer ${
+                className={`px-4 py-2.5 rounded-xl text-xs font-semibold font-heading transition-colors shrink-0 flex items-center gap-2 cursor-pointer ${
                   isSelected
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30 ring-2 ring-blue-500/50 scale-[1.02]"
-                    : "bg-white dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    ? "bg-blue-600 text-white shadow-sm"
+                    : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
                 }`}
               >
-                <span className={`w-2 h-2 rounded-full ${isSelected ? "bg-white animate-pulse" : "bg-blue-500"}`} />
                 <span className="font-mono text-[11px] opacity-75">0{idx + 1}.</span>
                 <span className="truncate max-w-[150px] sm:max-w-none">{p.title}</span>
               </button>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Video Player Main Container */}
-        <motion.div
-          className="relative max-w-5xl mx-auto mb-8"
-          initial={{ opacity: 0, y: 40, scale: 0.97 }}
-          animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.17, 0.55, 0.55, 1] }}
-        >
-          {/* Glowing Ambient Light behind video */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/20 via-cyan-400/15 to-purple-500/20 blur-3xl rounded-3xl scale-95 opacity-60 pointer-events-none" />
-
-          <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl shadow-blue-900/20 group bg-slate-950 aspect-[16/9]">
+        <div className="relative max-w-5xl mx-auto mb-8">
+          <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg bg-slate-950 aspect-[16/9] group">
             
             {/* Top Badge Overlay */}
             <div className="absolute top-4 left-4 z-20 flex items-center gap-2 pointer-events-none">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/85 backdrop-blur-md border border-white/10 text-white text-xs font-bold font-heading tracking-wider shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                <span>LIVE SYSTEM DEMO</span>
+              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/85 border border-white/10 text-white text-xs font-semibold font-heading tracking-wide">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>System Demo</span>
               </div>
-              <span className="hidden sm:inline-block px-3 py-1.5 rounded-full bg-blue-950/80 backdrop-blur-md border border-blue-500/30 text-blue-300 text-xs font-semibold">
+              <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-slate-900/80 border border-white/10 text-slate-200 text-xs font-medium">
                 {activeProject.categoryLabel}
               </span>
             </div>
@@ -204,16 +189,9 @@ export function VideoShowcaseSection() {
                     className="absolute inset-0 flex items-center justify-center cursor-pointer z-10"
                     onClick={togglePlay}
                   >
-                    <motion.div
-                      className="relative w-18 h-18 flex items-center justify-center"
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <div className="absolute w-20 h-20 rounded-full bg-blue-600/30 animate-ping" />
-                      <div className="relative w-16 h-16 rounded-full bg-blue-600 shadow-lg shadow-blue-600/40 flex items-center justify-center">
-                        <Play className="w-7 h-7 text-white ml-1" fill="white" />
-                      </div>
-                    </motion.div>
+                    <div className="relative w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-500 shadow-lg flex items-center justify-center transition-colors">
+                      <Play className="w-7 h-7 text-white ml-1" fill="white" />
+                    </div>
                   </div>
                 )}
               </>
@@ -240,24 +218,17 @@ export function VideoShowcaseSection() {
                   alt={activeProject.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 1024px"
-                  className="object-cover object-top opacity-90 group-hover/yt:opacity-100 group-hover/yt:scale-105 transition-all duration-700 ease-out"
+                  className="object-cover object-top opacity-90 group-hover/yt:opacity-100 transition-opacity duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
 
                 {/* Center play button */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 z-10">
-                  <motion.div
-                    className="relative w-18 h-18 flex items-center justify-center"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <div className="absolute w-20 h-20 rounded-full bg-blue-600/30 animate-ping" />
-                    <div className="relative w-16 h-16 rounded-full bg-blue-600 shadow-lg shadow-blue-600/40 flex items-center justify-center">
-                      <Play className="w-7 h-7 text-white ml-1" fill="white" />
-                    </div>
-                  </motion.div>
-                  <span className="text-xs sm:text-sm font-semibold font-heading text-white px-4 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/10 shadow-lg">
-                    Click to Play Live Demonstration
+                  <div className="relative w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-500 shadow-lg flex items-center justify-center transition-colors">
+                    <Play className="w-7 h-7 text-white ml-1" fill="white" />
+                  </div>
+                  <span className="text-xs sm:text-sm font-semibold font-heading text-white px-4 py-1.5 rounded-full bg-slate-900/85 border border-white/10">
+                    Click to Play Demonstration
                   </span>
                 </div>
               </div>
@@ -265,14 +236,14 @@ export function VideoShowcaseSection() {
           </div>
 
           {/* Active Project Info Card Below Video */}
-          <div className="mt-4 p-5 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="mt-4 p-5 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1 max-w-2xl">
-              <div className="flex items-center gap-2">
-                <Badge variant="cyan" size="sm" className="font-semibold text-[10px]">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="slate" size="sm" className="font-semibold text-[11px]">
                   {activeProject.categoryLabel}
                 </Badge>
                 {activeProject.status && (
-                  <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                  <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     {activeProject.status}
                   </span>
@@ -288,35 +259,26 @@ export function VideoShowcaseSection() {
 
             <Link
               href={`/projects/${activeProject.slug}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-600/20 shrink-0 self-start md:self-auto transition-all transform hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shrink-0 self-start md:self-auto transition-colors"
             >
               <span>Explore Case Study</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Features Pills */}
-        <motion.div
-          className="flex flex-wrap items-center justify-center gap-3 pt-4"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          {features.map((f, idx) => (
-            <motion.div
+        {/* Capabilities Strip */}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+          {features.map((f) => (
+            <div
               key={f.text}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold font-heading ${f.color}`}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.4, delay: 0.45 + idx * 0.05 }}
-              whileHover={{ scale: 1.05 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] text-slate-700 dark:text-slate-300 text-xs font-semibold font-heading"
             >
               {f.icon}
               {f.text}
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
       </div>
     </section>

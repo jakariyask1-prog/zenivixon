@@ -52,10 +52,10 @@ export function ProjectShowcaseSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
-          <div className="max-w-2xl space-y-4">
-            <Badge variant="blue" size="sm" className="font-semibold text-xs tracking-widest">
-              FLAGSHIP PRODUCTION SYSTEMS
-            </Badge>
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-heading">
+              Flagship Production Systems
+            </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight">
               Technical Proof. Real Business Results.
             </h2>
@@ -160,7 +160,7 @@ export function ProjectShowcaseSection() {
                     className="mt-4 flex items-center gap-2 text-xs text-blue-600 dark:text-blue-400 font-semibold cursor-pointer"
                     onClick={() => startInline(project.slug)}
                   >
-                    <PlayCircle className="w-4 h-4 animate-pulse" />
+                    <PlayCircle className="w-4 h-4" />
                     <span>Live Video Demonstration Ready (Click to Play)</span>
                   </div>
                 )}
@@ -289,7 +289,7 @@ export function ProjectShowcaseSection() {
                     <div className="relative z-20 flex flex-col items-center gap-3 p-4 text-center">
                       <div className="relative">
                         <div className="w-12 h-12 rounded-full border-2 border-blue-500/20 border-t-blue-500 animate-spin" />
-                        <PlayCircle className="w-6 h-6 text-blue-400 absolute inset-0 m-auto animate-pulse" />
+                        <PlayCircle className="w-6 h-6 text-blue-400 absolute inset-0 m-auto" />
                       </div>
                       <div className="space-y-1">
                         <p className="text-xs sm:text-sm font-bold text-white font-heading tracking-wide">
@@ -324,7 +324,7 @@ export function ProjectShowcaseSection() {
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-white text-center p-8">
                     <div className="space-y-3">
-                      <PlayCircle className="w-12 h-12 text-blue-400 mx-auto animate-pulse" />
+                      <PlayCircle className="w-12 h-12 text-blue-400 mx-auto" />
                       <p className="text-sm font-semibold">Live System Demonstration</p>
                       <a
                         href={activeVideo.url}

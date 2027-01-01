@@ -151,32 +151,18 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Column 2: Interactive Tools */}
+            {/* Column 2: Get Started */}
             <div className="space-y-4">
               <span className="text-xs font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400 block font-heading">
-                TOOLS & AUDITS
+                GET STARTED
               </span>
               <ul className="space-y-3">
-                <li>
-                  <Link href="/#roi-calculator" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium flex items-center justify-between transition-colors">
-                    <span>ROI Calculator</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                      FREE
-                    </span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/#live-agent-simulator" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium flex items-center justify-between transition-colors">
-                    <span>Agent Simulator</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
-                      LIVE
-                    </span>
-                  </Link>
-                </li>
                 {[
-                  { label: "Free 3-Min Audit", href: "/start-a-project" },
-                  { label: "Project Brief Wizard", href: "/start-a-project" },
-                  { label: "AI Consultant Widget", href: "/contact" },
+                  { label: "7-Day Pilot Sprint", href: "/#pilot-sprint" },
+                  { label: "Live System Demos", href: "/#demos" },
+                  { label: "Start a Project", href: "/start-a-project" },
+                  { label: "Case Studies", href: "/projects" },
+                  { label: "Direct Inquiry", href: "/contact" },
                 ].map((item) => (
                   <li key={item.label}>
                     <Link href={item.href} className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">
@@ -217,11 +203,8 @@ export function Footer() {
               </span>
               <ul className="space-y-3">
                 <li>
-                  <a href={COMPANY_INFO.channels.supportPortal} target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium flex items-center justify-between transition-colors">
-                    <span>Support Portal</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
-                      24/7
-                    </span>
+                  <a href={COMPANY_INFO.channels.supportPortal} target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">
+                    Support Portal
                   </a>
                 </li>
                 <li>

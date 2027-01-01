@@ -6,7 +6,7 @@ import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { Bot, Cpu, Network, Sparkles, CheckCircle2, ArrowRight, ArrowLeft, Send, Globe, Loader2, AlertCircle } from "lucide-react";
+import { Bot, Cpu, Network, Compass, CheckCircle2, ArrowRight, ArrowLeft, Send, Globe, Loader2, AlertCircle } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/constants";
 import { projectBriefSchema, type ProjectBriefFormData } from "@/lib/validations";
 
@@ -15,31 +15,31 @@ const projectTypes = [
     id: "ai-agents",
     title: "AI Agents & 24/7 Customer Support",
     desc: "Autonomous agents handling customer support, internal knowledge, or lead triage.",
-    icon: <Bot className="w-5 h-5 text-blue-600" />,
+    icon: <Bot className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
   },
   {
     id: "ai-automation",
     title: "Intelligent AI Workflow Automation",
     desc: "Automating document pipelines, invoices, ERP reconciliation, and reporting.",
-    icon: <Cpu className="w-5 h-5 text-cyan-600" />,
+    icon: <Cpu className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
   },
   {
     id: "software-web-development",
     title: "Custom Software & Web Development",
     desc: "Modern Next.js/React web platforms, custom SaaS applications, and AI software.",
-    icon: <Globe className="w-5 h-5 text-indigo-600" />,
+    icon: <Globe className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
   },
   {
     id: "ai-integration",
     title: "AI Integration & Vector RAG",
     desc: "Embedding RAG, vector search, or AI capabilities into existing CRM/databases.",
-    icon: <Network className="w-5 h-5 text-purple-600" />,
+    icon: <Network className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
   },
   {
     id: "custom-system",
     title: "Comprehensive Architecture Audit",
     desc: "Consultation on identifying AI opportunities across multiple business workflows.",
-    icon: <Sparkles className="w-5 h-5 text-emerald-600" />,
+    icon: <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
   },
 ];
 

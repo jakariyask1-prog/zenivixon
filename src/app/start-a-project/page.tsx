@@ -2,7 +2,6 @@ import React, { Suspense } from "react";
 import { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { StartProjectWizard } from "@/components/forms/StartProjectWizard";
-import { AutonomousAgentTerminalSection } from "@/components/sections/AutonomousAgentTerminalSection";
 import { MessageSquare, Loader2 } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/constants";
 
@@ -21,20 +20,6 @@ export default function StartAProjectPage() {
         description="Share your current manual bottlenecks, workflows, or AI integration goals. We will review your systems and provide a structured technical approach."
         breadcrumbs={[{ label: "Start a Project" }]}
       />
-
-      {/* Quick Jump Bar for Returning/Direct Visitors */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-2 flex justify-end">
-        <a
-          href="#start-project-form"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/80 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors shadow-xs"
-        >
-          <span>Skip Simulator &amp; Fill Intake Form</span>
-          <span>&darr;</span>
-        </a>
-      </div>
-
-      {/* Live AI Architecture Dispatcher & Scoping Simulator */}
-      <AutonomousAgentTerminalSection />
 
       <div id="start-project-form" className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Process Roadmap Explainer */}
