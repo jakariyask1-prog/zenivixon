@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   XCircle,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/components/ui/StaggerContainer";
 import { AmbientOrbs } from "@/components/ui/AmbientOrbs";
@@ -118,7 +117,6 @@ export function WhyZenivixonSection() {
           <div className="p-6 sm:p-8 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold font-heading uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
-                <Sparkles className="w-4 h-4" />
                 DIRECT HEAD-TO-HEAD COMPARISON
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white font-heading">

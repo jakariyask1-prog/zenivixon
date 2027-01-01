@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { Sparkles, Move } from "lucide-react";
+import { Move } from "lucide-react";
 
 const emptySubscribe = () => () => {};
 
@@ -615,7 +615,6 @@ export function EngineeringStackSection() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-widest mb-4 font-heading shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 animate-pulse text-blue-600 dark:text-blue-400" />
             <span>CORE ARCHITECTURE &amp; ECOSYSTEM</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight mb-4">

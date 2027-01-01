@@ -2,7 +2,6 @@
 
 import React from "react";
 import { InteractiveAgentSimulator } from "@/components/ui/InteractiveAgentSimulator";
-import { Sparkles } from "lucide-react";
 
 export function AgentSimulatorSection() {
   return (
@@ -18,7 +17,6 @@ export function AgentSimulatorSection() {
         {/* Prominent Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100/80 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-widest font-heading mb-4 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 animate-pulse" />
             <span>Interactive Live AI Agent Simulator</span>
           </div>
 

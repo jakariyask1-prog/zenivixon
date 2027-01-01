@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { ArrowRight, Cpu, CheckCircle2, ArrowUpRight, Sparkles, Globe, Headphones } from "lucide-react";
+import { ArrowRight, Cpu, CheckCircle2, ArrowUpRight, Globe, Headphones } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 // Zero-lag CSS entrance animations applied
 import { NeuralNetworkAnimation } from "@/components/ui/NeuralNetworkAnimation";
@@ -29,10 +29,7 @@ export function HeroSection() {
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
           <div className="hero-reveal-0">
             {/* Enhanced Premium Eyebrow Badge */}
-            <div className="inline-flex items-center justify-center gap-2.5 px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-blue-50/90 dark:bg-blue-950/40 border border-blue-200/90 dark:border-blue-800/80 text-blue-800 dark:text-blue-300 shadow-sm shadow-blue-500/10 hover:border-blue-300 dark:hover:border-blue-700 transition-all">
-              <div className="w-5 h-5 rounded-full bg-blue-600/10 dark:bg-blue-400/20 flex items-center justify-center text-blue-600 dark:text-blue-400 animate-pulse">
-                <Sparkles className="w-3.5 h-3.5" />
-              </div>
+            <div className="inline-flex items-center justify-center px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-blue-50/90 dark:bg-blue-950/40 border border-blue-200/90 dark:border-blue-800/80 text-blue-800 dark:text-blue-300 shadow-sm shadow-blue-500/10 hover:border-blue-300 dark:hover:border-blue-700 transition-all">
               <span className="text-xs sm:text-sm font-bold uppercase tracking-widest font-heading">
                 AI-FIRST TECHNOLOGY COMPANY
               </span>

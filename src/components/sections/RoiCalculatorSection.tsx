@@ -12,7 +12,6 @@ import {
   Zap,
   ArrowRight,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 
 export function RoiCalculatorSection() {
@@ -178,8 +177,7 @@ export function RoiCalculatorSection() {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#070e1e] border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-              <Sparkles className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#070e1e] border border-slate-200/80 dark:border-slate-800">
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Calculations are based on <strong>75% realistic automation coverage</strong> across customer triage, data syncing, lead enrichment, and document ops using custom AI pipelines.
               </p>

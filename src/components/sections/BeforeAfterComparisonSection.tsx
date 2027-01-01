@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { AmbientOrbs } from "@/components/ui/AmbientOrbs";
 import {
-  Sparkles,
   XCircle,
   CheckCircle2,
   AlertTriangle,
@@ -228,7 +227,6 @@ export function BeforeAfterComparisonSection() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 md:mb-12">
           <Badge variant="cyan" size="sm" className="font-semibold text-xs tracking-widest gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 animate-pulse" />
             WORKFLOW TRANSFORMATION
           </Badge>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight">
@@ -355,7 +353,6 @@ export function BeforeAfterComparisonSection() {
 
                 {/* Card Footer */}
                 <div className="pt-4 border-t border-white/10 text-xs font-medium text-emerald-400 flex items-center gap-2 relative z-10">
-                  <Sparkles className="w-4 h-4 shrink-0" />
                   <span>{current.after.bottomNote}</span>
                 </div>
               </div>

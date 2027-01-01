@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, MessageSquare, Clock, ShieldCheck, Mail, Sparkles, Send } from "lucide-react";
+import { ArrowRight, MessageSquare, Clock, ShieldCheck, Mail, Send } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { COMPANY_INFO } from "@/lib/constants";
@@ -58,7 +58,6 @@ export function FinalCtaSection() {
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                   <span>We evaluate requirements &amp; respond with a practical architecture plan.</span>
                 </div>
                 <Button
