@@ -1,97 +1,78 @@
 <svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#020817"/>
-      <stop offset="100%" stop-color="#0B132B"/>
-    </linearGradient>
-    <linearGradient id="aurora" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.25"/>
-      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.1"/>
-    </linearGradient>
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="50%" stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#10B981"/>
-    </linearGradient>
-  </defs>
-
   <!-- Background Base -->
-  <rect width="800" height="450" fill="url(#bgGrad)"/>
-  <rect width="800" height="450" fill="url(#aurora)"/>
+  <rect width="800" height="450" fill="#0B1120"/>
 
   <!-- Top Browser Frame Bar -->
   <rect x="24" y="20" width="752" height="44" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <circle cx="48" cy="42" r="5" fill="#EF4444"/>
-  <circle cx="66" cy="42" r="5" fill="#F59E0B"/>
-  <circle cx="84" cy="42" r="5" fill="#10B981"/>
+  <circle cx="48" cy="42" r="5" fill="#475569"/>
+  <circle cx="66" cy="42" r="5" fill="#475569"/>
+  <circle cx="84" cy="42" r="5" fill="#475569"/>
   
-  <rect x="110" y="31" width="360" height="22" rx="6" fill="#1E293B"/>
-  <text x="124" y="46" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500">https://zenivixon.com // Next.js 15 Enterprise Architecture</text>
+  <rect x="110" y="31" width="380" height="22" rx="6" fill="#1E293B"/>
+  <text x="124" y="46" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500">https://zenivixon.com - Next.js 16.5 Production Platform</text>
 
-  <rect x="630" y="30" width="134" height="24" rx="6" fill="#064E3B" stroke="#059669" stroke-width="1"/>
-  <text x="642" y="46" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">LCP 0.38s • 100/100</text>
+  <rect x="636" y="30" width="128" height="24" rx="6" fill="#064E3B" stroke="#059669" stroke-width="1"/>
+  <text x="650" y="46" fill="#6EE7B7" font-family="monospace" font-size="11" font-weight="700">STATUS: LIVE</text>
 
   <!-- Accent Divider -->
-  <rect x="24" y="70" width="752" height="2" fill="url(#accentLine)"/>
+  <rect x="24" y="70" width="752" height="1" fill="#1E293B"/>
 
-  <!-- Left Column: Interactive Agent Simulator Preview -->
-  <rect x="24" y="82" width="480" height="344" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="44" y="112" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">Live Agent Simulator &amp; Execution Terminal</text>
+  <!-- Left Column: App Architecture Overview -->
+  <rect x="24" y="82" width="480" height="344" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="44" y="112" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">Production App Router Architecture</text>
   <rect x="420" y="99" width="68" height="18" rx="9" fill="#1E3A8A"/>
-  <text x="432" y="112" fill="#60A5FA" font-family="monospace" font-size="9" font-weight="700">ACTIVE</text>
+  <text x="434" y="112" fill="#93C5FD" font-family="monospace" font-size="9" font-weight="700">LIVE</text>
 
-  <!-- Simulator Terminal Window -->
+  <!-- Route / Feature Summary Window -->
   <rect x="44" y="128" width="440" height="150" rx="8" fill="#020817" stroke="#1E293B"/>
-  <text x="60" y="152" fill="#38BDF8" font-family="monospace" font-size="11">[SIMULATOR] Initializing autonomous enterprise workflow...</text>
-  <text x="60" y="174" fill="#94A3B8" font-family="monospace" font-size="10">&gt; Step 1: Ingesting client CRM records via streaming webhook [200 OK]</text>
-  <text x="60" y="196" fill="#94A3B8" font-family="monospace" font-size="10">&gt; Step 2: Running ReAct verification loop across internal vector store</text>
-  <text x="60" y="218" fill="#34D399" font-family="monospace" font-size="10">&gt; Step 3: Generating deterministic dispatch payload in 240ms</text>
-  <text x="60" y="240" fill="#60A5FA" font-family="monospace" font-size="10">&gt; Execution complete. State synchronized with 0 errors.</text>
-  <rect x="60" y="254" width="8" height="12" fill="#38BDF8"/>
+  <text x="60" y="154" fill="#60A5FA" font-family="monospace" font-size="11">ZENIVIXON Web Platform (Next.js 16.5 + React 19)</text>
+  <text x="60" y="178" fill="#94A3B8" font-family="monospace" font-size="10">&gt; Static &amp; SSG routes compiled with Turbopack</text>
+  <text x="60" y="200" fill="#94A3B8" font-family="monospace" font-size="10">&gt; Streaming AI assistant widget with abort/timeout guards</text>
+  <text x="60" y="222" fill="#94A3B8" font-family="monospace" font-size="10">&gt; Zod-validated contact, brief &amp; newsletter API endpoints</text>
+  <text x="60" y="244" fill="#6EE7B7" font-family="monospace" font-size="10">&gt; Upstash Redis rate limiting &amp; dual light/dark themes</text>
 
   <!-- Metrics Grid Below Terminal -->
-  <rect x="44" y="292" width="138" height="66" rx="8" fill="#0F172A" stroke="#1E293B"/>
-  <text x="56" y="314" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10">Page Transition</text>
-  <text x="56" y="342" fill="#38BDF8" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">&lt; 280ms</text>
+  <rect x="44" y="292" width="138" height="66" rx="8" fill="#020817" stroke="#1E293B"/>
+  <text x="56" y="314" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10">Runtime</text>
+  <text x="56" y="342" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">React 19</text>
 
-  <rect x="195" y="292" width="138" height="66" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <rect x="195" y="292" width="138" height="66" rx="8" fill="#020817" stroke="#1E293B"/>
   <text x="207" y="314" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10">Framework</text>
-  <text x="207" y="342" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">Next.js 15</text>
+  <text x="207" y="342" fill="#60A5FA" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">Next.js 16.5</text>
 
-  <rect x="346" y="292" width="138" height="66" rx="8" fill="#0F172A" stroke="#1E293B"/>
-  <text x="358" y="314" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10">Cumulative Shift</text>
-  <text x="358" y="342" fill="#34D399" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">0.00 CLS</text>
+  <rect x="346" y="292" width="138" height="66" rx="8" fill="#020817" stroke="#1E293B"/>
+  <text x="358" y="314" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10">Styling</text>
+  <text x="358" y="342" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">Tailwind v4</text>
 
-  <rect x="44" y="370" width="440" height="42" rx="8" fill="#111827" stroke="#1E293B"/>
-  <text x="58" y="395" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="11" font-weight="500">Dual Theme Engine • Dynamic Shaders • Vercel Edge Serverless Rendering</text>
+  <rect x="44" y="370" width="440" height="42" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="58" y="395" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="11" font-weight="500">Accessible Light/Dark Themes • Lazy Video Embeds • TypeScript</text>
 
   <!-- Right Column: Architecture & Stack -->
-  <rect x="520" y="82" width="256" height="344" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="540" y="112" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">Engineering Ecosystem</text>
+  <rect x="520" y="82" width="256" height="344" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="540" y="112" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">Core Stack</text>
 
   <!-- Technology Card 1 -->
-  <rect x="540" y="128" width="216" height="52" rx="8" fill="#0F172A" stroke="#1E293B"/>
-  <circle cx="562" cy="154" r="10" fill="#2563EB"/>
-  <text x="582" y="148" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">App Router (v15)</text>
-  <text x="582" y="164" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Async Server Components &amp; SEO</text>
+  <rect x="540" y="128" width="216" height="52" rx="8" fill="#020817" stroke="#1E293B"/>
+  <circle cx="562" cy="154" r="9" fill="#2563EB"/>
+  <text x="582" y="148" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">App Router (v16.5)</text>
+  <text x="582" y="164" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Server Components &amp; SEO</text>
 
   <!-- Technology Card 2 -->
-  <rect x="540" y="190" width="216" height="52" rx="8" fill="#0F172A" stroke="#1E293B"/>
-  <circle cx="562" cy="216" r="10" fill="#06B6D4"/>
-  <text x="582" y="210" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Tailwind CSS 3.4</text>
-  <text x="582" y="226" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Fluid Glassmorphism &amp; Aurora</text>
+  <rect x="540" y="190" width="216" height="52" rx="8" fill="#020817" stroke="#1E293B"/>
+  <circle cx="562" cy="216" r="9" fill="#3B82F6"/>
+  <text x="582" y="210" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Tailwind CSS v4</text>
+  <text x="582" y="226" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Clean High-Contrast UI</text>
 
   <!-- Technology Card 3 -->
-  <rect x="540" y="252" width="216" height="52" rx="8" fill="#0F172A" stroke="#1E293B"/>
-  <circle cx="562" cy="278" r="10" fill="#10B981"/>
-  <text x="582" y="272" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Interactive Simulators</text>
-  <text x="582" y="288" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Client-Side State Telemetry</text>
+  <rect x="540" y="252" width="216" height="52" rx="8" fill="#020817" stroke="#1E293B"/>
+  <circle cx="562" cy="278" r="9" fill="#059669"/>
+  <text x="582" y="272" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Lead &amp; Brief APIs</text>
+  <text x="582" y="288" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Zod + Resend + Redis</text>
 
   <!-- Technology Card 4 -->
   <rect x="540" y="314" width="216" height="98" rx="8" fill="#1E293B" stroke="#334155"/>
-  <text x="554" y="338" fill="#38BDF8" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">Live Client Proof:</text>
-  <text x="554" y="358" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="10">Operating in real-time right</text>
-  <text x="554" y="374" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="10">now on this exact website.</text>
-  <text x="554" y="396" fill="#34D399" font-family="monospace" font-size="9" font-weight="700">✓ 100% Uptime • Zero Bloat</text>
+  <text x="554" y="338" fill="#60A5FA" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">Live Site:</text>
+  <text x="554" y="358" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="10">Running right now on</text>
+  <text x="554" y="374" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="10">zenivixon.com in production.</text>
+  <text x="554" y="396" fill="#6EE7B7" font-family="monospace" font-size="9" font-weight="700">Verified Build &amp; Types</text>
 </svg>

@@ -206,7 +206,7 @@ export function ContactForm() {
         size="md"
         disabled={isSubmitting}
         icon={isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-        className="w-full justify-center shadow-md shadow-blue-600/15 cursor-pointer disabled:opacity-70"
+        className="w-full justify-center cursor-pointer disabled:opacity-70"
       >
         {isSubmitting ? "Sending..." : "Send Message"}
       </Button>

@@ -5,55 +5,55 @@ export const SOLUTIONS_DATA: SolutionPillar[] = [
     slug: "ai-agents",
     title: "AI Agents & 24/7 Customer Support",
     shortTitle: "AI Agents & Support",
-    tagline: "Autonomous systems & 24/7 customer support agents executing real business tasks",
+    tagline: "Tool-using AI assistants handling support, knowledge lookups, and lead triage",
     positioning:
-      "24/7 AI Customer Support & Autonomous Decision Agents.",
+      "24/7 customer support and task assistants connected to your tools.",
     description:
-      "We engineer purpose-built autonomous AI agents and customer support copilots that interact with internal software, resolve customer inquiries in real time, process complex information, and assist human operators using Grounded & Validated AI, without fragility.",
+      "We build customer support and internal assistants that check live records, answer routine questions, and hand complex cases to your staff with full context.",
     problemStatement:
-      "High-value teams spend disproportionate hours on multi-step customer inquiry triage, repetitive ticket resolution, data synthesis, and manual follow-ups that traditional rule-based chatbots cannot handle.",
+      "Support and ops teams spend hours on repetitive ticket triage, status lookups, and follow-ups that rigid FAQ chatbots fail to answer.",
     solutionApproach:
-      "We design goal-oriented AI agents equipped with deterministic tool execution, sandboxed API access, validation checkpoints, and human-in-the-loop oversight for mission-critical reliability.",
+      "We pair language models with strict input/output schemas, restricted API permissions, and clear handoff rules so assistants stay accurate and safe to run.",
     features: [
       {
-        title: "24/7 AI Customer Support & Triage",
+        title: "24/7 Customer Support & Triage",
         description:
-          "Context-aware agents resolving complex customer inquiries, verifying account status in CRMs, and routing edge cases with full conversation history.",
-        outcome: "Sub-minute response times, 24/7 coverage, and consistent resolution quality.",
+          "Assistants that answer common inquiries, verify account status in your CRM, and route edge cases with a neat summary.",
+        outcome: "Faster first replies around the clock with consistent tone.",
       },
       {
-        title: "Internal Knowledge & Operations Assistants",
+        title: "Internal Knowledge & Ops Assistants",
         description:
-          "Secure agents querying internal databases, SOPs, and technical documentation to assist engineers and operations staff.",
-        outcome: "Instant access to verified institutional knowledge.",
+          "Private search and Q&A over internal docs, SOPs, and wikis so staff find answers without digging through folders.",
+        outcome: "Quicker access to verified company documentation.",
       },
       {
-        title: "Lead Qualification & Sales Ingestion",
+        title: "Lead Qualification & Intake",
         description:
-          "Intelligent conversational agents qualifying inbound opportunities, scoring intent, and scheduling consultations directly on calendar.",
-        outcome: "Higher conversion velocity with zero missed inbound leads.",
+          "Conversational web intake that asks follow-up questions, scores fit against your criteria, and books calls on your calendar.",
+        outcome: "Fewer missed inbound inquiries outside office hours.",
       },
       {
-        title: "Document Processing & Research Agents",
+        title: "Document & Research Assistants",
         description:
-          "Agents analyzing incoming reports, invoices, and contracts, extracting structured data, and synthesizing executive summaries.",
-        outcome: "Elimination of manual document extraction bottlenecks.",
+          "Tools that read incoming PDFs, invoices, and reports, pull structured fields, and draft short summaries for review.",
+        outcome: "Less time spent skimming repetitive paperwork.",
       },
     ],
     useCases: [
       {
         title: "Multi-Channel Customer Support",
-        description: "Automate tier-1 and tier-2 customer support across email, webchat, WhatsApp, and ticketing platforms.",
+        description: "Handle common questions across email, webchat, WhatsApp, and helpdesks.",
         targetRole: "Customer Operations & Support Leaders",
       },
       {
         title: "Internal Knowledge Discovery",
-        description: "Empower distributed teams to query company wikis, code repos, and policy libraries naturally.",
+        description: "Let remote teams search SOPs, policy libraries, and technical notes naturally.",
         targetRole: "CTOs & Engineering Managers",
       },
       {
-        title: "Autonomous Inbound Triage",
-        description: "Qualify, categorize, and enrich incoming enterprise sales inquiries 24/7.",
+        title: "Inbound Lead Triage",
+        description: "Qualify, tag, and enrich new sales inquiries as soon as they arrive.",
         targetRole: "Sales & Marketing Directors",
       },
     ],
@@ -61,22 +61,22 @@ export const SOLUTIONS_DATA: SolutionPillar[] = [
       {
         step: "01",
         title: "Task & Decision Mapping",
-        description: "Isolate the exact steps, tool permissions, and edge cases required for the target workflow.",
+        description: "List the exact steps, API permissions, and edge cases the assistant should handle.",
       },
       {
         step: "02",
-        title: "Agent Architecture & Guardrails",
-        description: "Configure deterministic logic, output schema validations, and fallback safety boundaries.",
+        title: "Schema & Safety Rules",
+        description: "Define validation checks, allowed actions, and human escalation triggers.",
       },
       {
         step: "03",
         title: "Tool & API Integration",
-        description: "Connect the agent directly to your CRM, databases, messaging channels, and internal APIs.",
+        description: "Connect directly to your CRM, database, helpdesk, or messaging channels.",
       },
       {
         step: "04",
-        title: "Controlled Pilot & Deployment",
-        description: "Deploy in shadow mode with real data, verify accuracy thresholds, and scale to full production.",
+        title: "Pilot & Rollout",
+        description: "Run side by side with your team on real tickets before opening full traffic.",
       },
     ],
   },
@@ -84,78 +84,78 @@ export const SOLUTIONS_DATA: SolutionPillar[] = [
     slug: "ai-automation",
     title: "AI Workflow & Business Automation",
     shortTitle: "AI Automation",
-    tagline: "Transform manual operational bottlenecks into intelligent automated workflows",
+    tagline: "Turn repetitive manual tasks into reliable background workflows",
     positioning:
-      "Manual process → Intelligent workflow → Automation → Maximum efficiency.",
+      "Manual steps -> Structured pipeline -> Automated sync -> Fewer mistakes.",
     description:
-      "We replace fragile manual steps and rigid legacy automations with adaptive, AI-driven pipelines that parse unstructured data, trigger downstream business events, and keep operations running reliably around the clock.",
+      "We replace copy-paste work and brittle scripts with background pipelines that read messy inputs, validate fields, and update your business apps automatically.",
     problemStatement:
-      "Businesses suffer from fractured processes where human staff act as 'glue' between disparate tools—retyping data, reviewing PDFs, verifying invoices, and generating repetitive reports.",
+      "Staff ends up acting as glue between disconnected apps: retyping data, checking PDFs, fixing spreadsheet rows, and writing weekly status emails.",
     solutionApproach:
-      "We connect your software ecosystem with intelligent workflow orchestration that handles unstructured inputs (emails, scans, spreadsheets) and converts them into validated, actionable data automatically.",
+      "We connect your existing tools with webhook pipelines and structured validation so unstructured emails, scans, and sheets turn into clean records.",
     features: [
       {
-        title: "Intelligent Document & Invoice Pipelines",
+        title: "Document & Invoice Pipelines",
         description:
-          "Extract, validate, and reconcile data from receipts, invoices, bills of lading, and legal forms directly into your ERP/accounting tools.",
-        outcome: "Eliminate manual data entry errors and accelerate processing cycles.",
+          "Extract line items from receipts, invoices, and forms, verify totals, and post validated records into accounting software.",
+        outcome: "Less manual rekeying and faster reconciliation.",
       },
       {
-        title: "CRM & Inbound Lead Automation",
+        title: "CRM & Lead Sync Workflows",
         description:
-          "Automatically enrich incoming leads, score buyer fit using AI, generate custom briefs, and trigger targeted follow-up workflows.",
-        outcome: "Instant lead engagement with tailored business context.",
+          "Enrich incoming form submissions, tag buyer fit, draft quick summaries, and notify the right owner in Slack or email.",
+        outcome: "Faster follow-up with better context before calls.",
       },
       {
-        title: "Automated Reporting & Data Synthesis",
+        title: "Automated Reporting",
         description:
-          "Aggregate metrics across multiple software platforms and generate daily/weekly executive narrative summaries automatically.",
-        outcome: "Clear visibility into operational performance without manual reporting prep.",
+          "Pull numbers from several tools on a schedule and send readable daily or weekly summaries to your team.",
+        outcome: "Clear visibility without manual spreadsheet prep.",
       },
       {
-        title: "Cross-Platform Workflow Orchestration",
+        title: "Cross-App Webhook Pipelines",
         description:
-          "Bridge legacy systems and modern cloud applications using custom webhooks, event listeners, and AI validation layers.",
-        outcome: "Unified operations across previously disconnected platforms.",
+          "Link older systems and SaaS tools using custom webhooks, retries, and structured error logging.",
+        outcome: "Consistent records across tools your team already uses.",
       },
     ],
     useCases: [
       {
-        title: "Accounts Payable & Invoice Auditing",
-        description: "Ingest vendor invoices, match purchase orders, and flag discrepancies for human review.",
+        title: "Accounts Payable & Invoice Checks",
+        description: "Read vendor invoices, match purchase orders, and flag mismatches for review.",
         targetRole: "Finance & Operations Executives",
       },
       {
-        title: "E-commerce & Inventory Synchronization",
-        description: "Reconcile supplier feeds, update stock levels, and automate catalog enrichment with AI.",
+        title: "E-commerce & Catalog Sync",
+        description: "Clean up supplier CSV sheets, map categories, and sync stock across storefronts.",
         targetRole: "E-Commerce Operations Managers",
       },
       {
-        title: "Compliance & Contract Ingestion",
-        description: "Parse newly signed agreements, extract key obligations, and populate compliance calendars.",
+        title: "Contract & Compliance Intake",
+        description: "Pull key dates and clauses from signed agreements into tracking calendars.",
         targetRole: "Legal & Administrative Teams",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Process Audit & ROI Analysis",
-        description: "Identify high-volume manual bottlenecks and quantify potential efficiency gains.",
+        title: "Workflow Audit",
+        description: "Find the repetitive steps consuming the most team hours and define success targets.",
       },
       {
         step: "02",
-        title: "Pipeline Design & Parsing Logic",
-        description: "Build robust extraction schemas and validation tests for unstructured data inputs.",
+        title: "Pipeline & Schema Design",
+        description: "Write parsing logic and sanity checks for messy PDFs, emails, or CSV feeds.",
       },
       {
         step: "03",
-        title: "System Synchronization",
-        description: "Connect target endpoints (CRMs, ERPs, databases) with automated retry and error-logging logic.",
+        title: "System Sync",
+        description: "Wire into CRMs, ERPs, and databases with retries and alert notifications.",
       },
       {
         step: "04",
-        title: "Monitoring & Continuous Tuning",
-        description: "Implement observability dashboards to track throughput, error rates, and automated execution health.",
+        title: "Monitoring & Tuning",
+        description: "Track run logs, edge-case exceptions, and accuracy as document layouts change.",
       },
     ],
   },
@@ -163,78 +163,78 @@ export const SOLUTIONS_DATA: SolutionPillar[] = [
     slug: "software-web-development",
     title: "Custom Software & Modern Web Development",
     shortTitle: "Software & Web Dev",
-    tagline: "High-performance modern web platforms, custom SaaS applications, and AI-native software",
+    tagline: "Fast web platforms, client portals, SaaS apps, and desktop tools",
     positioning:
-      "Enterprise Web Architecture + Custom AI Software Development.",
+      "Modern web engineering and practical AI features built together.",
     description:
-      "We design and build bespoke software applications, responsive Next.js/React web platforms, customer portals, and AI-powered SaaS interfaces engineered for maximum speed, security, and effortless scalability.",
+      "We build custom web applications, responsive Next.js/React portals, internal dashboards, and desktop tools designed for speed, security, and maintainability.",
     problemStatement:
-      "Businesses require modern, scalable web applications with native AI capabilities, but struggle with sluggish legacy codebases, poor UX conversions, and fragmented agency teams that lack deep AI engineering experience.",
+      "Older portals feel sluggish and hard to update, and adding AI features on top often results in clunky bolt-on widgets.",
     solutionApproach:
-      "We engineer production-grade web and software architectures using clean TypeScript, modern component design systems, secure cloud backends, and deeply embedded AI capabilities.",
+      "We ship clean TypeScript and Python codebases with straightforward layouts, solid backend APIs, and AI features built directly into the user flow.",
     features: [
       {
-        title: "Modern Next.js & React Web Platforms",
+        title: "Next.js & React Web Platforms",
         description:
-          "High-speed, SEO-optimized web applications with modern design aesthetics, intuitive user interfaces, and mobile-first responsiveness.",
-        outcome: "Sub-second page loads, higher user engagement, and elevated brand trust.",
+          "Fast, mobile-friendly websites and apps with accessible markup, SEO structure, and clean component architecture.",
+        outcome: "Quick loads and a maintainable frontend codebase.",
       },
       {
         title: "Custom SaaS & Client Portals",
         description:
-          "Full-stack software platforms with role-based access control, billing integration, analytics dashboards, and multi-tenant security.",
-        outcome: "Scalable digital infrastructure built for recurring business operations.",
+          "Role-based workspaces, billing setup, project dashboards, and PDF/CSV exports built for everyday customer use.",
+        outcome: "One organized place for tracking work and sharing files.",
       },
       {
-        title: "Embedded AI Features & Copilots",
+        title: "Embedded AI Features",
         description:
-          "Native AI copilot sidebars, natural language search, intelligent content drafting, and automated suggestions embedded directly in your app.",
-        outcome: "Dramatically improved software utility and competitive product differentiation.",
+          "Inline search, record summaries, draft replies, and natural-language filters built straight inside your existing interface.",
+        outcome: "Useful AI help right where users already work.",
       },
       {
-        title: "High-Throughput Backend & Cloud Architecture",
+        title: "Backend APIs & Cloud Setup",
         description:
-          "Scalable backend APIs using FastAPI/Node.js, PostgreSQL/Redis databases, Docker containerization, and enterprise security standards.",
-        outcome: "Rock-solid uptime, deterministic execution, and predictable performance under load.",
+          "FastAPI or Node.js services backed by PostgreSQL/Redis, Docker deployment, and sensible rate limiting.",
+        outcome: "Predictable performance and straightforward operations.",
       },
     ],
     useCases: [
       {
-        title: "AI-Powered SaaS Product Launches",
-        description: "Transform your product vision into a production-ready SaaS application with integrated AI features.",
-        targetRole: "Founders & Digital Product Leaders",
+        title: "SaaS Product Launches",
+        description: "Take a product idea from prototype to a working multi-user web app.",
+        targetRole: "Founders & Product Leaders",
       },
       {
-        title: "Internal Operations & Admin Dashboards",
-        description: "Build custom internal software that unifies your team's operational workflows.",
+        title: "Internal Admin Dashboards",
+        description: "Replace scattered spreadsheets with one clean internal tool.",
         targetRole: "Operations Directors & COOs",
       },
       {
-        title: "Customer & Client Collaboration Portals",
-        description: "Launch modern customer self-service portals with integrated AI support and real-time status.",
-        targetRole: "Customer Experience Leaders & CTOs",
+        title: "Client Collaboration Portals",
+        description: "Give clients live status updates, reports, and support in one place.",
+        targetRole: "Client Services & CTOs",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Product Architecture & UX Design",
-        description: "Define technical stack, wireframes, user personas, database schemas, and AI interaction flows.",
+        title: "Scope & Wireframes",
+        description: "Lock down core screens, database tables, roles, and API boundaries.",
       },
       {
         step: "02",
-        title: "Full-Stack Agile Development",
-        description: "Engineer modular frontend components and secure backend microservices with rigorous code reviews.",
+        title: "Iterative Development",
+        description: "Build frontend and backend features in weekly milestones you can click through.",
       },
       {
         step: "03",
-        title: "Security & Performance Testing",
-        description: "Audit page speed, cross-device responsiveness, end-to-end security permissions, and API load handling.",
+        title: "Testing & Security Checks",
+        description: "Verify mobile layouts, auth rules, form validation, and speed before launch.",
       },
       {
         step: "04",
-        title: "Production Deployment & Support",
-        description: "Deploy to cloud infrastructure with CI/CD automation, monitoring telemetry, and ongoing maintenance.",
+        title: "Deployment & Handover",
+        description: "Deploy with CI/CD, clear docs, and full source code ownership.",
       },
     ],
   },
@@ -242,78 +242,78 @@ export const SOLUTIONS_DATA: SolutionPillar[] = [
     slug: "ai-integration",
     title: "AI System Integration & Vector RAG",
     shortTitle: "AI Integration & RAG",
-    tagline: "Embed AI intelligence directly into the software and databases your business already uses",
+    tagline: "Add search, summaries, and automation inside the software you already run",
     positioning:
-      "Integrate AI into the systems your business already uses.",
+      "Connect AI to your current databases and tools without rebuilding from scratch.",
     description:
-      "You do not need to discard existing software infrastructure to benefit from AI. We embed custom AI models, semantic search, vector pipelines, and intelligent capabilities directly into your current web apps, databases, and enterprise platforms.",
+      "You rarely need to replace working software to gain value from AI. We add semantic search, vector indexing, and API connectors alongside your existing apps.",
     problemStatement:
-      "Companies hesitate to adopt AI when faced with the prospect of expensive platform migrations or disruptive 'rip-and-replace' software projects.",
+      "Teams put off automation because vendors pitch expensive migrations instead of integrating with the systems already in place.",
     solutionApproach:
-      "We build clean, secure API adapters and microservices that inject AI intelligence directly into your existing databases, legacy backends, client portals, and SaaS tools without disrupting ongoing business operations.",
+      "We build lightweight API adapters and private search indexes that respect existing user permissions and leave core databases intact.",
     features: [
       {
-        title: "Custom Vector Databases & Retrieval (RAG)",
+        title: "Vector Search & RAG",
         description:
-          "Transform your proprietary product catalogs, manuals, and customer records into searchable semantic knowledge bases with pinpoint accuracy.",
-        outcome: "Answers grounded strictly in your verified business data.",
+          "Index manuals, product catalogs, and historical tickets so staff can search by meaning and get cited answers.",
+        outcome: "Replies grounded in your actual approved documents.",
       },
       {
-        title: "Legacy Database Natural Language Querying",
+        title: "Database Q&A & Summaries",
         description:
-          "Enable business leaders to ask natural language questions and receive accurate SQL analytics and synthesized charts automatically.",
-        outcome: "Instant business intelligence without manual data engineering tickets.",
+          "Let managers ask plain-English questions over approved read-only views and get structured summaries.",
+        outcome: "Faster answers without waiting on ad-hoc SQL exports.",
       },
       {
-        title: "Secure Enterprise API Connectors",
+        title: "API Middleware & Guards",
         description:
-          "Design dedicated middleware layers that sanitize data, manage LLM rate limits, enforce privacy compliance, and protect proprietary data.",
-        outcome: "Enterprise-grade security and predictable operational costs.",
+          "Dedicated backend layer handling rate limits, PII filtering, retries, and provider fallbacks.",
+        outcome: "Tighter control over data privacy and API spend.",
       },
       {
-        title: "Custom AI Microservices & Middleware",
+        title: "Focused Microservices",
         description:
-          "Develop dedicated backend modules in Python/TypeScript to handle classification, ranking, translation, and scoring workloads.",
-        outcome: "High-performance AI capabilities tailored to your exact domain requirements.",
+          "Small Python or TypeScript workers for classification, tagging, translation, or extraction tasks.",
+        outcome: "Easy to maintain and swap models later.",
       },
     ],
     useCases: [
       {
-        title: "Enterprise Semantic Search Portals",
-        description: "Replace keyword search with semantic AI search across massive internal content libraries.",
-        targetRole: "Product Managers & Engineering Directors",
+        title: "Internal Document Search",
+        description: "Upgrade basic keyword search across SOPs, PDFs, and company wikis.",
+        targetRole: "Product & Engineering Leads",
       },
       {
-        title: "Existing App AI Modernization",
-        description: "Equip your legacy software with generative draft assistants and AI analytics widgets.",
-        targetRole: "Startup Founders & SaaS Product Leads",
+        title: "Adding AI to Existing Apps",
+        description: "Drop draft helpers and summary cards into an established SaaS product.",
+        targetRole: "Founders & Engineering Teams",
       },
       {
-        title: "Legacy System Unification",
-        description: "Bridge isolated legacy ERP and CRM databases with modern AI translation layers.",
-        targetRole: "Chief Information Officers (CIOs)",
+        title: "Bridging Legacy Systems",
+        description: "Connect older ERP or CRM records with modern APIs and workflows.",
+        targetRole: "CIOs & Operations Leads",
       },
     ],
     process: [
       {
         step: "01",
-        title: "Architecture & Security Review",
-        description: "Assess existing system topology, data governance constraints, and latency requirements.",
+        title: "System & Privacy Review",
+        description: "Check existing APIs, access permissions, and data-handling limits.",
       },
       {
         step: "02",
-        title: "Adapter & RAG Implementation",
-        description: "Build custom embedding pipelines, vector indexing, and isolated API microservices.",
+        title: "Adapter & Index Build",
+        description: "Set up chunking, hybrid keyword/vector indexing, and API connectors.",
       },
       {
         step: "03",
-        title: "Integration & Regression Testing",
-        description: "Embed endpoints into existing apps, test backward compatibility, and benchmark latency.",
+        title: "Regression Testing",
+        description: "Test retrieval quality, permission filters, and fallback handling.",
       },
       {
         step: "04",
-        title: "Production Release & Maintenance",
-        description: "Deploy to production with real-time logging, failover fallbacks, and cost optimization monitors.",
+        title: "Launch & Tuning",
+        description: "Monitor logs, cost per request, and user feedback to keep quality steady.",
       },
     ],
   },

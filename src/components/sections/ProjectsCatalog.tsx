@@ -79,9 +79,9 @@ export function ProjectsCatalog() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(cat.value)}
-                className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all duration-200 shrink-0 flex items-center gap-2 cursor-pointer ${
+                className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold font-heading transition-colors shrink-0 flex items-center gap-2 cursor-pointer ${
                   isActive
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30 ring-2 ring-blue-500/40"
+                    ? "bg-slate-900 text-white dark:bg-blue-600"
                     : "bg-white dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60"
                 }`}
               >
@@ -103,11 +103,11 @@ export function ProjectsCatalog() {
         {/* Portfolio Live Counter */}
         <div className="text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center gap-2 shrink-0 self-start sm:self-auto">
           <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-          <span>Showing {filteredProjects.length} Verified Deliveries</span>
+          <span>{filteredProjects.length} Case Studies</span>
         </div>
       </div>
 
-      {/* Ultra-Clean & Attractive Projects Grid */}
+      {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 md:gap-8">
         {filteredProjects.length === 0 && (
           <div className="col-span-full text-center py-20 space-y-3">
@@ -124,14 +124,11 @@ export function ProjectsCatalog() {
         {filteredProjects.map((project) => (
           <div
             key={project.slug}
-            className="group relative rounded-3xl bg-white dark:bg-[#070d1d] border border-slate-200/80 dark:border-slate-800/80 p-5 sm:p-6 flex flex-col justify-between h-full transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/10 hover:border-blue-500/40 hover:-translate-y-1.5"
+            className="group relative rounded-2xl bg-white dark:bg-[#070d1d] border border-slate-200/80 dark:border-slate-800/80 p-5 sm:p-6 flex flex-col justify-between h-full premium-card-hover"
           >
-            {/* Top ambient illumination line on hover */}
-            <div className="absolute top-0 inset-x-8 h-[2px] bg-gradient-to-r from-transparent via-blue-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-t-3xl" />
-
             <div className="space-y-4 flex-1 flex flex-col">
-              {/* Premium Thumbnail Showcase Card */}
-              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900/90 border border-slate-200/60 dark:border-slate-800/60 group/thumb shadow-xs">
+              {/* Thumbnail */}
+              <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900/90 border border-slate-200/60 dark:border-slate-800/60 group/thumb shadow-xs">
                 <Link
                   href={`/projects/${project.slug}`}
                   className="block w-full h-full relative"
@@ -142,14 +139,14 @@ export function ProjectsCatalog() {
                     alt={project.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover/thumb:scale-105"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover/thumb:scale-[1.03]"
                   />
                 </Link>
 
-                {/* Floating Glass Badges */}
+                {/* Badges */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-20 pointer-events-none">
                   {/* Category Pill */}
-                  <span className="px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-white text-[10px] sm:text-[11px] font-semibold tracking-wide shadow-sm truncate max-w-[130px] sm:max-w-none">
+                  <span className="px-2.5 py-1 rounded-full bg-slate-950/75 border border-white/15 text-white text-[10px] sm:text-[11px] font-semibold tracking-wide truncate max-w-[130px] sm:max-w-none">
                     {project.categoryLabel}
                   </span>
 
@@ -161,32 +158,32 @@ export function ProjectsCatalog() {
                         e.stopPropagation();
                         openVideo({ title: project.title, url: project.videoUrl!, image: project.image });
                       }}
-                      className="pointer-events-auto px-2.5 py-1 rounded-full bg-blue-600/90 hover:bg-blue-600 text-white backdrop-blur-md border border-blue-400/30 text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-md shadow-blue-600/30 transition-transform active:scale-95 cursor-pointer"
-                      title="Watch live system demonstration"
+                      className="pointer-events-auto px-2.5 py-1 rounded-full bg-blue-600 hover:bg-blue-700 text-white border border-blue-500/40 text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase flex items-center gap-1.5 transition-colors cursor-pointer"
+                      title="Watch system demonstration"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                      <span>Live Demo</span>
+                      <span>Demo</span>
                     </button>
                   )}
                 </div>
 
                 {/* Desktop Hover Play / Explore Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent opacity-0 group-hover/thumb:opacity-100 transition-all duration-300 hidden md:flex items-center justify-center p-4 z-10 pointer-events-none group-hover/thumb:pointer-events-auto">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-200 hidden md:flex items-center justify-center p-4 z-10 pointer-events-none group-hover/thumb:pointer-events-auto">
                   {project.videoUrl ? (
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         openVideo({ title: project.title, url: project.videoUrl!, image: project.image });
                       }}
-                      className="px-4 py-2 rounded-xl bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-2xl hover:scale-105 transition-transform cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-sm hover:bg-slate-100 transition-colors cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5 fill-current text-blue-600" />
-                      <span>Watch Demonstration</span>
+                      <span>Watch Demo</span>
                     </button>
                   ) : (
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="px-4 py-2 rounded-xl bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-2xl hover:scale-105 transition-transform"
+                      className="px-4 py-2 rounded-xl bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-sm hover:bg-slate-100 transition-colors"
                     >
                       <span>Explore Case Study</span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-blue-600" />
@@ -202,14 +199,14 @@ export function ProjectsCatalog() {
                   <span className="truncate">{project.categoryLabel}</span>
                 </span>
                 {project.status && (
-                  <span className="text-[10.5px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 shrink-0 ml-2">
+                  <span className="text-[10.5px] text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1 shrink-0 ml-2">
                     <CheckCircle2 className="w-3 h-3 shrink-0" />
-                    <span>{project.status.split(" ")[0]} Active</span>
+                    <span>{project.status.split(" ")[0]}</span>
                   </span>
                 )}
               </div>
 
-              {/* Title with Consistent Minimum Height for Perfect Grid Symmetry */}
+              {/* Title with Consistent Minimum Height for Grid Symmetry */}
               <Link href={`/projects/${project.slug}`} className="block group/title">
                 <h3 className="text-base sm:text-lg md:text-[19px] font-bold text-slate-900 dark:text-white font-heading tracking-tight leading-snug group-hover/title:text-blue-600 dark:group-hover/title:text-blue-400 transition-colors line-clamp-2 min-h-[2.75rem] sm:min-h-[3.25rem]">
                   {project.title}
@@ -245,8 +242,8 @@ export function ProjectsCatalog() {
                 href={`/projects/${project.slug}`}
                 className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors group/link truncate"
               >
-                <span>Read Full Case Study</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover/link:translate-x-1 transition-transform" />
+                <span>Read Case Study</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover/link:translate-x-0.5 transition-transform" />
               </Link>
 
               {project.videoUrl && (
@@ -264,10 +261,10 @@ export function ProjectsCatalog() {
         ))}
       </div>
 
-      {/* Ultra-Fast Instant Video Demonstration Modal */}
+      {/* Video Demonstration Modal */}
       {activeVideo && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-6"
           onClick={() => closeVideo()}
         >
           <div
@@ -278,7 +275,7 @@ export function ProjectsCatalog() {
               <div className="flex items-center gap-2 min-w-0">
                 <PlayCircle className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
                 <h4 className="text-sm sm:text-base md:text-lg font-bold text-slate-900 dark:text-white font-heading truncate">
-                  {activeVideo.title} — Demonstration
+                  {activeVideo.title}: Demo
                 </h4>
               </div>
               <button

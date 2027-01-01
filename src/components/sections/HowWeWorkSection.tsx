@@ -6,42 +6,42 @@ const steps = [
   {
     step: "01",
     title: "Discover",
-    subtitle: "Audit Problem & Systems",
+    subtitle: "Map Workflow & Tools",
     icon: <Search className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "We begin by understanding your exact business challenge, current operational workflows, data silos, and the software tools your team already uses.",
+      "We walk through the exact bottleneck, data sources, and software your team relies on every day.",
   },
   {
     step: "02",
     title: "Design",
-    subtitle: "Architect Safe AI Logic",
+    subtitle: "Plan Safe Logic",
     icon: <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "We design a targeted AI and system architecture with clear deterministic guardrails, structured validation schemas, and safe escalation paths.",
+      "We define clear input/output schemas, permission limits, and fallback paths before writing code.",
   },
   {
     step: "03",
     title: "Build",
-    subtitle: "Engineer & Validate",
+    subtitle: "Code & Test",
     icon: <Code2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "We engineer the actual AI agents, automation pipelines, or integration adapters, testing rigorously against real operational business data.",
+      "We build the app, workflow, or support assistant and test it against real sample records and edge cases.",
   },
   {
     step: "04",
     title: "Integrate",
-    subtitle: "Connect Live Ecosystem",
+    subtitle: "Connect Live Tools",
     icon: <Layers className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "We connect the solution directly into your existing business ecosystem (CRMs, ERPs, databases, and APIs) with zero operational disruption.",
+      "We wire the solution into your CRM, database, email, or ERP while keeping your existing workflows running.",
   },
   {
     step: "05",
     title: "Improve",
-    subtitle: "Iterate & Scale Value",
+    subtitle: "Tune & Scale",
     icon: <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "We monitor live telemetry, gather real-world operator feedback, and continuously refine performance, accuracy, and throughput as you scale.",
+      "After launch we review real usage logs, gather team feedback, and refine speed and accuracy over time.",
   },
 ];
 
@@ -55,10 +55,10 @@ export function HowWeWorkSection() {
             How We Work
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight">
-            From Business Challenge to Working AI.
+            From Bottleneck to Working Software.
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-            We don&apos;t start with abstract technology or trendy models—we start with your business problem. Here is how we take you from operational bottleneck to a reliable, production AI system.
+            Five straightforward steps take a manual process from initial review to a reliable system your team uses daily.
           </p>
         </div>
 
@@ -95,10 +95,10 @@ export function HowWeWorkSection() {
         {/* Engineering Commitment Box */}
         <div className="mt-10 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 max-w-3xl mx-auto text-center space-y-2">
           <Badge variant="slate" size="sm" className="text-[11px] tracking-[0.14em]">
-            Our Engineering Principle
+            Working Principle
           </Badge>
           <p className="text-base font-semibold text-[#0F172A] dark:text-white font-heading leading-snug pt-1">
-            &ldquo;We won&apos;t just build something with AI. We understand what your business actually needs and engineer systems that work.&rdquo;
+            &ldquo;Start with what the business actually needs, then ship clean software that keeps working.&rdquo;
           </p>
         </div>
       </div>

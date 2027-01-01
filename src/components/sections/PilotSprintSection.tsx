@@ -29,7 +29,7 @@ export function PilotSprintSection() {
               Test Our Engineering with a 7-Day Pilot Sprint
             </h2>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-              We don&apos;t expect you to commit to long retainers with an agency you just discovered. See real, working AI automations deployed in your environment first.
+              Start small with a scoped 7-day build. Test a real automated workflow in your own environment before deciding on a larger engagement.
             </p>
           </div>
 
@@ -43,7 +43,7 @@ export function PilotSprintSection() {
                 1. Shipped in 7 Days
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">
-                We design, build, and deploy your first high-impact automated AI workflow or custom agent in under one week.
+                We scope, build, and deploy one high-impact workflow or support assistant in under a week.
               </p>
             </div>
 
@@ -55,7 +55,7 @@ export function PilotSprintSection() {
                 2. Direct Engineer Access
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">
-                Collaborate directly with senior AI automation engineers. Zero account managers, zero bureaucratic delay.
+                Talk directly with the developers writing your code. Fast answers, fewer handoffs, clear progress updates.
               </p>
             </div>
 
@@ -64,10 +64,10 @@ export function PilotSprintSection() {
                 <RefreshCw className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold text-white font-heading">
-                3. Performance Benchmarks
+                3. Clear Pass Criteria
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">
-                If the deployed automation doesn&apos;t meet your agreed velocity and accuracy benchmarks, you owe $0.
+                If the pilot misses the speed and accuracy targets agreed upfront, you owe $0.
               </p>
             </div>
           </div>

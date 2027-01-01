@@ -206,29 +206,3 @@
 .group:hover .img-hover-effect {
   transform: scale(1.025);
 }
-
-/* Kept for leadership showcase when real videos are published */
-.marquee-leadership-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-leadership-track {
-    animation: marquee-leadership 38s linear infinite;
-  }
-
-  .marquee-leadership-track:hover {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes marquee-leadership {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}

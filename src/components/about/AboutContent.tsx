@@ -9,7 +9,6 @@ import { COMPANY_VALUES, TEAM_MEMBERS } from "@/data/team";
 import { Department, TeamMember } from "@/types/team";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { BusinessLegalSection } from "@/components/about/BusinessLegalSection";
 import {
@@ -49,31 +48,27 @@ function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
 const STATS_DATA = [
   {
     icon: <Layers className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-    value: 100,
-    suffix: "%",
-    label: "Problem-First Architecture",
-    description: "Grounded & Validated AI, deterministic software design",
+    value: "100%",
+    label: "Problem-First Builds",
+    description: "Every system starts from a real team bottleneck, not a trend.",
   },
   {
     icon: <Cpu className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-    value: 100,
-    suffix: "%",
+    value: "100%",
     label: "Full Code & IP Ownership",
-    description: "Clients retain full ownership of all source code, workflows, and pipelines",
+    description: "You keep complete ownership of all source code, scripts, and pipelines.",
   },
   {
     icon: <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-    value: 24,
-    suffix: "/7",
-    label: "Autonomous AI Operations",
-    description: "Continuous automated workflows with human escalation",
+    value: "24/7",
+    label: "Always-On Workflows",
+    description: "Automated replies and background jobs with clear human handoff.",
   },
   {
     icon: <ShieldAlert className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-    value: 7,
-    suffix: "-Day",
+    value: "7-Day",
     label: "Pilot Sprints",
-    description: "Focused proof-of-concept deployed on your workflow",
+    description: "A focused working prototype tested directly on your workflow.",
   },
 ];
 
@@ -101,7 +96,7 @@ export function AboutContent() {
   return (
     <div className="relative overflow-hidden bg-[#FCFDFE] dark:bg-[#020817] text-[#0F172A] dark:text-slate-100 transition-colors duration-300">
       {/* Hero / Page Header Section */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-[#F1F5F9]/80 via-[#F8FAFC]/50 to-[#FCFDFE] dark:from-[#0f172a]/80 dark:via-[#070d1d]/60 dark:to-[#020817]">
+      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#F8FAFC] dark:bg-[#070d1d]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb Navigation */}
           <nav
@@ -132,7 +127,7 @@ export function AboutContent() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-                We are an AI-first technology company built on a single conviction: enterprise software and AI must solve real business problems, operate with deterministic reliability, and integrate with your existing systems.
+                We build software and automation systems around real day-to-day work so they hold up in production and plug cleanly into the tools your team already runs.
               </p>
             </div>
 
@@ -145,37 +140,27 @@ export function AboutContent() {
                 </span>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Serving forward-thinking enterprises &amp; B2B clients across the US, UK, Europe, Canada &amp; Australia.
+                Working directly with teams across the US, UK, Europe, Canada &amp; Australia from our licensed office in Khulna, Bangladesh.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Animated Metrics Strip */}
-      <section className="py-12 md:py-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/30">
+      {/* Metrics Strip */}
+      <section className="py-12 md:py-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#020817]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {STATS_DATA.map((stat, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700/60 transition-all group"
+                className="p-6 rounded-2xl bg-slate-50/70 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform">
-                    {stat.icon}
-                  </div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-heading">
-                    METRIC 0{idx + 1}
-                  </span>
+                <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+                  {stat.icon}
                 </div>
                 <div className="text-3xl font-extrabold text-[#0F172A] dark:text-white font-heading mb-1">
-                  <AnimatedCounter to={stat.value} suffix={stat.suffix} duration={2} />
+                  {stat.value}
                 </div>
                 <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 font-heading mb-1">
                   {stat.label}
@@ -183,43 +168,36 @@ export function AboutContent() {
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   {stat.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Main Content Area */}
-      <div className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32">
+      <div className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28">
         {/* Mission & Positioning */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <ScrollReveal direction="left" className="lg:col-span-7 space-y-6">
+          <ScrollReveal direction="left" className="lg:col-span-7 space-y-5">
             <Badge variant="blue" size="sm" className="font-semibold text-xs tracking-widest">
               OUR POSITIONING
             </Badge>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-heading leading-tight">
-              An AI-First Technology Partner for International Business.
+              A Practical Engineering Partner for Growing Teams.
             </h2>
             <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
-              ZENIVIXON was founded to bridge the gap between abstract AI research and practical enterprise operations. While large agencies offer generic retainers and superficial chatbots, we focus deeply on autonomous customer support agents, workflow automation, custom software, and system integrations.
+              Most businesses need working systems, not flashy slide decks or brittle chat widgets. We focus on support agents, document and CRM automations, custom web apps, and API integrations that remove repetitive manual steps.
             </p>
             <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
-              We serve business owners, CTOs, and operations leaders across the United States, United Kingdom, Europe, Canada, Australia, and other global markets who require focused, expert execution without corporate bureaucracy.
+              We collaborate directly with founders, CTOs, and operations leads across North America, Europe, and Australia with fast feedback loops and clear deliverables.
             </p>
           </ScrollReveal>
 
           <ScrollReveal direction="right" className="lg:col-span-5">
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-              className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none space-y-6 relative overflow-hidden group"
-            >
-              {/* Subtle top gradient aura */}
-              <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-blue-500/10 dark:bg-blue-500/20 blur-3xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
-
-              <div className="text-xs font-heading text-cyan-600 dark:text-cyan-400 uppercase tracking-widest font-bold flex items-center gap-1.5">
+            <div className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+              <div className="text-xs font-heading text-blue-600 dark:text-blue-400 uppercase tracking-widest font-bold flex items-center gap-1.5">
                 <Compass className="w-4 h-4" />
-                <span>Engineering Philosophy</span>
+                <span>How We Think</span>
               </div>
               <p className="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-white font-heading leading-snug">
                 &ldquo;{COMPANY_INFO.philosophy}&rdquo;
@@ -227,18 +205,18 @@ export function AboutContent() {
               <div className="space-y-3.5 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                  <span>Start by understanding the exact business bottleneck</span>
+                  <span>Start by mapping the exact manual bottleneck</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
-                  <span>Enforce deterministic validation and sandboxed tools</span>
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span>Enforce strict schema checks and isolated tools</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <span>Embed directly into your existing software stack</span>
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span>Connect directly into your existing software stack</span>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </ScrollReveal>
         </div>
 
@@ -303,18 +281,17 @@ export function AboutContent() {
                 <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-heading flex items-center gap-2">
                     <Award className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                    <span>Strategic Leadership &amp; Core Qualities:</span>
+                    <span>Leadership &amp; Focus:</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {founder.qualities?.map((qual, idx) => (
-                      <motion.div
+                      <div
                         key={idx}
-                        whileHover={{ x: 3 }}
                         className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300 font-medium"
                       >
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                         <span className="leading-snug">{qual}</span>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -322,17 +299,16 @@ export function AboutContent() {
                 {/* Strategic Expertise Tags */}
                 <div className="space-y-2.5 pt-2">
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-heading">
-                    Core Strategic Domains:
+                    Core Focus Areas:
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {founder.expertise.map((exp) => (
-                      <motion.span
+                      <span
                         key={exp}
-                        whileHover={{ scale: 1.05 }}
-                        className="text-xs font-heading px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold transition-colors"
+                        className="text-xs font-heading px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold"
                       >
                         {exp}
-                      </motion.span>
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -340,37 +316,31 @@ export function AboutContent() {
                 {/* Founder Direct Social Links */}
                 <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3">
                   {founder.linkedin && (
-                    <motion.a
-                      whileHover={{ scale: 1.04, y: -2 }}
-                      whileTap={{ scale: 0.98 }}
+                    <a
                       href={founder.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A66C2] text-white text-xs font-semibold hover:bg-[#084e96] transition-colors shadow-sm"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A66C2] text-white text-xs font-semibold hover:bg-[#084e96] transition-colors"
                     >
                       <LinkedInIcon className="w-4 h-4" />
                       <span>LinkedIn Profile</span>
                       <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-                    </motion.a>
+                    </a>
                   )}
                   {founder.facebook && (
-                    <motion.a
-                      whileHover={{ scale: 1.04, y: -2 }}
-                      whileTap={{ scale: 0.98 }}
+                    <a
                       href={founder.facebook}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1877F2] text-white text-xs font-semibold hover:bg-[#125ec2] transition-colors shadow-sm"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1877F2] text-white text-xs font-semibold hover:bg-[#125ec2] transition-colors"
                     >
                       <FacebookIcon className="w-4 h-4" />
                       <span>Facebook Profile</span>
                       <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-                    </motion.a>
+                    </a>
                   )}
                   {founder.portfolio && (
-                    <motion.a
-                      whileHover={{ scale: 1.04, y: -2 }}
-                      whileTap={{ scale: 0.98 }}
+                    <a
                       href={founder.portfolio}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -378,7 +348,7 @@ export function AboutContent() {
                     >
                       <Globe className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                       <span>Personal Portfolio</span>
-                    </motion.a>
+                    </a>
                   )}
                 </div>
               </div>
@@ -390,14 +360,14 @@ export function AboutContent() {
         <section className="space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <Badge variant="cyan" size="sm" className="font-semibold text-xs tracking-widest">
-                ENGINEERING &amp; SPECIALISTS
+              <Badge variant="blue" size="sm" className="font-semibold text-xs tracking-widest">
+                THE TEAM
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-heading">
-                Technical Specialists &amp; Systems Engineers
+                Engineers, Designers &amp; Growth Team
               </h2>
               <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                Standardized, high-density engineering profiles. Our clients work directly with the technical specialists architecting and deploying their systems.
+                Clients work directly with the specialists designing, coding, and shipping each project.
               </p>
             </div>
 
@@ -409,16 +379,16 @@ export function AboutContent() {
                   <button
                     key={dept}
                     onClick={() => setSelectedDept(dept)}
-                    className={`relative px-4 py-2 text-xs font-heading font-semibold rounded-xl transition-all duration-200 ${
+                    className={`relative px-4 py-2 text-xs font-heading font-semibold rounded-xl transition-colors cursor-pointer ${
                       isSelected
-                        ? "text-white shadow-sm"
+                        ? "text-white"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     {isSelected && (
                       <motion.div
                         layoutId="activeDeptPill"
-                        className="absolute inset-0 bg-blue-600 dark:bg-blue-600 rounded-xl"
+                        className="absolute inset-0 bg-slate-900 dark:bg-blue-600 rounded-xl"
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
                       />
                     )}
@@ -429,31 +399,27 @@ export function AboutContent() {
             </div>
           </div>
 
-          {/* Animated Filtered Cards Grid */}
+          {/* Filtered Cards Grid */}
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <AnimatePresence mode="popLayout">
               {filteredSpecialists.map((member: TeamMember, index: number) => (
                 <motion.div
                   key={member.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.96, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: -10 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                  className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-2xl hover:border-blue-300 dark:hover:border-blue-700/70 p-8 sm:p-10 flex flex-col justify-between transition-all group relative overflow-hidden"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25, delay: index * 0.03 }}
+                  className="rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 p-7 sm:p-8 flex flex-col justify-between transition-colors"
                 >
-                  {/* Subtle hover gradient glow */}
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-
-                  <div className="space-y-6 relative z-10">
-                    {/* Large Standard Portrait & Role Header */}
+                  <div className="space-y-6">
+                    {/* Portrait & Role Header */}
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-xl bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden">
                         {member.isOpenRole ? (
                           <div className="w-full h-full flex flex-col items-center justify-center p-4 bg-slate-900 text-center">
-                            <div className="w-11 h-11 rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-2.5">
-                              <UserPlus className="w-5 h-5 text-blue-400" />
+                            <div className="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-blue-400 mb-2.5">
+                              <UserPlus className="w-5 h-5" />
                             </div>
                             <span className="text-[11px] font-heading font-bold uppercase tracking-widest text-blue-300">
                               We&apos;re Hiring
@@ -483,7 +449,7 @@ export function AboutContent() {
                             </span>
                           )}
                         </div>
-                        <h3 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        <h3 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading">
                           {member.name}
                         </h3>
                         <p className="text-xs font-heading text-blue-600 dark:text-blue-400 font-semibold">
@@ -506,7 +472,7 @@ export function AboutContent() {
                     {member.qualities && (
                       <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                         <div className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-heading">
-                          Core Qualities:
+                          Core Strengths:
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           {member.qualities.map((qual, idx) => (
@@ -514,7 +480,7 @@ export function AboutContent() {
                               key={idx}
                               className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                               <span className="leading-snug">{qual}</span>
                             </div>
                           ))}
@@ -525,13 +491,13 @@ export function AboutContent() {
                     {/* Expertise Tags */}
                     <div className="space-y-2 pt-2">
                       <div className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-heading">
-                        Technical Stack &amp; Skills:
+                        Tools &amp; Skills:
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {member.expertise.map((exp) => (
                           <span
                             key={exp}
-                            className="text-xs font-heading px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium group-hover:border-slate-300 dark:group-hover:border-slate-600 transition-colors"
+                            className="text-xs font-heading px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium"
                           >
                             {exp}
                           </span>
@@ -540,8 +506,8 @@ export function AboutContent() {
                     </div>
                   </div>
 
-                  {/* Social Profiles & Verified Badge or Hiring Apply Link */}
-                  <div className="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 relative z-10">
+                  {/* Social Profiles or Hiring Apply Link */}
+                  <div className="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
                     {member.isOpenRole ? (
                       <div className="w-full flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2 text-xs font-heading font-medium text-slate-600 dark:text-slate-400">
@@ -550,19 +516,17 @@ export function AboutContent() {
                         </div>
                         <Link
                           href={member.applyLink || "/contact"}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-heading font-bold shadow-md shadow-blue-600/20 transition-all hover:scale-[1.03] active:scale-[0.98] group/apply cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-heading font-bold transition-colors cursor-pointer"
                         >
                           <span>Apply for Role</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 group-hover/apply:translate-x-0.5 group-hover/apply:-translate-y-0.5 transition-transform" />
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     ) : (
                       <>
                         <div className="flex items-center gap-2">
                           {member.linkedin && (
-                            <motion.a
-                              whileHover={{ scale: 1.08 }}
-                              whileTap={{ scale: 0.95 }}
+                            <a
                               href={member.linkedin}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -570,12 +534,10 @@ export function AboutContent() {
                             >
                               <LinkedInIcon className="w-3.5 h-3.5" />
                               <span>LinkedIn</span>
-                            </motion.a>
+                            </a>
                           )}
                           {member.facebook && (
-                            <motion.a
-                              whileHover={{ scale: 1.08 }}
-                              whileTap={{ scale: 0.95 }}
+                            <a
                               href={member.facebook}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -583,12 +545,10 @@ export function AboutContent() {
                             >
                               <FacebookIcon className="w-3.5 h-3.5" />
                               <span>Facebook</span>
-                            </motion.a>
+                            </a>
                           )}
                           {member.portfolio && (
-                            <motion.a
-                              whileHover={{ scale: 1.08 }}
-                              whileTap={{ scale: 0.95 }}
+                            <a
                               href={member.portfolio}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -596,12 +556,12 @@ export function AboutContent() {
                             >
                               <Globe className="w-3.5 h-3.5" />
                               <span>Portfolio</span>
-                            </motion.a>
+                            </a>
                           )}
                         </div>
                         <span className="text-xs font-heading text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/80">
                           <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                          Verified Specialist
+                          Verified Member
                         </span>
                       </>
                     )}
@@ -612,81 +572,81 @@ export function AboutContent() {
           </motion.div>
         </section>
 
-        {/* The ZENIVIXON Advantage: Why Choose Us vs Legacy Agencies */}
+        {/* Why Work With Us */}
         <section className="space-y-10">
           <ScrollReveal direction="up">
             <div className="max-w-3xl space-y-3">
               <Badge variant="blue" size="sm" className="font-semibold text-xs tracking-widest">
-                THE ZENIVIXON ADVANTAGE
+                WHY ZENIVIXON
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-heading">
-                Why Emerging &amp; Global Enterprises Choose Us Over Big Agencies.
+                How Working With a Focused Team Helps.
               </h2>
               <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                As a high-density, focused AI engineering company, we strip away the bloated overhead, non-technical middlemen, and months of delay common in traditional consulting firms.
+                Small senior teams avoid bloated retainers, non-technical middlemen, and slow handoffs common in larger consultancies.
               </p>
             </div>
           </ScrollReveal>
 
           {/* Comparison Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-700 transition-all space-y-4 flex flex-col justify-between">
+            <div className="p-7 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <Users className="w-5 h-5" />
                 </div>
                 <h3 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading">
                   Direct Engineer Access
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  No layers of non-technical sales reps or junior outsourcing. You work directly with the senior architects and engineers writing your code.
+                  You talk straight with the people designing and writing your code, with no layers of account managers in between.
                 </p>
               </div>
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                100% Transparent Technical Alignment
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                Clear Technical Alignment
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-700 transition-all space-y-4 flex flex-col justify-between">
+            <div className="p-7 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-900 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <h3 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading">
                   7-Day Pilot
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Start with a focused pilot before committing to a larger implementation. We prove our value on your actual business problem.
+                  Test a working build on your actual workflow before committing to a full implementation.
                 </p>
               </div>
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                7-Day Pilot • Measurable Value
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                7-Day Pilot &bull; Clear Targets
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-700 transition-all space-y-4 flex flex-col justify-between">
+            <div className="p-7 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <Zap className="w-5 h-5" />
                 </div>
                 <h3 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading">
-                  3x Faster Production Velocity
+                  Faster Shipping Cycles
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Using cutting-edge AI engineering workflows and modern modular stacks, we ship in 1–2 weeks what legacy consultancies spend months debating.
+                  Short iterations and modular stacks let us put usable software live in weeks instead of dragging out discovery for months.
                 </p>
               </div>
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                Agile Sprints • Live In Days, Not Quarters
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                Weekly Shipped Updates
               </div>
             </div>
           </div>
         </section>
 
-        {/* Company Principles with Number Indicators */}
+        {/* Company Principles */}
         <section className="space-y-10">
           <ScrollReveal direction="up">
             <div className="max-w-2xl space-y-3">
@@ -694,37 +654,27 @@ export function AboutContent() {
                 CORE PRINCIPLES
               </Badge>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-heading">
-                How We Approach Every Engineering Engagement
+                How We Approach Every Project
               </h2>
             </div>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {COMPANY_VALUES.map((val, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-700 transition-all space-y-4 relative overflow-hidden group"
+                className="p-7 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-xs space-y-3"
               >
-                {/* Top shining line on hover */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <div className="text-xs font-heading text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800">
-                    PRINCIPLE 0{idx + 1}
-                  </span>
+                <div className="text-xs font-heading text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider">
+                  Principle 0{idx + 1}
                 </div>
-                <h3 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <h3 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading">
                   {val.title}
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {val.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
@@ -732,19 +682,19 @@ export function AboutContent() {
         {/* Business & Legal Section */}
         <BusinessLegalSection />
 
-        {/* Scalable Growth Statement CTA Banner */}
+        {/* CTA Banner */}
         <ScrollReveal direction="up">
           <div className="rounded-2xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 p-8 sm:p-12 md:p-14 text-center space-y-5 shadow-xs">
             <p className="text-xs font-heading uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-semibold">
-              Focused today. Built for tomorrow.
+              Start a conversation
             </p>
 
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] dark:text-white font-heading max-w-3xl mx-auto">
-              Partner with ZENIVIXON for your AI &amp; Software initiatives.
+              Partner with ZENIVIXON on your next build.
             </h3>
 
             <p className="text-slate-600 dark:text-slate-300 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
-              Let us review your workflow and discuss how practical AI systems and modern software can elevate your business efficiency.
+              Share your current workflow and we will reply with a practical plan for automating or building it cleanly.
             </p>
 
             <div className="flex flex-wrap justify-center gap-3.5 pt-2">

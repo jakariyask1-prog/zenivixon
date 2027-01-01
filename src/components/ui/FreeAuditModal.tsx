@@ -138,7 +138,7 @@ export function FreeAuditModal({ isOpen, onClose }: FreeAuditModalProps) {
                     Get Your Custom Automation Teardown
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Share your current workflow bottleneck. We&apos;ll record a bespoke 3-minute video showing where AI agents can save you 10+ hours/week.
+                    Share your current workflow bottleneck. We&apos;ll record a short 3-minute video showing where automation can save your team time each week.
                   </p>
                 </div>
 
