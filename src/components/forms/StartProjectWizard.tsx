@@ -6,7 +6,7 @@ import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { Bot, Cpu, Network, Sparkles, CheckCircle2, ArrowRight, ArrowLeft, Send, Globe, Loader2, AlertCircle } from "lucide-react";
+import { Bot, Cpu, Network, Layers, CheckCircle2, ArrowRight, ArrowLeft, Send, Globe, Loader2, AlertCircle } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/constants";
 import { projectBriefSchema, type ProjectBriefFormData } from "@/lib/validations";
 
@@ -39,7 +39,7 @@ const projectTypes = [
     id: "custom-system",
     title: "Comprehensive Architecture Audit",
     desc: "Consultation on identifying AI opportunities across multiple business workflows.",
-    icon: <Sparkles className="w-5 h-5 text-emerald-600" />,
+    icon: <Layers className="w-5 h-5 text-emerald-600" />,
   },
 ];
 

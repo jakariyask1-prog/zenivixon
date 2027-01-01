@@ -49,7 +49,6 @@ export function SupportPortalBanner() {
             rel="noopener noreferrer"
             className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-200 border border-blue-400/20"
           >
-            <span className="text-base" role="img" aria-label="ticket">🎫</span>
             <span>Go to ZENIVIXON Support Portal</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
