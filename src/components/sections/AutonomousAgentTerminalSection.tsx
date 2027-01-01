@@ -56,13 +56,13 @@ const SCOPING_TEMPLATES: ScopingTemplate[] = [
       },
       {
         title: "Pilot Readiness Handover",
-        detail: "Zero downtime webhook listener ready for staging rollout in 10 business days.",
+        detail: "Zero downtime webhook listener ready for staging rollout within our 7-Day Pilot Sprint.",
         status: "READY FOR SPRINT",
       },
     ],
     specOutput: {
       architecture: "Multi-Agent Supervisor + Tool Sandbox",
-      pilotDelivery: "10-14 Business Days",
+      pilotDelivery: "7-Day Pilot Sprint",
       estimatedCostReduction: "88% Less Rep Workload",
       accuracyTarget: "99.4% Factual Grounding",
     },
@@ -91,13 +91,13 @@ const SCOPING_TEMPLATES: ScopingTemplate[] = [
       },
       {
         title: "Pilot Readiness Handover",
-        detail: "Live webhook dispatch connected to QuickBooks sandbox in 8 business days.",
+        detail: "Live webhook dispatch connected to QuickBooks sandbox inside 7 days.",
         status: "READY FOR SPRINT",
       },
     ],
     specOutput: {
       architecture: "Deterministic OCR + Schema Guardrail",
-      pilotDelivery: "7-10 Business Days",
+      pilotDelivery: "7-Day Pilot Sprint",
       estimatedCostReduction: "95% Reclaimed Accounting Hours",
       accuracyTarget: "99.98% Cent Precision",
     },
@@ -126,13 +126,13 @@ const SCOPING_TEMPLATES: ScopingTemplate[] = [
       },
       {
         title: "Pilot Readiness Handover",
-        detail: "Full bi-directional HubSpot pipeline sync ready in 10 business days.",
+        detail: "Full bi-directional HubSpot pipeline sync ready in 7 days.",
         status: "READY FOR SPRINT",
       },
     ],
     specOutput: {
       architecture: "Event-Driven Enrichment & Dispatcher",
-      pilotDelivery: "10 Business Days",
+      pilotDelivery: "7-Day Pilot Sprint",
       estimatedCostReduction: "3.2x Faster Deal Velocity",
       accuracyTarget: "100% CRM Record Hygiene",
     },

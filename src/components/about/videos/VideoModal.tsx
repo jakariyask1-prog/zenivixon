@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { AboutVideo } from "@/types/aboutVideo";
 import { Badge } from "@/components/ui/Badge";
+import { getYoutubeEmbedUrl } from "@/lib/utils";
 
 interface VideoModalProps {
   video: AboutVideo | null;
@@ -247,7 +248,15 @@ export function VideoModal({ video, isOpen, onClose }: VideoModalProps) {
 
             {/* Video Viewport - 100% UNCLUTTERED: NO TEXT ON TOP OF VIDEO */}
             <div className="relative aspect-video w-full bg-black flex items-center justify-center overflow-hidden">
-              {video.videoUrl ? (
+              {video.videoUrl && (video.videoUrl.includes("youtube.com") || video.videoUrl.includes("youtu.be")) ? (
+                <iframe
+                  src={getYoutubeEmbedUrl(video.videoUrl, true)}
+                  title={video.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              ) : video.videoUrl ? (
                 <>
                   <video
                     ref={videoRef}
@@ -387,7 +396,7 @@ export function VideoModal({ video, isOpen, onClose }: VideoModalProps) {
                       <Radio className="w-8 h-8 animate-pulse text-blue-400" />
                     </div>
                     <Badge variant="cyan" size="sm" className="mb-3">
-                      AUTHENTIC VIDEO &bull; STREAMING SOON
+                      CASE BRIEFING &bull; VIDEO COMING SOON
                     </Badge>
                     <h3 className="text-xl sm:text-2xl font-bold text-white font-heading mb-2">
                       {video.title}

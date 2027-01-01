@@ -1,6 +1,18 @@
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="48" height="48" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
-  <path d="M12 14L36 14L12 34L36 34" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="36" cy="14" r="3.5" fill="#06B6D4"/>
-  <circle cx="12" cy="34" r="3.5" fill="#2563EB"/>
+  <defs>
+    <linearGradient id="zxX" x1="20" y1="16" x2="41" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="zxTri" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M5 39L9.5 34.5V39H5Z" fill="url(#zxTri)"/>
+  <path d="M36 9H42.5L39.25 14L36 9Z" fill="url(#zxTri)"/>
+  <path d="M11 10.5H31.5L16.2 33.5H25.2L21.5 39H8.5L23.5 16H11V10.5Z" fill="#0B1B3B"/>
+  <path d="M27.8 20.5L31.4 24.4L36.8 16.5H42.5L34.3 28.2L42.5 39H36.3L30.8 31.6L25.2 39H19.4L27.9 27.6L24.2 23.6L27.8 20.5Z" fill="url(#zxX)"/>
 </svg>

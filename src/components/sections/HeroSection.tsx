@@ -1,12 +1,11 @@
 "use client";
-import Image from "next/image";
-import { ArrowRight, Cpu, CheckCircle2, ArrowUpRight, Globe, Headphones } from "lucide-react";
+import { ArrowRight, Cpu, CheckCircle2, ArrowUpRight, Globe, Headphones, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 // Zero-lag CSS entrance animations applied
 import { NeuralNetworkAnimation } from "@/components/ui/NeuralNetworkAnimation";
 import { RotatingTextBanner } from "@/components/ui/RotatingTextBanner";
-import { motion } from "framer-motion";
 import { FluidAuroraBackground } from "@/components/ui/FluidAuroraBackground";
+import { HeroPlatformShowcase } from "@/components/sections/HeroPlatformShowcase";
 
 export function HeroSection() {
   return (
@@ -75,7 +74,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="hero-reveal-4">
+          <div className="hero-reveal-4 space-y-4">
             {/* Trust & Focus Pillars */}
             <div className="pt-6 flex flex-wrap items-center justify-center gap-y-3 gap-x-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
               <div className="flex items-center gap-2">
@@ -95,30 +94,26 @@ export function HeroSection() {
                 <span>Existing System Integration</span>
               </div>
             </div>
+
+            {/* Enterprise Trust & Compliance Strip */}
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-2 rounded-2xl sm:rounded-full bg-white/75 dark:bg-slate-900/65 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 shadow-xs">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-100">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                Enterprise Standards:
+              </span>
+              <span>GDPR-Ready Architecture</span>
+              <span className="text-slate-300 dark:text-slate-700">&bull;</span>
+              <span>Strict NDA &amp; Full IP Ownership</span>
+              <span className="text-slate-300 dark:text-slate-700">&bull;</span>
+              <span>Direct Senior Engineers</span>
+              <span className="text-slate-300 dark:text-slate-700">&bull;</span>
+              <span>US / UK / EU Overlap</span>
+            </div>
           </div>
         </div>
 
-        {/* Premium Cover Photo Section */}
-        <motion.div className="mt-16 sm:mt-20 w-full max-w-6xl mx-auto relative group">
-          {/* Animated Glowing Aurora Backdrop */}
-          <div className="absolute -inset-2 sm:-inset-4 bg-gradient-to-r from-blue-500/30 via-cyan-400/30 to-indigo-500/30 blur-2xl rounded-[3rem] opacity-70 animate-[glow_4s_ease-in-out_infinite_alternate] z-0" />
-          
-          {/* Levitating Glass Container */}
-          <div className="p-2 sm:p-3 rounded-[2.5rem] bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border border-white/60 dark:border-white/10 shadow-2xl shadow-blue-900/20 relative z-10 animate-[float_6s_ease-in-out_infinite]">
-            <div className="rounded-3xl overflow-hidden relative border border-slate-200/50 dark:border-slate-800/50 bg-slate-100 dark:bg-slate-900">
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
-              <Image
-                src="/cover-photo.webp"
-                alt="ZENIVIXON Platform Integration"
-                width={1200}
-                height={675}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
-                className="w-full h-auto object-cover img-hover-effect transform group-hover:scale-105 transition-all duration-700 ease-out cursor-pointer"
-                priority
-              />
-            </div>
-          </div>
-        </motion.div>
+        {/* Adaptive Interactive Platform Showcase */}
+        <HeroPlatformShowcase />
       </div>
     </section>
   );

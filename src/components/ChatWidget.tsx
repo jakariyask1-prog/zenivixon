@@ -411,28 +411,22 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="pointer-events-auto transition-all duration-300 relative group flex items-center justify-center gap-2.5 sm:gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-1 rounded-full shadow-2xl hover:shadow-blue-500/50 cursor-pointer hover:scale-105 active:scale-95"
+          className="pointer-events-auto transition-all duration-300 relative group flex items-center justify-center gap-2.5 sm:gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 p-0.5 rounded-full shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 cursor-pointer hover:-translate-y-0.5 active:scale-95"
           aria-label="Open AI Consultant Chat"
         >
-          <div className="absolute inset-0 bg-white/20 rounded-full blur-md group-hover:blur-lg transition-all animate-pulse" />
-          <div className="relative flex items-center gap-2.5 sm:gap-3 bg-slate-900/30 backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 rounded-full border border-white/25 overflow-hidden">
+          <div className="relative flex items-center gap-2.5 sm:gap-3 bg-slate-900/20 backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 rounded-full border border-white/20 overflow-hidden">
             {/* Shine effect */}
-            <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12" />
-            
+            <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 pointer-events-none" />
+
             <div className="relative flex items-center justify-center">
-              <div className="absolute inset-0 bg-white/40 rounded-full animate-ping" style={{ animationDuration: '3s' }} />
-              <svg className="text-white relative z-10 w-5 h-5 sm:w-5.5 sm:h-5.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 mr-1.5 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+              <svg className="text-white relative z-10 w-4.5 h-4.5 sm:w-5 sm:h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z" />
               </svg>
             </div>
-            
-            <span className="text-white font-semibold text-xs sm:text-sm tracking-wide whitespace-nowrap flex items-center gap-1">
-              Ask anything 
-              <span className="inline-flex gap-0.5">
-                <span className="animate-bounce" style={{ animationDelay: '0ms' }}>.</span>
-                <span className="animate-bounce" style={{ animationDelay: '150ms' }}>.</span>
-                <span className="animate-bounce" style={{ animationDelay: '300ms' }}>.</span>
-              </span>
+
+            <span className="text-white font-semibold text-xs sm:text-sm tracking-wide whitespace-nowrap">
+              Ask AI Consultant
             </span>
           </div>
         </button>

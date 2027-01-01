@@ -114,9 +114,9 @@ export const INSIGHTS_DATA: InsightArticle[] = [
   },
   {
     slug: "the-14-day-pilot-sprint-de-risking-enterprise-ai",
-    title: "The 14-Day Pilot Sprint: How Forward-Thinking Companies De-Risk Enterprise AI",
+    title: "The 7-Day Pilot Sprint: How Forward-Thinking Companies De-Risk Enterprise AI",
     summary:
-      "Why months-long enterprise AI proofs-of-concept fail to deliver value, and how ZENIVIXON's structured 14-Day Pilot Sprint validates accuracy, security guardrails, and quantifiable ROI in production environments before full commitment.",
+      "Why months-long enterprise AI proofs-of-concept fail to deliver value, and how ZENIVIXON's structured 7-Day Pilot Sprint validates accuracy, security guardrails, and quantifiable ROI in production environments before full commitment.",
     category: "AI Architecture",
     readingTime: "6 min read",
     publishDate: "2026-07-22",
@@ -126,7 +126,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     },
     keyTakeaways: [
       "Protracted 6-month AI roadmaps usually succumb to scope creep and shifting model capabilities.",
-      "A 14-day scoped sprint isolates a single critical operational bottleneck to prove measurable ROI.",
+      "A 7-day scoped sprint isolates a single critical operational bottleneck to prove measurable ROI.",
       "Shadow deployment alongside human operators establishes clear baseline accuracy metrics.",
       "Executive stakeholders get verified performance telemetry before greenlighting wide-scale rollouts.",
     ],
@@ -136,12 +136,12 @@ export const INSIGHTS_DATA: InsightArticle[] = [
         body: "Enterprise leaders are frequently pitched expansive, multi-quarter AI transformation programs costing hundreds of thousands of dollars. Months into development, these projects often stall because they try to boil the ocean: unvalidated architectures, lack of production guardrails, and unclear success metrics leave stakeholders with expensive demos that never reach operational deployment.",
       },
       {
-        heading: "The ZENIVIXON 14-Day Sprint Framework",
-        body: "We built our 14-Day Pilot Sprint to reverse this paradigm. Instead of building abstract prototypes in isolated test sandboxes, we isolate one high-friction operational workflow—such as incoming ticket triage, invoice reconciliation, or lead qualification—and deploy a production-grade autonomous agent within two weeks.",
+        heading: "The ZENIVIXON 7-Day Sprint Framework",
+        body: "We built our 7-Day Pilot Sprint to reverse this paradigm. Instead of building abstract prototypes in isolated test sandboxes, we isolate one high-friction operational workflow—such as incoming ticket triage, invoice reconciliation, or lead qualification—and deploy a production-grade autonomous agent within one week.",
       },
       {
-        heading: "Days 1 to 14: Structured Execution",
-        body: "• Days 1–3 (Audit & Mapping): We map data boundaries, permissions, and exact output schemas.\n• Days 4–8 (Agent & Guardrail Engineering): We build deterministic pipelines with validation layers and API connectors.\n• Days 9–11 (Shadow Production Deployment): The agent runs in shadow mode alongside human operators, comparing speed and accuracy against existing benchmarks.\n• Days 12–14 (Telemetry & Executive Handover): We deliver live dashboard metrics, quantified ROI projections, and full production deployment keys.",
+        heading: "Days 1 to 7: Structured Execution",
+        body: "• Days 1–2 (Audit & Mapping): We map data boundaries, permissions, and exact output schemas.\n• Days 3–4 (Agent & Guardrail Engineering): We build deterministic pipelines with validation layers and API connectors.\n• Days 5–6 (Shadow Production Deployment): The agent runs in shadow mode alongside human operators, comparing speed and accuracy against existing benchmarks.\n• Day 7 (Telemetry & Executive Handover): We deliver live dashboard metrics, quantified ROI projections, and full production deployment keys.",
       },
       {
         heading: "Proving ROI Before Scaling",

@@ -17,7 +17,7 @@ export const ABOUT_VIDEOS: AboutVideo[] = [
     title: "Founder Speech: Why I Built ZENIVIXON",
     description:
       "A personal address from Founder & CEO Jakariya on bridging abstract AI research and reliable, deterministic software that businesses can actually depend on.",
-    thumbnail: "/images/team/founder-ceo.jpg",
+    thumbnail: "/images/team/founder-ceo.webp",
     videoUrl: "", // Blank - paste YouTube/external URL when ready
     duration: "02:45",
     featured: true,

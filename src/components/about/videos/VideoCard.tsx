@@ -121,10 +121,10 @@ export function VideoCard({
         {/* Quick action bar */}
         <div className="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-heading font-semibold text-blue-600 dark:text-blue-400">
           <span className="inline-flex items-center gap-1">
-            {video.videoUrl ? "Live Video" : "Real Preview"}
+            {video.videoUrl ? "Live Video" : "Briefing • Video Soon"}
           </span>
           <span className="text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all">
-            Watch clip &rarr;
+            {video.videoUrl ? "Watch clip" : "View briefing"} &rarr;
           </span>
         </div>
       </div>

@@ -17,14 +17,20 @@ export function NeuralNetworkAnimation() {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
+    let width = canvas.offsetWidth;
+    let height = canvas.offsetHeight;
 
-    const handleResize = () => {
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
+    const updateCanvasSize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener("resize", handleResize);
+
+    updateCanvasSize();
+    window.addEventListener("resize", updateCanvasSize);
 
     class Node {
       x: number = 0;
@@ -47,7 +53,7 @@ export function NeuralNetworkAnimation() {
       }
     }
 
-    const numNodes = width < 768 ? 50 : 90; // Increased node count for a richer outer ring
+    const numNodes = width < 768 ? 38 : 78;
     const nodes = Array.from({ length: numNodes }, () => new Node());
 
     class Packet {
@@ -201,7 +207,7 @@ export function NeuralNetworkAnimation() {
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("resize", updateCanvasSize);
       cancelAnimationFrame(animationFrameId);
     };
   }, [resolvedTheme]);

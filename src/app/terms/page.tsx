@@ -58,7 +58,7 @@ export default function TermsPage() {
             While this website outlines our capabilities—including custom software development, AI agent implementation, and workflow automation—the actual provision of these services is governed by separate, project-specific Master Services Agreements (MSAs) and Statements of Work (SOWs).
           </p>
           <p>
-            Any pilot programs, including our 14-Day Pilot, are subject to explicit evaluation criteria agreed upon by both parties prior to commencement. Estimates provided by calculators on this website (e.g., ROI calculators) are illustrative estimates only and do not constitute a financial guarantee.
+            Any pilot programs, including our 7-Day Pilot, are subject to explicit evaluation criteria agreed upon by both parties prior to commencement. Estimates provided by calculators on this website (e.g., ROI calculators) are illustrative estimates only and do not constitute a financial guarantee.
           </p>
         </section>
 

@@ -49,7 +49,7 @@ export default function HomePage() {
       </div>
 
       {/* 03. What We Do */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <WhatWeDoSection />
       </div>
 
@@ -59,42 +59,42 @@ export default function HomePage() {
       </div>
 
       {/* 05. 🚀 Before vs After Workflow Transformation */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <BeforeAfterComparisonSection />
       </div>
 
       {/* 06. 💰 Interactive ROI & Cost-Savings Calculator */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <RoiCalculatorSection />
       </div>
 
       {/* 07. How We Work */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <HowWeWorkSection />
       </div>
 
       {/* 08. Project Showcase */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <ProjectShowcaseSection />
       </div>
 
       {/* 09. 🎬 Video Showcase + Animated Stats */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <VideoShowcaseSection />
       </div>
 
       {/* 10. 🛡️ 7-Day Pilot Sprint */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <PilotSprintSection />
       </div>
 
       {/* 11. Why ZENIVIXON */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <WhyZenivixonSection />
       </div>
 
       {/* 12. Final CTA */}
-      <div data-aos="fade-up" className="section-lazy">
+      <div className="section-lazy">
         <FinalCtaSection />
       </div>
     </>

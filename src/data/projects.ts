@@ -79,24 +79,24 @@ export const PROJECTS_DATA: Project[] = [
     slug: "zenivixon-web-platform",
     title: "ZENIVIXON Web Platform: AI-Native High-Performance Enterprise Portal",
     subtitle:
-      "Next.js 15 Enterprise Architecture with Interactive AI Simulators & Sub-Second Latency",
+      "Next.js 16 Enterprise Architecture with Interactive AI Simulators & Sub-Second Latency",
     category: "software-web-development",
     categoryLabel: "Custom Software & Modern Web",
     summary:
-      "The flagship production web platform powering ZENIVIXON Technologies. Built from the ground up on Next.js 15 (App Router), React 19, and Tailwind CSS to showcase high-performance engineering. Features sub-second page transitions, dynamic fluid aurora shaders, responsive dark/light cybernetic design, and an interactive real-time AI Agent Simulator that lets prospective enterprise clients test autonomous workflow logic directly on the page.",
+      "The flagship production web platform powering ZENIVIXON Technologies. Built from the ground up on Next.js 16 (App Router), React 19, and Tailwind CSS to showcase high-performance engineering. Features sub-second page transitions, dynamic fluid aurora shaders, responsive dark/light cybernetic design, and an interactive real-time AI Agent Simulator that lets prospective enterprise clients test autonomous workflow logic directly on the page.",
     problem:
       "Enterprise software buyers are fatigued by slow, generic agency websites that fail to demonstrate concrete engineering capabilities, lack interactive technical proof, and suffer from bloated loading times and poor mobile responsiveness.",
     solution:
-      "Architected a cutting-edge, AI-native web platform utilizing Next.js 15 server-side streaming, an embedded interactive AI agent simulator, real-time client-side telemetry, dynamic fluid shaders, automated SEO schemas, and rigorous 100/100 Core Web Vitals optimization across all devices.",
+      "Architected a cutting-edge, AI-native web platform utilizing Next.js 16 server-side streaming, an embedded interactive AI agent simulator, real-time client-side telemetry, dynamic fluid shaders, automated SEO schemas, and rigorous 100/100 Core Web Vitals optimization across all devices.",
     valueDelivered: [
-      "Sub-300ms Global Page Transitions powered by Next.js 15 App Router & Vercel Edge",
+      "Sub-300ms Global Page Transitions powered by Next.js 16 App Router & Vercel Edge",
       "Interactive Live AI Agent Simulator enabling visitors to execute and test multi-turn autonomous loops",
       "Dynamic Fluid Aurora & Neon Glassmorphism UI with flawless zero-flicker dark/light mode switching",
       "100/100 Core Web Vitals with 0.00 Cumulative Layout Shift (CLS) and sub-second Largest Contentful Paint",
       "Automated Technical SEO & Structured Schema markup driving organic discovery across global enterprise markets",
     ],
     technologies: [
-      "Next.js 15",
+      "Next.js 16",
       "React 19",
       "TypeScript",
       "Tailwind CSS",
@@ -109,7 +109,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "/images/projects/zenivixon-web-platform.svg",
     videoUrl: "https://youtu.be/l2M1YDATDZ0",
     deliverables: [
-      "Next.js 15 App Router codebase with strict TypeScript enterprise standards",
+      "Next.js 16 App Router codebase with strict TypeScript enterprise standards",
       "Interactive AI Agent Simulator component with live step-by-step execution feedback",
       "Fluid aurora shader background engine with synchronized dark and light modes",
       "Accessible responsive navigation, dynamic category filtering, and lead capture modals",
@@ -275,11 +275,11 @@ export const PROJECTS_DATA: Project[] = [
   {
     slug: "ai-native-b2b-client-portal",
     title: "AI-Native B2B Client Portal & Analytics Platform",
-    subtitle: "Full-Stack Next.js 15 Web Application with Embedded Copilot & Live Telemetry",
+    subtitle: "Full-Stack Next.js 16 Web Application with Embedded Copilot & Live Telemetry",
     category: "software-web-development",
     categoryLabel: "Custom Software & Modern Web",
     summary:
-      "A full-stack enterprise client portal engineered with Next.js 15, TypeScript, and Tailwind CSS, featuring an embedded AI copilot that queries operational telemetry, automates client reporting, and streamlines service management.",
+      "A full-stack enterprise client portal engineered with Next.js 16, TypeScript, and Tailwind CSS, featuring an embedded AI copilot that queries operational telemetry, automates client reporting, and streamlines service management.",
     problem:
       "An international B2B services provider relied on scattered spreadsheets, manual email reporting, and legacy tools, resulting in delayed communication and heavy administrative friction.",
     solution:
@@ -291,7 +291,7 @@ export const PROJECTS_DATA: Project[] = [
       "Unified dashboard for project tracking, billing, and file sharing",
     ],
     technologies: [
-      "Next.js 15",
+      "Next.js 16",
       "React",
       "TypeScript",
       "Tailwind CSS",

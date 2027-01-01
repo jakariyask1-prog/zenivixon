@@ -24,7 +24,7 @@ const comparisonData = [
   {
     feature: "Time to First Working MVP",
     legacy: "3 to 6 months of corporate bureaucracy",
-    zenivixon: "7 to 14 days rapid production sprint",
+    zenivixon: "7-day rapid production sprint",
   },
   {
     feature: "Risk & Commitment",
@@ -184,8 +184,6 @@ export function WhyZenivixonSection() {
             {reasons.map((item, idx) => (
               <StaggerItem key={idx}>
                 <div
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 100}
                   className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full group relative overflow-hidden premium-card-hover"
                 >
                   <div className="space-y-4">
@@ -211,7 +209,7 @@ export function WhyZenivixonSection() {
         </div>
 
         {/* 🛡️ Risk Reversal Bottom Banner */}
-        <div data-aos="fade-up" className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden premium-card-hover">
+        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden premium-card-hover">
           <div className="space-y-2 text-center md:text-left z-10">
             <span className="text-xs font-bold uppercase tracking-widest font-heading px-3 py-1 rounded-full bg-white/20 border border-white/30 inline-block">
               Zero Commitment • Free Assessment

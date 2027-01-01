@@ -377,3 +377,26 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal-0,
+  .hero-reveal-1,
+  .hero-reveal-2,
+  .hero-reveal-3,
+  .hero-reveal-4 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track,
+  .marquee-leadership-track {
+    animation: none;
+  }
+
+  .text-gradient-animated,
+  .glow-border::before,
+  .live-glow-border::before {
+    animation: none;
+  }
+}
+

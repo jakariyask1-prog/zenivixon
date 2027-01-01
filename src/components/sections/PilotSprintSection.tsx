@@ -21,20 +21,21 @@ export function PilotSprintSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Main Pilot Banner Container */}
-        <div className="relative rounded-3xl p-8 sm:p-12 lg:p-14 bg-gradient-to-b from-[#0F172A] via-[#0b1120] to-[#020817] text-white border-2 border-yellow-400/40 shadow-2xl overflow-hidden max-w-6xl mx-auto">
-          {/* Background Glows */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="relative rounded-3xl p-8 sm:p-12 lg:p-14 bg-gradient-to-b from-[#0F172A] via-[#0b1120] to-[#020817] text-white border border-blue-500/30 shadow-[0_24px_60px_-15px_rgba(2,8,23,0.75),0_0_40px_-10px_rgba(37,99,235,0.22)] overflow-hidden max-w-6xl mx-auto">
+          {/* Top Luminous Hairline & Background Glows */}
+          <div className="absolute top-0 inset-x-16 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent pointer-events-none" />
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 relative z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/10 text-yellow-300 border border-yellow-400/30 text-xs font-bold font-mono uppercase tracking-widest">
-              <ShieldCheck className="w-4 h-4 text-yellow-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/30 text-xs font-bold font-mono uppercase tracking-widest">
+              <ShieldCheck className="w-4 h-4 text-cyan-400" />
               7-Day Pilot
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-heading leading-tight">
               Test Our Engineering with a{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-200 to-yellow-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-indigo-300">
                 7-Day Pilot Sprint
               </span>
             </h2>
@@ -46,8 +47,8 @@ export function PilotSprintSection() {
           {/* 3 Pillars of the Pilot */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10 mb-10">
             {/* Pillar 1 */}
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4 hover:border-yellow-400/30 transition-all premium-card-hover">
-              <div className="w-12 h-12 rounded-xl bg-yellow-400/10 border border-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold">
+            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4 hover:border-cyan-400/40 transition-all premium-card-hover">
+              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-400 font-bold">
                 <Zap className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white font-heading">
@@ -59,8 +60,8 @@ export function PilotSprintSection() {
             </div>
 
             {/* Pillar 2 */}
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4 hover:border-yellow-400/30 transition-all premium-card-hover">
-              <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-cyan-400 font-bold">
+            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4 hover:border-blue-400/40 transition-all premium-card-hover">
+              <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-400/25 flex items-center justify-center text-blue-400 font-bold">
                 <MessageSquare className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white font-heading">
@@ -72,8 +73,8 @@ export function PilotSprintSection() {
             </div>
 
             {/* Pillar 3 */}
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4 hover:border-yellow-400/30 transition-all premium-card-hover">
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">
+            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4 hover:border-emerald-400/40 transition-all premium-card-hover">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-400 font-bold">
                 <RefreshCw className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white font-heading">
@@ -89,7 +90,7 @@ export function PilotSprintSection() {
           <div className="p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10 premium-card-hover">
             <div className="space-y-1 text-center sm:text-left">
               <div className="text-sm font-bold text-white flex items-center justify-center sm:justify-start gap-2">
-                <Lock className="w-4 h-4 text-yellow-400" />
+                <Lock className="w-4 h-4 text-cyan-400" />
                 No Long-Term Lock-in Required
               </div>
               <div className="text-xs text-slate-400">

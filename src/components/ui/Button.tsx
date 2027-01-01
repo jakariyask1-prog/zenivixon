@@ -48,7 +48,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       ghost:
         "text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-slate-800",
       glowing:
-        "relative overflow-hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-[0_0_20px_rgba(250,204,21,0.25)] hover:shadow-[0_0_40px_rgba(250,204,21,0.4)] border-2 border-yellow-400 hover:border-yellow-300 hover:scale-105 group transition-all duration-300",
+        "relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 bg-[length:200%_auto] hover:bg-right text-white border border-cyan-400/50 hover:border-cyan-300/80 shadow-[0_8px_24px_-4px_rgba(37,99,235,0.45),0_0_16px_rgba(6,182,212,0.22)] hover:shadow-[0_12px_30px_-4px_rgba(37,99,235,0.6),0_0_24px_rgba(6,182,212,0.35)] hover:-translate-y-0.5 group transition-all duration-300",
     };
 
     const combinedClassName = cn(
@@ -61,7 +61,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const content = (
       <>
         {variant === "glowing" && (
-          <span className="absolute inset-0 bg-gradient-to-r from-yellow-400/15 via-transparent to-yellow-400/15 animate-pulse pointer-events-none"></span>
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 pointer-events-none"
+          />
         )}
         {icon && iconPosition === "left" && <span className="shrink-0 relative z-10">{icon}</span>}
         <span className="relative z-10 font-bold">{children}</span>

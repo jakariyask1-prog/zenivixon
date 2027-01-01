@@ -22,7 +22,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "Commitment to Grounded & Validated AI Systems",
     ],
     bio: "Guiding ZENIVIXON's mission to bridge the gap between complex AI research and reliable, production-ready business software. Driving the technical vision, executive client relationships, and practical engineering standards across all AI agents, automations, and custom web platforms.",
-    image: "/images/team/founder-ceo.jpg",
+    image: "/images/team/founder-ceo.webp",
     linkedin: "https://www.linkedin.com/in/md-jakariya-sheikh-65973618a/",
     facebook: "https://www.facebook.com/jakariya.sk.9295",
     portfolio: "https://jakariyask1-prog.github.io/portfolio/",
@@ -128,7 +128,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "Operational efficiency",
     ],
     bio: "Transforms complex business processes into streamlined automated workflows. Integrates AI agents with tools like n8n and Make to orchestrate intelligent automations via APIs and webhooks.",
-    image: "/images/team/sabbir-ahmed.png",
+    image: "/images/team/sabbir-ahmed.webp",
     facebook: "https://www.facebook.com/sabbir.ahmed.384700/",
   },
   {
@@ -207,7 +207,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "Fast turnaround & creative precision",
     ],
     bio: "Specializes in producing high-impact project showcase videos, 3D motion animations, and interactive product demos that communicate complex technical workflows and AI architectures with cinematic clarity.",
-    image: "/images/team/moushumi-khatun.png",
+    image: "/images/team/moushumi-khatun.webp",
     facebook: "https://www.facebook.com/share/1EpPALqAbm/",
   },
   {
@@ -232,7 +232,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "Data-driven UX decisions",
     ],
     bio: "Crafts intuitive and aesthetically pleasing interfaces for complex AI SaaS applications and client dashboards. Focuses on accessibility, responsive design systems, and elevating the overall user experience.",
-    image: "/images/team/dipu-sarkar.png",
+    image: "/images/team/dipu-sarkar.webp",
     facebook: "https://www.facebook.com/share/19KfqcqYNN/",
   },
   {

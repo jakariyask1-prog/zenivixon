@@ -113,12 +113,18 @@ export function ClientVideoMarqueeSection() {
                   {/* Dark Vignette Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
 
-                  {/* Play Button Pill */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg shadow-blue-600/40 border border-blue-400/40 group-hover:scale-110 group-hover:bg-blue-500 transition-all duration-300">
-                      <Play className="w-5 h-5 ml-0.5 fill-white" />
+                  {/* Play Button Pill (active when videoUrl is provided) */}
+                  {item.videoUrl ? (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg shadow-blue-600/40 border border-blue-400/40 group-hover:scale-110 group-hover:bg-blue-500 transition-all duration-300">
+                        <Play className="w-5 h-5 ml-0.5 fill-white" />
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-cyan-300">
+                      Case Briefing
+                    </div>
+                  )}
 
                   {/* Top-Right Duration Badge */}
                   <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/80 backdrop-blur-md border border-white/10 text-[10px] font-mono text-white flex items-center gap-1">
@@ -164,7 +170,7 @@ export function ClientVideoMarqueeSection() {
               <div className="pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-heading font-semibold text-blue-600 dark:text-blue-400 relative z-10">
                 <span className="flex items-center gap-1.5 text-[11px]">
                   <VideoIcon className="w-3.5 h-3.5" />
-                  Watch Video Recording
+                  {item.videoUrl ? "Watch Video Recording" : "Case Briefing • Video Soon"}
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>

@@ -38,7 +38,7 @@ export const CLIENT_CONVERSATION_VIDEOS: ClientConversationVideo[] = [
     companyOrIndustry: "B2B SaaS Advisory",
     country: "United Kingdom",
     flag: "🇬🇧",
-    topicTitle: "14-Day Pilot Sprint Review: Inbound Ticket Velocity",
+    topicTitle: "7-Day Pilot Sprint Review: Inbound Ticket Velocity",
     keyTakeaway:
       "Discussing how the pilot AI agent dropped first-response times from 6 hours to 45 seconds across international timezones.",
     thumbnail: "/images/projects/crm-assistant.svg",

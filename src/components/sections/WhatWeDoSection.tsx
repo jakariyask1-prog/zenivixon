@@ -76,8 +76,6 @@ export function WhatWeDoSection() {
           {pathways.map((item, idx) => (
             <StaggerItem key={idx}>
               <div
-                data-aos="fade-up"
-                data-aos-delay={idx * 100}
                 className="p-7 rounded-3xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all duration-200 group relative glow-border h-full premium-card-hover"
               >
               <div className="space-y-5">

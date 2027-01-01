@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, ArrowRight, MessageSquare, Bot, Cpu, Network, Globe } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight, MessageSquare, Bot, Cpu, Network, Globe, ShieldCheck, Zap } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { AnimatedLogoText } from "@/components/ui/AnimatedLogoText";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 import { MAIN_NAVIGATION } from "@/data/navigation";
 import { COMPANY_INFO } from "@/lib/constants";
@@ -60,17 +60,10 @@ export function Navbar() {
             <motion.div 
               initial={{ opacity: shouldReduceMotion ? 1 : 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="flex items-center justify-center transition-transform group-hover:scale-105 shrink-0"
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 shadow-xs transition-transform duration-200 group-hover:scale-105 shrink-0"
             >
-              <Image 
-                src="/logo.png" 
-                alt="ZENIVIXON Logo" 
-                width={36} 
-                height={36} 
-                className="object-contain rounded-lg shadow-sm shrink-0 min-w-[36px] min-h-[36px]"
-                priority 
-              />
+              <BrandMark className="w-6 h-6" />
             </motion.div>
             <div className="py-1 -my-1 shrink-0">
               <AnimatedLogoText />
@@ -92,17 +85,23 @@ export function Navbar() {
                     className=""
                     onMouseEnter={() => setSolutionsDropdownOpen(true)}
                     onMouseLeave={() => setSolutionsDropdownOpen(false)}
+                    onFocus={() => setSolutionsDropdownOpen(true)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                        setSolutionsDropdownOpen(false);
+                      }
+                    }}
                   >
                     <Link
                       href={item.href}
-                  prefetch={true}
+                      prefetch={true}
                       onClick={() => setSolutionsDropdownOpen(false)}
                       aria-haspopup="true"
                       aria-expanded={solutionsDropdownOpen}
                       className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
                         isActive
                           ? "text-blue-600 bg-blue-50 dark:bg-blue-900/30 dark:text-blue-400"
-                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/50"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/50"
                       }`}
                     >
                       {item.label}
@@ -127,7 +126,7 @@ export function Navbar() {
                           {/* Left: Services */}
                           <div className="col-span-12 lg:col-span-8 lg:border-r border-slate-200 dark:border-slate-800 px-6 sm:px-8 lg:px-10 py-6">
                             <div className="pb-3 mb-3 border-b border-slate-100 dark:border-slate-800/50">
-                              <span className="text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold font-heading">Solutions & Automations</span>
+                              <span className="text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold font-heading">Solutions &amp; Automations</span>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                               {item.children.map((child) => (
@@ -156,19 +155,32 @@ export function Navbar() {
                           {/* Right: Featured Content */}
                           <div className="col-span-12 lg:col-span-4 bg-slate-50/50 dark:bg-slate-900/20 px-6 sm:px-8 lg:px-10 py-6 flex flex-col">
                             <div className="pb-3 mb-3 border-b border-slate-100 dark:border-slate-800/50">
-                              <span className="text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold font-heading">Featured Content</span>
+                              <span className="text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold font-heading">Featured Blueprint</span>
                             </div>
-                            <Link 
-                              href="/start-a-project" 
+                            <Link
+                              href="/start-a-project"
                               onClick={() => setSolutionsDropdownOpen(false)}
-                              className="group block relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 aspect-[16/10] bg-blue-50/50 dark:bg-blue-900/10 mb-4"
+                              className="group block relative overflow-hidden rounded-xl border border-slate-800/80 aspect-[16/10] bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#020817] p-4 mb-4 shadow-md"
                             >
-                              <Image 
-                                src="/images/projects/jakariya-ai-studio.png" 
-                                alt="Jakariya AI Studio" 
-                                fill
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                              />
+                              <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-cyan-500/20 blur-2xl pointer-events-none group-hover:bg-cyan-400/30 transition-colors" />
+                              <div className="relative z-10 h-full flex flex-col justify-between">
+                                <div className="flex items-center justify-between">
+                                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-mono font-bold uppercase tracking-wider">
+                                    <Zap className="w-3 h-3" />
+                                    7-Day Pilot Sprint
+                                  </span>
+                                  <BrandMark className="w-5 h-5" />
+                                </div>
+                                <div className="space-y-1.5">
+                                  <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                                    <span>Zero Lock-In &bull; Full IP Handover</span>
+                                  </div>
+                                  <div className="text-sm font-bold text-white font-heading leading-snug">
+                                    Production AI Workflow in 7 Days
+                                  </div>
+                                </div>
+                              </div>
                             </Link>
                             <div>
                               <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">Start Your AI Journey</h3>
@@ -180,7 +192,7 @@ export function Navbar() {
                                 onClick={() => setSolutionsDropdownOpen(false)}
                                 className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline underline-offset-4"
                               >
-                                Learn more <ArrowRight className="w-3 h-3" />
+                                Launch 7-Day Pilot <ArrowRight className="w-3 h-3" />
                               </Link>
                             </div>
                           </div>
@@ -200,7 +212,7 @@ export function Navbar() {
                   className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
                     isActive
                       ? "text-blue-600 bg-blue-50 dark:bg-blue-900/30 dark:text-blue-400"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/50"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/50"
                   }`}
                 >
                   {item.label}
@@ -219,7 +231,7 @@ export function Navbar() {
               external
               icon={<MessageSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
               iconPosition="left"
-              className="text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
+              className="text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
             >
               WhatsApp
             </Button>

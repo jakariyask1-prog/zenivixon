@@ -156,11 +156,11 @@ export function EngineeringStackSection() {
         : Math.max(580, Math.min(rect.width * 0.62, 680));
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const centerX = width / 2;
       const centerY = height / 2;
@@ -169,7 +169,7 @@ export function EngineeringStackSection() {
       const categoryKeys = ["agents", "vectordb", "guardrails", "automation", "inference", "cloud", "tracing"];
       const clusterCenters: Record<string, { x: number; y: number }> = {};
 
-      const clusterRadiusX = isMobile ? width * 0.32 : width * 0.36;
+      const clusterRadiusX = isMobile ? width * 0.34 : width * 0.36;
       const clusterRadiusY = isMobile ? height * 0.36 : height * 0.35;
 
       categoryKeys.forEach((cat, idx) => {
@@ -189,7 +189,7 @@ export function EngineeringStackSection() {
 
       Object.entries(grouped).forEach(([cat, catNodes]) => {
         const center = clusterCenters[cat] || { x: centerX, y: centerY };
-        const localRadius = isMobile ? 48 : 65;
+        const localRadius = isMobile ? 42 : 68;
 
         catNodes.forEach((node, i) => {
           const localAngle = (i / catNodes.length) * Math.PI * 2;
@@ -204,14 +204,14 @@ export function EngineeringStackSection() {
           }
 
           // Measure pill dimensions dynamically
-          ctx.font = isMobile ? "bold 10px var(--font-heading, Manrope, sans-serif)" : "bold 11px var(--font-heading, Manrope, sans-serif)";
+          ctx.font = isMobile ? "bold 9.5px var(--font-heading, Manrope, sans-serif)" : "bold 11px var(--font-heading, Manrope, sans-serif)";
           const textMetrics = ctx.measureText(node.name);
-          ctx.font = isMobile ? "8px var(--font-body, Inter, sans-serif)" : "8.5px var(--font-body, Inter, sans-serif)";
+          ctx.font = isMobile ? "7.5px var(--font-body, Inter, sans-serif)" : "8.5px var(--font-body, Inter, sans-serif)";
           const tagMetrics = ctx.measureText(node.tag);
           node.width = isMobile
-            ? Math.max(98, Math.max(textMetrics.width, tagMetrics.width) + 28)
+            ? Math.max(84, Math.max(textMetrics.width, tagMetrics.width) + 24)
             : Math.max(116, Math.max(textMetrics.width, tagMetrics.width) + 34);
-          node.height = isMobile ? 32 : 36;
+          node.height = isMobile ? 28 : 36;
         });
       });
     };

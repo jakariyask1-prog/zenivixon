@@ -74,7 +74,7 @@ const STATS_DATA = [
   },
   {
     icon: <ShieldAlert className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
-    value: 14,
+    value: 7,
     suffix: "-Day",
     label: "Pilot Sprints",
     description: "Rapid production-grade MVP deployment",
@@ -87,7 +87,8 @@ export function AboutContent() {
   const [selectedDept, setSelectedDept] = useState<FilterCategory>("All");
 
   const founder = TEAM_MEMBERS.find((m) => m.id === "founder-ceo")!;
-  const allSpecialists = TEAM_MEMBERS.filter((m) => m.id !== "founder-ceo");
+  const allSpecialists = TEAM_MEMBERS.filter((m) => m.id !== "founder-ceo" && !m.isOpenRole);
+  const openRoles = TEAM_MEMBERS.filter((m) => m.isOpenRole);
 
   const departments: FilterCategory[] = [
     "All",
@@ -301,20 +302,16 @@ export function AboutContent() {
 
               {/* Founder Large Portrait (5 cols) */}
               <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="w-full max-w-md aspect-[5/6] relative rounded-3xl shadow-xl bg-slate-950 group overflow-hidden">
-                  {/* Live Rotating Animation Border */}
-                  <div className="absolute -inset-[50%] z-0 animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_180deg,#3b82f6_270deg,#06b6d4_360deg)]" />
-                  <div className="absolute inset-[3px] rounded-[22px] bg-slate-950 z-10 overflow-hidden">
-                    <Image
-                      src={founder.image}
-                      alt={founder.name}
-                      fill
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      priority
-                    />
-                    {/* Subtle gradient vignette overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                  </div>
+                <div className="w-full max-w-md aspect-[5/6] relative rounded-3xl shadow-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 group-hover:border-blue-400/50 dark:group-hover:border-blue-500/40 transition-colors group overflow-hidden">
+                  <Image
+                    src={founder.image}
+                    alt={founder.name}
+                    fill
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    priority
+                  />
+                  {/* Subtle gradient vignette overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 </div>
                 <div className="mt-4 flex items-center gap-2 text-xs font-heading text-slate-600 dark:text-slate-300 font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                   <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -494,44 +491,19 @@ export function AboutContent() {
                   <div className="space-y-6 relative z-10">
                     {/* Large Standard Portrait & Role Header */}
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-2xl bg-slate-950 shadow-sm overflow-hidden group/member">
-                        {/* Live Rotating Animation Border */}
-                        <div className="absolute -inset-[50%] z-0 animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_180deg,#3b82f6_270deg,#06b6d4_360deg)]" />
-                        <div className="absolute inset-[3px] rounded-[14px] bg-slate-950 z-10 overflow-hidden flex items-center justify-center">
-                          {member.isOpenRole ? (
-                            <div className="w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-br from-blue-950/60 via-slate-950 to-indigo-950/60 text-center relative overflow-hidden group/hiring">
-                              <div className="absolute inset-0 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:14px_14px] opacity-30" />
-                              <div className="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-400/40 flex items-center justify-center text-blue-400 mb-2.5 shadow-lg shadow-blue-500/20 group-hover/hiring:scale-110 transition-transform duration-300">
-                                <UserPlus className="w-6 h-6 animate-pulse text-blue-400" />
-                              </div>
-                              <span className="text-[11px] font-heading font-extrabold uppercase tracking-widest text-blue-300">
-                                We&apos;re Hiring
-                              </span>
-                              <span className="text-[10px] text-slate-400 mt-1 font-mono">
-                                Open Role
-                              </span>
-                            </div>
-                          ) : (
-                            <Image
-                              src={member.image}
-                              alt={member.name}
-                              fill
-                              className="object-cover transition-transform duration-500 group-hover/member:scale-105"
-                            />
-                          )}
-                        </div>
+                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700/80 shadow-sm overflow-hidden group/member">
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          className="object-cover object-top transition-transform duration-500 group-hover/member:scale-105"
+                        />
                       </div>
                       <div className="sm:col-span-7 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge variant="blue" size="sm" className="font-semibold text-xs">
                             {member.department}
                           </Badge>
-                          {member.isOpenRole && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold font-heading uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800 shadow-xs">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                              We&apos;re Hiring
-                            </span>
-                          )}
                         </div>
                         <h3 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           {member.name}
@@ -590,76 +562,137 @@ export function AboutContent() {
                     </div>
                   </div>
 
-                  {/* Social Profiles & Verified Badge or Hiring Apply Link */}
+                  {/* Social Profiles & Verified Badge */}
                   <div className="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 relative z-10">
-                    {member.isOpenRole ? (
-                      <div className="w-full flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 text-xs font-heading font-medium text-slate-600 dark:text-slate-400">
-                          <Briefcase className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                          <span>Full-Time / Remote &bull; Open Position</span>
-                        </div>
-                        <Link
-                          href={member.applyLink || "/contact"}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-heading font-bold shadow-md shadow-blue-600/20 transition-all hover:scale-[1.03] active:scale-[0.98] group/apply cursor-pointer"
+                    <div className="flex items-center gap-2">
+                      {member.linkedin && (
+                        <motion.a
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.96 }}
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2] text-white text-xs font-semibold hover:bg-[#084e96] transition-colors"
                         >
-                          <span>Apply for Role</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 group-hover/apply:translate-x-0.5 group-hover/apply:-translate-y-0.5 transition-transform" />
-                        </Link>
-                      </div>
-                    ) : (
-                      <>
-                        <div className="flex items-center gap-2">
-                          {member.linkedin && (
-                            <motion.a
-                              whileHover={{ scale: 1.08 }}
-                              whileTap={{ scale: 0.95 }}
-                              href={member.linkedin}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2] text-white text-xs font-semibold hover:bg-[#084e96] transition-colors"
-                            >
-                              <LinkedInIcon className="w-3.5 h-3.5" />
-                              <span>LinkedIn</span>
-                            </motion.a>
-                          )}
-                          {member.facebook && (
-                            <motion.a
-                              whileHover={{ scale: 1.08 }}
-                              whileTap={{ scale: 0.95 }}
-                              href={member.facebook}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1877F2] text-white text-xs font-semibold hover:bg-[#125ec2] transition-colors"
-                            >
-                              <FacebookIcon className="w-3.5 h-3.5" />
-                              <span>Facebook</span>
-                            </motion.a>
-                          )}
-                          {member.portfolio && (
-                            <motion.a
-                              whileHover={{ scale: 1.08 }}
-                              whileTap={{ scale: 0.95 }}
-                              href={member.portfolio}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-                            >
-                              <Globe className="w-3.5 h-3.5" />
-                              <span>Portfolio</span>
-                            </motion.a>
-                          )}
-                        </div>
-                        <span className="text-xs font-heading text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/80">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                          Verified Specialist
-                        </span>
-                      </>
-                    )}
+                          <LinkedInIcon className="w-3.5 h-3.5" />
+                          <span>LinkedIn</span>
+                        </motion.a>
+                      )}
+                      {member.facebook && (
+                        <motion.a
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.96 }}
+                          href={member.facebook}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1877F2] text-white text-xs font-semibold hover:bg-[#125ec2] transition-colors"
+                        >
+                          <FacebookIcon className="w-3.5 h-3.5" />
+                          <span>Facebook</span>
+                        </motion.a>
+                      )}
+                      {member.portfolio && (
+                        <motion.a
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.96 }}
+                          href={member.portfolio}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                        >
+                          <Globe className="w-3.5 h-3.5" />
+                          <span>Portfolio</span>
+                        </motion.a>
+                      )}
+                    </div>
+                    <span className="text-xs font-heading text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/80">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      Verified Specialist
+                    </span>
                   </div>
                 </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>
+
+          {/* Dedicated Open Engineering Roles Recruitment Strip */}
+          {openRoles.length > 0 && (selectedDept === "All" || selectedDept === "AI & Engineering") && (
+            <div className="pt-6 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                    <UserPlus className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-[#0F172A] dark:text-white font-heading">
+                      Open Engineering Roles
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Join our core AI &amp; systems architecture team.
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 w-fit">
+                  <Briefcase className="w-3.5 h-3.5" />
+                  {openRoles.length} Open Positions
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {openRoles.map((role) => (
+                  <div
+                    key={role.id}
+                    className="rounded-2xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between gap-4 hover:border-blue-400/60 dark:hover:border-blue-600/60 transition-colors"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge variant="blue" size="sm" className="text-xs font-semibold">
+                          {role.department}
+                        </Badge>
+                        <span className="text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                          Full-Time / Remote
+                        </span>
+                      </div>
+                      <div>
+                        <h4 className="text-lg font-bold text-[#0F172A] dark:text-white font-heading">
+                          {role.name}
+                        </h4>
+                        <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 font-heading">
+                          {role.role}
+                        </p>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {role.bio}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {role.expertise.slice(0, 5).map((exp) => (
+                          <span
+                            key={exp}
+                            className="text-[11px] font-heading px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                          >
+                            {exp}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                        Direct technical interview
+                      </span>
+                      <Link
+                        href={role.applyLink || "/contact"}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-heading font-bold shadow-sm transition-colors"
+                      >
+                        <span>Apply for Role</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* The People Behind ZENIVIXON: Human-Centered Video Experience */}
