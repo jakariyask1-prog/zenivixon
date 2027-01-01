@@ -13,13 +13,13 @@ interface PortraitGlowFrameProps {
 
 /**
  * Starts with a calm neutral border when entering the viewport,
- * then smoothly reveals a luminous rotating blue-cyan conic border after ~350ms.
+ * then smoothly reveals a luminous rotating blue-cyan conic border after ~550ms.
  */
 export function PortraitGlowFrame({
   children,
   className,
   innerClassName,
-  delayMs = 350,
+  delayMs = 550,
 }: PortraitGlowFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
