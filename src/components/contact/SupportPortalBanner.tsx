@@ -1,6 +1,6 @@
 import React from "react";
 import { COMPANY_INFO } from "@/lib/constants";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function SupportPortalBanner() {
   const supportUrl = COMPANY_INFO.channels.supportPortal || "https://support.zenivixon.com";
@@ -27,7 +27,6 @@ export function SupportPortalBanner() {
           <span className="font-heading tracking-wide uppercase text-[11px] text-emerald-600 dark:text-emerald-400 font-bold transition-colors duration-300">24/7 Live AI Engine</span>
           <span className="text-slate-300 dark:text-slate-600 transition-colors duration-300">|</span>
           <span className="text-slate-700 dark:text-slate-300 flex items-center gap-1 transition-colors duration-300">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400 transition-colors duration-300" />
             Instant Ticket Resolution
           </span>
         </div>

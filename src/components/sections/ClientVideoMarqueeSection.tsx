@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import {
   Play,
-  Sparkles,
   Clock,
   ArrowUpRight,
   Video as VideoIcon,
@@ -56,7 +55,6 @@ export function ClientVideoMarqueeSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold font-heading uppercase tracking-widest shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 animate-pulse" />
               <span>REAL CLIENT DIALOGUE &amp; REVIEWS</span>
             </div>
 

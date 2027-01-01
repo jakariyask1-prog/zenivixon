@@ -21,7 +21,6 @@ import {
   ArrowUpRight,
   ShieldCheck,
   Award,
-  Sparkles,
   ChevronRight,
   Layers,
   Cpu,
@@ -137,7 +136,6 @@ export function AboutContent() {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold font-heading uppercase tracking-widest shadow-sm"
               >
-                <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 animate-pulse" />
                 ABOUT ZENIVIXON TECHNOLOGIES
               </motion.div>
 
@@ -558,7 +556,6 @@ export function AboutContent() {
                     {member.qualities && (
                       <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                         <div className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-heading flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                           <span>Core Qualities:</span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">

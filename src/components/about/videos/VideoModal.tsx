@@ -11,7 +11,6 @@ import {
   VolumeX,
   Volume1,
   Maximize2,
-  Sparkles,
   User,
   Clock,
   Radio,
@@ -397,7 +396,6 @@ export function VideoModal({ video, isOpen, onClose }: VideoModalProps) {
                       An authentic, unscripted clip featuring {video.name || "the ZENIVIXON team"}. Real recordings of our engineering processes and client conversations will stream directly here.
                     </p>
                     <div className="flex items-center gap-2 text-xs text-blue-300 font-mono bg-blue-950/60 px-3.5 py-1.5 rounded-full border border-blue-800/60">
-                      <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                       <span>{video.name || "ZENIVIXON"} &bull; Real Conversation</span>
                     </div>
                   </div>

@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Play, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { Play, Volume2, VolumeX } from "lucide-react";
 import { AboutVideo } from "@/types/aboutVideo";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
@@ -190,7 +190,6 @@ export function FeaturedVideo({ video, onPlay, className = "" }: FeaturedVideoPr
         {/* Interactive Action Bar */}
         <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-heading">
-            <Sparkles className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             <span>
               {video.videoUrl
                 ? "Full unscripted address • Enhanced audio enabled"
