@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { FOOTER_LINKS } from "@/data/navigation";
 import { COMPANY_INFO } from "@/lib/constants";
 import { Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { AnimatedLogoText } from "@/components/ui/AnimatedLogoText";
-import { BrandMark } from "@/components/ui/BrandMark";
 
 // ─── Newsletter Form ──────────────────────────────────────────────────────────
 function NewsletterForm() {
@@ -246,10 +246,16 @@ export function Footer() {
                   <motion.div 
                     initial={{ opacity: shouldReduceMotion ? 1 : 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ duration: 0.35, ease: "easeOut" }}
-                    className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 shadow-xs transition-transform duration-200 group-hover:scale-105 shrink-0"
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                    className="flex items-center justify-center w-8 h-8 rounded-lg bg-white border border-slate-200/80 dark:border-white/20 shadow-sm overflow-hidden transition-transform group-hover:scale-105 shrink-0"
                   >
-                    <BrandMark className="w-5 h-5" />
+                    <Image
+                      src="/images/brand/zx-icon.webp"
+                      alt="ZENIVIXON Logo"
+                      width={28}
+                      height={28}
+                      className="object-contain w-full h-full p-0.5"
+                    />
                   </motion.div>
                   <div className="py-1 -my-1 shrink-0">
                     <AnimatedLogoText />

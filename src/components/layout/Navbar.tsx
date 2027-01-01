@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight, MessageSquare, Bot, Cpu, Network, Globe, ShieldCheck, Zap } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { AnimatedLogoText } from "@/components/ui/AnimatedLogoText";
-import { BrandMark } from "@/components/ui/BrandMark";
 
 import { MAIN_NAVIGATION } from "@/data/navigation";
 import { COMPANY_INFO } from "@/lib/constants";
@@ -60,10 +60,17 @@ export function Navbar() {
             <motion.div 
               initial={{ opacity: shouldReduceMotion ? 1 : 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 shadow-xs transition-transform duration-200 group-hover:scale-105 shrink-0"
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-white/20 shadow-sm overflow-hidden transition-transform group-hover:scale-105 shrink-0"
             >
-              <BrandMark className="w-6 h-6" />
+              <Image
+                src="/images/brand/zx-icon.webp"
+                alt="ZENIVIXON Logo"
+                width={36}
+                height={36}
+                className="object-contain w-full h-full p-0.5"
+                priority
+              />
             </motion.div>
             <div className="py-1 -my-1 shrink-0">
               <AnimatedLogoText />
@@ -169,7 +176,15 @@ export function Navbar() {
                                     <Zap className="w-3 h-3" />
                                     7-Day Pilot Sprint
                                   </span>
-                                  <BrandMark className="w-5 h-5" />
+                                  <div className="w-6 h-6 rounded-md bg-white p-0.5 shadow-xs overflow-hidden">
+                                    <Image
+                                      src="/images/brand/zx-icon.webp"
+                                      alt="ZENIVIXON"
+                                      width={24}
+                                      height={24}
+                                      className="object-contain w-full h-full"
+                                    />
+                                  </div>
                                 </div>
                                 <div className="space-y-1.5">
                                   <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5">

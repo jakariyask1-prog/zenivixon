@@ -14,7 +14,7 @@ import {
   Lock,
 } from "lucide-react";
 import Link from "next/link";
-import { BrandMark } from "@/components/ui/BrandMark";
+import Image from "next/image";
 
 interface WorkspaceTab {
   id: string;
@@ -97,7 +97,15 @@ export function HeroPlatformShowcase() {
               </div>
               <div className="h-4 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block" />
               <div className="flex items-center gap-2">
-                <BrandMark className="w-4 h-4" />
+                <div className="w-5 h-5 rounded-md bg-white border border-slate-200/70 p-0.5 overflow-hidden shrink-0">
+                  <Image
+                    src="/images/brand/zx-icon.webp"
+                    alt="ZENIVIXON"
+                    width={20}
+                    height={20}
+                    className="object-contain w-full h-full"
+                  />
+                </div>
                 <span className="text-xs font-mono font-semibold text-slate-600 dark:text-slate-300">
                   zenivixon.ai // enterprise-control-plane
                 </span>

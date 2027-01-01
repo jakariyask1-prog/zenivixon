@@ -491,13 +491,26 @@ export function AboutContent() {
                   <div className="space-y-6 relative z-10">
                     {/* Large Standard Portrait & Role Header */}
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700/80 shadow-sm overflow-hidden group/member">
-                        <Image
-                          src={member.image}
-                          alt={member.name}
-                          fill
-                          className="object-cover object-top transition-transform duration-500 group-hover/member:scale-105"
-                        />
+                      <div className="sm:col-span-5 aspect-[5/6] relative rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 shadow-sm overflow-hidden group/member">
+                        {/* Smooth Scroll-Revealed Rotating Conic Glow */}
+                        <motion.div
+                          aria-hidden="true"
+                          initial={{ opacity: 0 }}
+                          whileInView={{ opacity: 0.85 }}
+                          viewport={{ once: true, amount: 0.35 }}
+                          transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
+                          className="absolute -inset-[50%] z-0 pointer-events-none"
+                        >
+                          <div className="w-full h-full animate-[spin_5s_linear_infinite] motion-reduce:animate-none bg-[conic-gradient(from_0deg,transparent_0_180deg,#3b82f6_270deg,#06b6d4_360deg)]" />
+                        </motion.div>
+                        <div className="absolute inset-[2.5px] rounded-[13.5px] bg-slate-100 dark:bg-slate-950 z-10 overflow-hidden">
+                          <Image
+                            src={member.image}
+                            alt={member.name}
+                            fill
+                            className="object-cover object-top transition-transform duration-500 group-hover/member:scale-105"
+                          />
+                        </div>
                       </div>
                       <div className="sm:col-span-7 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
