@@ -14,7 +14,7 @@ const projectTypes = [
   {
     id: "ai-agents",
     title: "AI Agents & 24/7 Customer Support",
-    desc: "AI assistants handling customer support, internal knowledge, or lead triage.",
+    desc: "Autonomous agents handling customer support, internal knowledge, or lead triage.",
     icon: <Bot className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
   },
   {

@@ -10,7 +10,7 @@ import { COMPANY_INFO } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Solutions | AI Agents, AI Automation, Web Development & AI Integration",
   description:
-    "Explore ZENIVIXON's core services: AI customer support agents, workflow automation, custom software and web development, and system integration.",
+    "Explore ZENIVIXON's core AI solutions: Autonomous AI Agents & Customer Support, Intelligent Workflow Automation, Custom Software & Web Development, and Enterprise AI Integration.",
 };
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -25,8 +25,8 @@ export default function SolutionsPage() {
     <>
       <PageHeader
         badge="SOLUTIONS OVERVIEW"
-        title="Practical AI & Software Systems Built for Business."
-        description="Four focused areas: 24/7 AI support agents, workflow automation, custom web and desktop software, and integrations with your existing tools."
+        title="Practical AI & Software Systems Engineered for Business."
+        description="We focus on four core pillars: 24/7 AI customer support agents, intelligent workflow automation, modern web and custom software development, and seamless enterprise system integration."
         breadcrumbs={[{ label: "Solutions" }]}
       />
 

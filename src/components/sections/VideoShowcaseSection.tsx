@@ -10,10 +10,10 @@ import { PROJECTS_DATA } from "@/data/projects";
 import { getYoutubeEmbedUrl } from "@/lib/utils";
 
 const features = [
-  { icon: <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "AI Support & Task Agents" },
-  { icon: <Cpu className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "Workflow Automation" },
-  { icon: <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "Web & Desktop Software" },
-  { icon: <Network className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "RAG Search & CRM Sync" },
+  { icon: <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "AI Agents & Autonomous Loops" },
+  { icon: <Cpu className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "Intelligent Workflow Automation" },
+  { icon: <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "Modern Web & SaaS Development" },
+  { icon: <Network className="w-4 h-4 text-blue-600 dark:text-blue-400" />, text: "Enterprise Vector RAG & CRM Sync" },
 ];
 
 export function VideoShowcaseSection() {
@@ -84,13 +84,13 @@ export function VideoShowcaseSection() {
           transition={{ duration: 0.45, ease: [0.17, 0.55, 0.55, 1] }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-heading mb-3">
-            Recorded Walkthroughs
+            Live System Demonstrations
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight mb-4">
             See ZENIVIXON In Action
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-            Watch recorded demos of our desktop AI workstation, web platform, and inbound workflow pipeline running live.
+            Watch real-time live demonstrations of our deployed systems — explore our desktop AI workstations, enterprise web platforms, semantic RAG pipelines, and autonomous swarms operating in production.
           </p>
         </motion.div>
 

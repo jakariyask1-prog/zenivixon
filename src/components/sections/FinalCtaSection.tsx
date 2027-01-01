@@ -34,7 +34,7 @@ export function FinalCtaSection() {
             </h2>
 
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed font-normal">
-              Share the manual task, slow handoff, or tool gap slowing your team down. You do not need to pick models or frameworks first. We will review the workflow and suggest a practical build plan.
+              You don&apos;t need to figure out the AI models, frameworks, or architecture first. Simply tell us your operational challenge, workflow bottleneck, or automation goal—we will design the right system for you.
             </p>
           </div>
 
@@ -42,7 +42,7 @@ export function FinalCtaSection() {
           <div className="rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 md:p-10 shadow-sm max-w-3xl mx-auto transition-colors duration-300">
             <form onSubmit={handleQuickSubmit} className="space-y-4">
               <label htmlFor="problem-input" className="block text-sm font-bold text-[#0F172A] dark:text-white font-heading">
-                Describe your workflow or project idea:
+                Describe your business bottleneck, manual process, or AI idea:
               </label>
               <div className="relative">
                 <textarea
@@ -50,7 +50,7 @@ export function FinalCtaSection() {
                   rows={3}
                   value={problemSummary}
                   onChange={(e) => setProblemSummary(e.target.value)}
-                  placeholder="e.g. Our operations team spends 20 hours a week extracting supplier invoice line items and entering them into NetSuite..."
+                  placeholder="e.g. Our operations team spends 20 hours a week extracting supplier invoice line items and manually entering them into NetSuite..."
                   className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-4 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition-all resize-none font-sans"
                 />
               </div>
@@ -58,7 +58,7 @@ export function FinalCtaSection() {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                  <span>We review your note and reply with a realistic implementation plan.</span>
+                  <span>We evaluate requirements &amp; respond with a practical architecture plan.</span>
                 </div>
                 <Button
                   type="submit"
@@ -83,7 +83,7 @@ export function FinalCtaSection() {
                 external
                 icon={<MessageSquare className="w-4 h-4" />}
                 iconPosition="left"
-                className="w-full sm:w-auto text-sm px-6 py-3.5 font-semibold"
+                className="w-full sm:w-auto text-sm px-6 py-3.5 shadow-md shadow-emerald-600/20 font-semibold"
               >
                 Chat on WhatsApp Business
               </Button>

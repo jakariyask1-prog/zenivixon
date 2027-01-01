@@ -11,7 +11,7 @@ import { COMPANY_INFO } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Insights & Technical Perspectives | Practical AI Engineering",
   description:
-    "Practical articles, technical notes, and guides on building AI support agents, document pipelines, and RAG search systems.",
+    "Practical articles, engineering breakdowns, and architectural guides on deploying autonomous AI agents, enterprise workflow automation, and custom RAG systems.",
 };
 
 export default function InsightsPage() {
@@ -19,8 +19,8 @@ export default function InsightsPage() {
     <>
       <PageHeader
         badge="ENGINEERING INSIGHTS"
-        title="Practical Notes on Applied AI."
-        description="Straightforward write-ups on agent design, document parsing pipelines, voice latency, and integrating search into existing tools."
+        title="Practical Perspectives on Enterprise AI."
+        description="Clear, hype-free analyses on autonomous agent architectures, intelligent document processing pipelines, and enterprise integration patterns."
         breadcrumbs={[{ label: "Insights" }]}
       />
 
@@ -29,7 +29,7 @@ export default function InsightsPage() {
           {INSIGHTS_DATA.map((article) => (
             <div
               key={article.slug}
-              className="rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200/90 dark:border-slate-800/90 shadow-xs p-7 sm:p-8 flex flex-col justify-between premium-card-hover group"
+              className="rounded-3xl bg-white dark:bg-[#0b1120] border border-slate-200/90 dark:border-slate-800/90 shadow-sm p-7 sm:p-8 flex flex-col justify-between hover:border-blue-400/80 dark:hover:border-blue-600/80 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">

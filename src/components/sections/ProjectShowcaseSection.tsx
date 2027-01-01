@@ -54,13 +54,13 @@ export function ProjectShowcaseSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-heading">
-              Selected Projects
+              Flagship Production Systems
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight">
-              Built Systems. Practical Results.
+              Technical Proof. Real Business Results.
             </h2>
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-              Browse working software and automation projects, including our desktop app Jakariya AI Studio and live web tools.
+              We prove our capabilities through concrete, production-grade systems. Explore our flagship AI agents, autonomous pipelines, and enterprise software operating in live environments.
             </p>
           </div>
           <Button
@@ -260,7 +260,7 @@ export function ProjectShowcaseSection() {
                 <div className="flex items-center gap-2">
                   <PlayCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                   <h4 className="text-base font-bold text-[#0F172A] dark:text-white font-heading">
-                    {activeVideo.title}: System Demo
+                    {activeVideo.title} — System Demo
                   </h4>
                 </div>
                 <button

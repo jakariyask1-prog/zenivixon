@@ -80,10 +80,10 @@ export default async function SolutionPage({ params }: Props) {
 
   const getSolutionTitle = () => {
     switch (slug) {
-      case "ai-agents": return "Validated, Tool-Using Support Agents";
-      case "ai-automation": return "Document & Event Pipelines";
-      case "ai-integration": return "Clean API Adapters & Embedded AI";
-      case "software-web-development": return "Full-Stack Web Engineering + Embedded AI";
+      case "ai-agents": return "Deterministic, Tool-Augmented Agent Swarms";
+      case "ai-automation": return "Semantic Document & Event Pipelines";
+      case "ai-integration": return "Seamless API Adapters & Embedded AI";
+      case "software-web-development": return "Full-Stack Modern Web Engineering + Embedded AI";
       default: return "The Zenivixon Approach";
     }
   };

@@ -29,8 +29,8 @@ const comparisonData = [
   },
   {
     feature: "AI Architecture Safety",
-    legacy: "Unchecked chat wrappers that guess answers",
-    zenivixon: "Schema validation and safe escalation paths",
+    legacy: "Generic chat wrappers that hallucinate",
+    zenivixon: "Deterministic guardrails & schema validation",
   },
   {
     feature: "Software Stack Integration",
@@ -39,8 +39,8 @@ const comparisonData = [
   },
   {
     feature: "Pricing Model",
-    legacy: "Open-ended hourly billing & change fees",
-    zenivixon: "Clear milestone-based pricing",
+    legacy: "Bloated hourly billing & change fees",
+    zenivixon: "Clear, transparent milestone-based pricing",
   },
 ];
 
@@ -50,42 +50,42 @@ const reasons = [
     badge: "NO MIDDLEMEN",
     icon: <MessageCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "You collaborate directly with the engineers writing and deploying your system, keeping decisions fast and feedback unambiguous.",
+      "You collaborate directly with the AI architects and senior engineers building your system. No non-technical account managers, no communication bottlenecks, and zero outsourcing.",
   },
   {
     title: "7-Day Pilot",
     badge: "EVALUATION PILOT",
     icon: <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "Start with a focused pilot before committing to a larger build. We ship a working prototype on your real workflow in 7 days.",
+      "Start with a focused pilot before committing to a larger implementation. We deploy a working proof-of-concept on your actual workflow in 7 days.",
   },
   {
-    title: "Fast Production Delivery",
+    title: "Rapid Production Delivery",
     badge: "FAST EXECUTION",
     icon: <Zap className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "Clean modular code and small iterations let us put working tools in your team's hands in weeks rather than months.",
+      "Using clean modular architectures and disciplined engineering pipelines, we deliver production-ready systems in weeks rather than months of planning overhead.",
   },
   {
     title: "Grounded & Validated AI",
-    badge: "VALIDATED",
+    badge: "DETERMINISTIC",
     icon: <Wrench className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "Every automation uses strict Pydantic schemas, restricted tool permissions, and clear human escalation rules for reliable daily operation.",
+      "We don't build toys or naive wrappers. We engineer deterministic systems with strict Pydantic schemas, isolated sandboxes, and human-in-the-loop escalation paths for mission-critical reliability.",
   },
   {
     title: "Works With Your Existing Stack",
     badge: "NO MIGRATIONS",
     icon: <Sliders className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "Lightweight API adapters connect automations straight into your current CRM, ERP, databases, and internal dashboards.",
+      "No costly platform replacements. Our lightweight API adapters seamlessly embed AI agents and automations directly into your current CRM, ERP, databases, and internal tools.",
   },
   {
-    title: "Outcome-Focused Scope",
-    badge: "CLEAR SCOPE",
+    title: "Focused Problem-First Alignment",
+    badge: "MEASURABLE ROI",
     icon: <Target className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     description:
-      "Each milestone tracks something concrete: hours saved, fewer manual mistakes, or faster customer response turnaround.",
+      "Every line of code is tied to a measurable business outcome—reclaiming staff hours, eliminating processing errors, and accelerating response turnaround.",
   },
 ];
 
@@ -99,10 +99,10 @@ export function WhyZenivixonSection() {
             The ZENIVIXON Advantage
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight">
-            Why Businesses Choose Us Over Legacy Agencies.
+            Why Forward-Thinking Businesses Choose Us Over Legacy Agencies.
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-            Traditional agencies add account managers, retainers, and long discovery phases. With ZENIVIXON, you work straight with a lean engineering team focused on shipping.
+            Large traditional agencies carry massive overhead, bloated retainers, and layers of corporate bureaucracy. ZENIVIXON gives you an agile, focused AI engineering team that executes with speed and precision.
           </p>
         </div>
 
@@ -167,10 +167,10 @@ export function WhyZenivixonSection() {
         <div className="space-y-6">
           <div className="space-y-2">
             <h3 className="text-2xl font-bold text-[#0F172A] dark:text-white font-heading">
-              Six Ways We Keep Projects Simple
+              Our 6 Core Engineering Pillars
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              How we work on software and automation systems day to day.
+              Why fast-growing companies trust ZENIVIXON with mission-critical systems.
             </p>
           </div>
 

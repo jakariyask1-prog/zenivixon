@@ -31,7 +31,7 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
   const [messages, setMessages] = useState<{ role: string; content: string }[]>([
     {
       role: "assistant",
-      content: "Hi! Ask me about our services, past projects, or share a workflow you want to automate.",
+      content: "Hello! I am the ZENIVIXON AI Consultant. How can I help you automate or grow your business today?",
     },
   ]);
   
@@ -92,7 +92,7 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
     setMessages([
       {
         role: "assistant",
-        content: "Hi! Ask me about our services, past projects, or share a workflow you want to automate.",
+        content: "Hello! I am the ZENIVIXON AI Consultant. How can I help you automate or grow your business today?",
       },
     ]);
     setSessionId("session_" + Math.random().toString(36).substring(2, 10));

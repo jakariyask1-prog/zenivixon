@@ -7,41 +7,41 @@ import { StaggerContainer, StaggerItem } from "@/components/ui/StaggerContainer"
 const pathways = [
   {
     problem: "Customer Support Delays",
-    problemDesc: "High inquiry volumes, slow reply times, and repetitive tier-1 tickets taking over your team's day.",
+    problemDesc: "High inquiry volumes, delayed response times, and repetitive tier-1 customer tickets straining your support team.",
     solution: "AI Customer Support Agents",
-    solutionDesc: "Support assistants that look up records, answer common questions, and hand edge cases to your staff.",
-    value: "Faster First Replies",
-    valueDesc: "Consistent answers around the clock with clean escalation to a human teammate.",
+    solutionDesc: "Autonomous, tool-using support agents resolving routine inquiries, querying records, and routing edge cases 24/7.",
+    value: "24/7 Instant Resolution",
+    valueDesc: "Sub-minute response times, zero missed inquiries, and automatic escalation to human staff.",
     icon: <Headphones className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     link: "/solutions/ai-agents",
   },
   {
     problem: "Repetitive Manual Work",
-    problemDesc: "Staff spends hours pulling data from documents, retyping invoices, updating sheets, and syncing CRMs.",
-    solution: "Workflow Automation",
-    solutionDesc: "Document parsing pipelines, schema validation checks, and webhook automations that run in the background.",
-    value: "Less Manual Entry",
-    valueDesc: "Cuts repetitive copy-pasting and keeps records consistent across systems.",
+    problemDesc: "Staff spends hours manually extracting document data, retyping invoices, processing spreadsheets, and updating CRMs.",
+    solution: "AI Workflow Automation",
+    solutionDesc: "Deterministic extraction pipelines, automated schema validations, and webhook-driven event workflows.",
+    value: "Operational Efficiency",
+    valueDesc: "Eliminates manual rekeying, reduces cycle time from hours to seconds, and cuts operational friction.",
     icon: <RefreshCw className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     link: "/solutions/ai-automation",
   },
   {
-    problem: "Legacy or Custom Web Needs",
-    problemDesc: "You need fast, dependable web apps, client portals, or internal dashboards with practical AI features built in.",
-    solution: "Web & Product Engineering",
-    solutionDesc: "Next.js and React applications, dashboards, and embedded assistants designed for daily use.",
-    value: "Built for Real Use",
-    valueDesc: "Accessible layouts, quick page loads, and maintainable TypeScript codebases.",
+    problem: "Legacy / Custom Web Needs",
+    problemDesc: "Businesses need modern, responsive web applications, client portals, and SaaS interfaces with native AI capabilities.",
+    solution: "Modern Web & AI Development",
+    solutionDesc: "High-performance Next.js/React web applications, interactive dashboards, and custom embedded AI copilots.",
+    value: "High-Performance Growth",
+    valueDesc: "Fast web performance, accessible design, and reliable interactive user experiences.",
     icon: <Globe className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     link: "/solutions/software-web-development",
   },
   {
-    problem: "Disconnected Tools",
-    problemDesc: "Company knowledge stays scattered across databases, shared drives, legacy apps, and SaaS dashboards.",
-    solution: "System Integration & RAG",
-    solutionDesc: "API connectors, semantic search layers, and small backend services linked to what you already run.",
-    value: "Works With Current Stack",
-    valueDesc: "Connects existing tools without forcing a risky platform migration.",
+    problem: "Disconnected Tech Stacks",
+    problemDesc: "Valuable company data remains trapped across isolated databases, legacy software, and disparate cloud tools.",
+    solution: "AI System Integration & RAG",
+    solutionDesc: "Clean API adapters, custom vector retrieval (RAG) layers, and microservices connecting AI into existing tools.",
+    value: "Unified Intelligence",
+    valueDesc: "Connects your software ecosystem with zero platform disruption or expensive rip-and-replace.",
     icon: <Unplug className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
     link: "/solutions/ai-integration",
   },
@@ -54,13 +54,13 @@ export function WhatWeDoSection() {
         {/* Section Header */}
         <div className="max-w-3xl space-y-3 mb-12 md:mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400 font-heading">
-            What We Build
+            AI for Real Business
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight">
             Turn AI Into an Advantage.
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-            Every project begins with a concrete bottleneck, turning manual work into dependable web software and automated workflows.
+            We don&apos;t build AI for hype or novelty. We solve concrete operational bottlenecks by converting business challenges into practical, reliable, and automated AI web systems.
           </p>
         </div>
 
@@ -139,10 +139,10 @@ export function WhatWeDoSection() {
               Core Services &bull; Practical Execution
             </p>
             <h4 className="text-xl font-bold text-[#0F172A] dark:text-white font-heading">
-              Web Development, Workflow Automation, Support Agents &amp; Integrations.
+              Web Development + AI Automation + AI Customer Support + Custom Integration.
             </h4>
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              From full-stack client portals to backend document pipelines and customer support assistants, we build systems shaped around how your team actually works.
+              Whether you need a full-scale AI-powered web platform, automated backend workflows, or 24/7 intelligent customer support agents—we deliver deterministic systems designed around your real operational needs.
             </p>
           </div>
           <Button

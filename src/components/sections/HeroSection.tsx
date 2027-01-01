@@ -19,10 +19,10 @@ export function HeroSection() {
           </h1>
 
           <p className="hero-reveal-2 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed font-normal mx-auto">
-            ZENIVIXON builds{" "}
+            ZENIVIXON builds high-performance{" "}
             <strong className="text-[#0F172A] dark:text-slate-200 font-semibold">modern web applications</strong>,{" "}
-            <strong className="text-[#0F172A] dark:text-slate-200 font-semibold">workflow automations</strong>,{" "}
-            <strong className="text-[#0F172A] dark:text-slate-200 font-semibold">AI support agents</strong>, and custom API integrations plugged directly into your existing tools.
+            <strong className="text-[#0F172A] dark:text-slate-200 font-semibold">intelligent workflow automations</strong>,{" "}
+            <strong className="text-[#0F172A] dark:text-slate-200 font-semibold">24/7 AI customer support agents</strong>, and custom integrations that connect directly into your existing business software.
           </p>
 
           <div className="hero-reveal-3 pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
@@ -53,11 +53,11 @@ export function HeroSection() {
             </div>
             <div className="flex items-center gap-2">
               <Cpu className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-              <span>Workflow Automation</span>
+              <span>AI Workflow Automation</span>
             </div>
             <div className="flex items-center gap-2">
               <Headphones className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-              <span>24/7 Support Agents</span>
+              <span>24/7 AI Customer Support</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />

@@ -13,13 +13,13 @@
   
   <rect x="44" y="128" width="320" height="76" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
   <text x="56" y="150" fill="#1E40AF" font-family="sans-serif" font-size="12" font-weight="600">Enterprise Billing API Inquiry</text>
-  <text x="56" y="170" fill="#475569" font-family="sans-serif" font-size="11">Resolved autonomously via Stripe webhook • 1.2s</text>
+  <text x="56" y="170" fill="#475569" font-family="sans-serif" font-size="11">Resolved autonomously via Stripe webhook &bull; 1.2s</text>
   <rect x="290" y="136" width="64" height="18" rx="4" fill="#DBEAFE"/>
   <text x="296" y="149" fill="#1D4ED8" font-family="monospace" font-size="10">Auto-closed</text>
 
   <rect x="44" y="214" width="320" height="76" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
   <text x="56" y="236" fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="600">SSO SAML Authentication Error</text>
-  <text x="56" y="256" fill="#64748B" font-family="sans-serif" font-size="11">Escalated to Tier 3 Security • Context payload attached</text>
+  <text x="56" y="256" fill="#64748B" font-family="sans-serif" font-size="11">Escalated to Tier 3 Security &bull; Context payload attached</text>
   <rect x="290" y="222" width="64" height="18" rx="4" fill="#FEF3C7"/>
   <text x="296" y="235" fill="#D97706" font-family="monospace" font-size="10">Escalated</text>
 
