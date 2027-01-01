@@ -223,7 +223,7 @@ export const PROJECTS_DATA: Project[] = [
       "Redis",
       "PostgreSQL",
     ],
-    featured: true,
+    featured: false,
     image: "/images/projects/support-agent.svg",
     videoUrl: undefined,
     deliverables: [
@@ -300,7 +300,7 @@ export const PROJECTS_DATA: Project[] = [
       "NextAuth.js",
       "Vercel Edge Network",
     ],
-    featured: true,
+    featured: false,
     image: "/images/projects/client-portal.svg",
     videoUrl: undefined,
     deliverables: [

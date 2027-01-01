@@ -37,7 +37,7 @@ export function ProjectShowcaseSection() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeVideo]);
 
-  const featuredProjects = PROJECTS_DATA.filter((p) => p.featured);
+  const featuredProjects = PROJECTS_DATA.filter((p) => p.featured).slice(0, 5);
 
   const startInline = (slug: string) => {
     setInlinePlaying((prev) => ({ ...prev, [slug]: true }));
@@ -241,6 +241,27 @@ export function ProjectShowcaseSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Bottom CTA to view remaining case studies in Projects section */}
+        <div className="mt-10 sm:mt-12 rounded-2xl bg-slate-50/90 dark:bg-[#0b1120] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white font-heading">
+              Showing Top {featuredProjects.length} Flagship Systems
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Explore all {PROJECTS_DATA.length} production systems, automation workflows, and RAG integrations in our portfolio.
+            </p>
+          </div>
+          <Button
+            variant="primary"
+            size="md"
+            href="/projects"
+            icon={<ArrowRight className="w-4 h-4" />}
+            className="shrink-0 font-semibold shadow-md shadow-blue-600/20"
+          >
+            {`Explore All ${PROJECTS_DATA.length} Projects`}
+          </Button>
         </div>
 
         {/* Video Player Modal */}
