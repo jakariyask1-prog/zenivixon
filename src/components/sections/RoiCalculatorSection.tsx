@@ -9,7 +9,6 @@ import {
   Calculator,
   TrendingUp,
   Clock,
-  Zap,
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
@@ -55,7 +54,7 @@ export function RoiCalculatorSection() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12 md:mb-14">
           <Badge variant="emerald" size="sm" className="font-semibold text-xs tracking-widest gap-1.5">
-            <Calculator className="w-3.5 h-3.5 animate-pulse" />
+            <Calculator className="w-3.5 h-3.5" />
             ROI & SAVINGS CALCULATOR
           </Badge>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-heading leading-tight">
@@ -233,7 +232,7 @@ export function RoiCalculatorSection() {
 
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-1">
                   <div className="text-slate-400 text-xs flex items-center gap-1.5">
-                    <Zap className="w-3.5 h-3.5 text-yellow-400" /> Staff Capacity Boost
+                    Staff Capacity Boost
                   </div>
                   <div className="text-2xl font-bold font-heading text-white">
                     +{calculations.fteEquivalent} <span className="text-xs text-slate-400 font-normal">FTEs</span>

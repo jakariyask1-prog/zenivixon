@@ -7,7 +7,6 @@ import {
   Activity,
   Server,
   ShieldCheck,
-  Zap,
   Cpu,
   Wifi,
   CheckCircle2,
@@ -272,7 +271,7 @@ export function GlobalSystemTelemetrySection() {
               <div className="p-4 rounded-2xl bg-slate-900 text-white border border-blue-500/30 space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-slate-400 flex items-center gap-1.5">
-                    <Activity className="w-4 h-4 text-cyan-400 animate-pulse" />
+                    <Activity className="w-4 h-4 text-cyan-400" />
                     Live Pulse Telemetry Stream:
                   </span>
                   <strong className="text-cyan-400 font-bold">
@@ -355,8 +354,7 @@ export function GlobalSystemTelemetrySection() {
                   </div>
                 </div>
 
-                <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 flex items-center gap-1.5 animate-pulse">
-                  <Zap className="w-3 h-3 fill-current" />
+                <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 flex items-center gap-1.5">
                   ONLINE
                 </span>
               </div>

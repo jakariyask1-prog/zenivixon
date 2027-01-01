@@ -646,7 +646,7 @@ export function EngineeringStackSection() {
             </div>
 
             <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 bg-white/80 dark:bg-slate-900/60 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 shadow-sm text-[11px] font-medium">
-              <Move className="w-3.5 h-3.5 text-blue-500 animate-pulse" />
+              <Move className="w-3.5 h-3.5 text-blue-500" />
               <span>Drag nodes or click categories to explore connections</span>
             </div>
           </div>

@@ -1,12 +1,12 @@
 import React from "react";
-import { Database, Triangle, Hexagon, Network, Workflow, MessageCircle, Mail, Users, Zap, Plug, ShieldCheck } from "lucide-react";
+import { Database, Triangle, Hexagon, Network, Workflow, MessageCircle, Mail, Users, Plug, ShieldCheck } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const integrationsData = [
   {
     category: "AI & Compute",
     title: "Intelligence & Infra",
-    badge: { text: "Pay per use • your account", icon: <Zap className="w-3.5 h-3.5 text-yellow-500" /> },
+    badge: { text: "Pay per use • your account", icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> },
     tools: [
       {
         name: "OpenAI / Claude",

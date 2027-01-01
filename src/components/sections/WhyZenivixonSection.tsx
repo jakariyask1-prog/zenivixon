@@ -213,7 +213,7 @@ export function WhyZenivixonSection() {
         {/* 🛡️ Risk Reversal Bottom Banner */}
         <div data-aos="fade-up" className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden premium-card-hover">
           <div className="space-y-2 text-center md:text-left z-10">
-            <span className="text-xs font-bold uppercase tracking-widest font-heading px-3 py-1 rounded-full bg-white/20 border border-white/30 inline-block animate-pulse">
+            <span className="text-xs font-bold uppercase tracking-widest font-heading px-3 py-1 rounded-full bg-white/20 border border-white/30 inline-block">
               Zero Commitment • Free Assessment
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold font-heading">

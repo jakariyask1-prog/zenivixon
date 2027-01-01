@@ -294,7 +294,7 @@ export function CentralAiPipelineSection() {
                 {/* Concentric Glow Halo */}
                 <div className="absolute inset-0 bg-radial-gradient from-blue-500/10 via-transparent to-transparent pointer-events-none" />
 
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white mx-auto mb-3 shadow-lg shadow-blue-500/30 animate-pulse">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white mx-auto mb-3 shadow-lg shadow-blue-500/30">
                   <Cpu className="w-7 h-7" />
                 </div>
 

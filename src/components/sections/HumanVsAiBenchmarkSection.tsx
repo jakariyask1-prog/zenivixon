@@ -6,7 +6,6 @@ import {
   DollarSign,
   ShieldAlert,
   ShieldCheck,
-  Zap,
   TrendingDown,
   CheckCircle2,
   XCircle,
@@ -305,7 +304,7 @@ export function HumanVsAiBenchmarkSection() {
         {/* Live Race Replay Bar */}
         <div className="max-w-4xl mx-auto mb-8 p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono">
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 text-center sm:text-left">
-            <Activity className="w-4 h-4 text-blue-500 animate-pulse shrink-0" />
+            <Activity className="w-4 h-4 text-blue-500 shrink-0" />
             <span className="text-[11px] sm:text-xs">
               LIVE RACE SIMULATION: <strong>1,000 Production Workload Units</strong>
             </span>
@@ -506,8 +505,7 @@ export function HumanVsAiBenchmarkSection() {
                       </div>
                     </div>
 
-                    <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm shadow-emerald-500/30 flex items-center gap-1.5 animate-pulse">
-                      <Zap className="w-3 h-3 fill-current" />
+                    <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm shadow-emerald-500/30 flex items-center gap-1.5">
                       100x VELOCITY
                     </span>
                   </div>

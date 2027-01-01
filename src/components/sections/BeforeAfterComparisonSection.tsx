@@ -9,7 +9,6 @@ import {
   XCircle,
   CheckCircle2,
   AlertTriangle,
-  Zap,
   ArrowRight,
   Bot,
   FileSpreadsheet,
@@ -322,7 +321,7 @@ export function BeforeAfterComparisonSection() {
                   <div className="flex items-center justify-between border-b border-white/10 pb-4">
                     <div className="space-y-1">
                       <span className="text-[11px] font-bold tracking-widest uppercase text-emerald-400 font-mono flex items-center gap-1.5">
-                        <Zap className="w-3.5 h-3.5 text-emerald-400" /> ZENIVIXON Autonomous Workflow
+                        ZENIVIXON Autonomous Workflow
                       </span>
                       <h3 className="text-xl font-bold text-white font-heading">
                         {current.after.title}

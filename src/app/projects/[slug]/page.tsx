@@ -298,7 +298,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {downloadItems.length > 0 && (
               <div className="p-6 rounded-2xl bg-white dark:bg-[#0b1120] border-2 border-blue-500/40 dark:border-blue-500/50 shadow-md space-y-4 text-center">
                 <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
-                  <Download aria-hidden="true" className="w-6 h-6 animate-bounce" />
+                  <Download aria-hidden="true" className="w-6 h-6" />
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-[#0F172A] dark:text-white font-heading">

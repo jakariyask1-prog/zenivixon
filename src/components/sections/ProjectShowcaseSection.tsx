@@ -160,7 +160,7 @@ export function ProjectShowcaseSection() {
                     className="mt-4 flex items-center gap-2 text-xs text-blue-600 dark:text-blue-400 font-semibold cursor-pointer"
                     onClick={() => startInline(project.slug)}
                   >
-                    <PlayCircle className="w-4 h-4 animate-pulse" />
+                    <PlayCircle className="w-4 h-4" />
                     <span>Live Video Demonstration Ready (Click to Play)</span>
                   </div>
                 )}
@@ -289,7 +289,7 @@ export function ProjectShowcaseSection() {
                     <div className="relative z-20 flex flex-col items-center gap-3 p-4 text-center">
                       <div className="relative">
                         <div className="w-12 h-12 rounded-full border-2 border-blue-500/20 border-t-blue-500 animate-spin" />
-                        <PlayCircle className="w-6 h-6 text-blue-400 absolute inset-0 m-auto animate-pulse" />
+                        <PlayCircle className="w-6 h-6 text-blue-400 absolute inset-0 m-auto" />
                       </div>
                       <div className="space-y-1">
                         <p className="text-xs sm:text-sm font-bold text-white font-heading tracking-wide">
@@ -324,7 +324,7 @@ export function ProjectShowcaseSection() {
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-white text-center p-8">
                     <div className="space-y-3">
-                      <PlayCircle className="w-12 h-12 text-blue-400 mx-auto animate-pulse" />
+                      <PlayCircle className="w-12 h-12 text-blue-400 mx-auto" />
                       <p className="text-sm font-semibold">Live System Demonstration</p>
                       <a
                         href={activeVideo.url}

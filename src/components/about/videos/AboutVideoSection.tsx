@@ -9,7 +9,6 @@ import {
   ArrowUpRight,
   Video as VideoIcon,
   MessageSquare,
-  Crown,
   Cpu,
   Layers,
 } from "lucide-react";
@@ -91,7 +90,7 @@ export function AboutVideoSection() {
           </span>
           {ABOUT_VIDEOS.map((item) => {
             const getIcon = () => {
-              if (item.category === "Founder & CEO") return <Crown className="w-3.5 h-3.5 text-amber-500" />;
+              if (item.category === "Founder & CEO") return <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />;
               if (item.category === "Co-Founder") return <Cpu className="w-3.5 h-3.5 text-cyan-500" />;
               return <Layers className="w-3.5 h-3.5 text-blue-500" />;
             };

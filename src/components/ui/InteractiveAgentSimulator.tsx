@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Cpu,
   Database,
-  Zap,
   Clock,
   ShieldCheck,
   TrendingUp,
@@ -633,7 +632,6 @@ export function InteractiveAgentSimulator() {
             {/* Live Metrics Pills */}
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 shadow-xs">
-                <Zap className="w-3.5 h-3.5 text-emerald-500" />
                 {scenario.outputPreview.speed}
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 shadow-xs">
