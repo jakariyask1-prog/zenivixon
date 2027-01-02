@@ -448,14 +448,14 @@ export function AboutContent() {
             </div>
 
             {/* Department Filter Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-fit">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-fit max-w-full">
               {departments.map((dept) => {
                 const isSelected = selectedDept === dept;
                 return (
                   <button
                     key={dept}
                     onClick={() => setSelectedDept(dept)}
-                    className={`relative px-4 py-2 text-xs font-heading font-semibold rounded-xl transition-all duration-200 ${
+                    className={`relative px-3.5 py-2 text-xs font-heading font-semibold rounded-xl whitespace-nowrap transition-all duration-200 cursor-pointer ${
                       isSelected
                         ? "text-white shadow-sm"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"

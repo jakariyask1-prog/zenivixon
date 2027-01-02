@@ -66,7 +66,7 @@ export function ProjectsCatalog() {
       {/* 🌟 Segmented Luxury Category Filter Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800/80 pb-5 sm:pb-6">
         <div
-          className="w-full sm:w-auto min-w-0 max-w-full flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none no-scrollbar touch-pan-x"
+          className="w-full sm:w-auto min-w-0 max-w-full flex items-center gap-2 overflow-x-auto snap-x scroll-px-3 pb-2 sm:pb-0 scrollbar-none no-scrollbar touch-pan-x"
           role="tablist"
           aria-label="Project Categories"
         >
@@ -79,7 +79,7 @@ export function ProjectsCatalog() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(cat.value)}
-                className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all duration-200 shrink-0 flex items-center gap-2 cursor-pointer ${
+                className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all duration-200 shrink-0 snap-start flex items-center gap-2 cursor-pointer ${
                   isActive
                     ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30 ring-2 ring-blue-500/40"
                     : "bg-white dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60"
@@ -161,7 +161,7 @@ export function ProjectsCatalog() {
                         e.stopPropagation();
                         openVideo({ title: project.title, url: project.videoUrl!, image: project.image });
                       }}
-                      className="pointer-events-auto px-2.5 py-1 rounded-full bg-blue-600/90 hover:bg-blue-600 text-white backdrop-blur-md border border-blue-400/30 text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-md shadow-blue-600/30 transition-transform active:scale-95 cursor-pointer"
+                      className="pointer-events-auto px-2.5 py-1 rounded-full bg-blue-600/90 hover:bg-blue-600 text-white backdrop-blur-md border border-blue-400/30 text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-md shadow-blue-600/30 transition-transform active:scale-95 cursor-pointer"
                       title="Watch live system demonstration"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
@@ -204,7 +204,11 @@ export function ProjectsCatalog() {
                 {project.status && (
                   <span className="text-[10.5px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 shrink-0 ml-2">
                     <CheckCircle2 className="w-3 h-3 shrink-0" />
-                    <span>{project.status.split(" ")[0]} Active</span>
+                    <span>
+                      {project.status.split(" ")[0] === "Active"
+                        ? "Active System"
+                        : `${project.status.split(" ")[0]} Active`}
+                    </span>
                   </span>
                 )}
               </div>

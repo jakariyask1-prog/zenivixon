@@ -23,7 +23,7 @@ export default function StartAProjectPage() {
       />
 
       {/* Quick Jump Bar for Returning/Direct Visitors */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-2 flex justify-end">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2 flex justify-end">
         <a
           href="#start-project-form"
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/80 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors shadow-xs"

@@ -113,7 +113,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     ],
   },
   {
-    slug: "the-14-day-pilot-sprint-de-risking-enterprise-ai",
+    slug: "the-7-day-pilot-sprint-de-risking-enterprise-ai",
     title: "The 7-Day Pilot Sprint: How Forward-Thinking Companies De-Risk Enterprise AI",
     summary:
       "Why months-long enterprise AI proofs-of-concept fail to deliver value, and how ZENIVIXON's structured 7-Day Pilot Sprint validates accuracy, security guardrails, and quantifiable ROI in production environments before full commitment.",

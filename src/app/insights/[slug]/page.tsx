@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${article.title} | ZENIVIXON Insights`,
+    title: `${article.title} — Insights`,
     description: article.summary,
   };
 }

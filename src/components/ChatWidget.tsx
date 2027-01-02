@@ -439,19 +439,19 @@ export default function ChatWidget({ apiUrl }: ChatWidgetProps = {}) {
               </svg>
             </div>
 
-            <div className="relative h-5 min-w-[126px] sm:min-w-[142px] overflow-hidden flex items-center">
-              <AnimatePresence mode="wait" initial={false}>
+            <div className="relative h-5 min-w-[132px] sm:min-w-[148px] overflow-hidden flex items-center">
+              <AnimatePresence initial={false}>
                 <motion.span
                   key={fabLabels[fabLabelIndex]}
                   initial={shouldReduceMotion ? false : { y: 14, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={shouldReduceMotion ? undefined : { y: -14, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-white font-semibold text-xs sm:text-sm tracking-wide whitespace-nowrap inline-flex items-center gap-1"
+                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-y-0 left-0 !text-white font-semibold text-xs sm:text-sm tracking-wide whitespace-nowrap inline-flex items-center gap-1"
                 >
                   {fabLabels[fabLabelIndex]}
                   {fabLabelIndex === 0 && (
-                    <span className="inline-flex gap-0.5 ml-0.5">
+                    <span className="inline-flex gap-0.5 ml-0.5" aria-hidden="true">
                       <span className="animate-bounce motion-reduce:animate-none" style={{ animationDelay: "0ms" }}>.</span>
                       <span className="animate-bounce motion-reduce:animate-none" style={{ animationDelay: "150ms" }}>.</span>
                       <span className="animate-bounce motion-reduce:animate-none" style={{ animationDelay: "300ms" }}>.</span>

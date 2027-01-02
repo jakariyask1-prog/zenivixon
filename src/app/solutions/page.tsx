@@ -125,10 +125,10 @@ export default function SolutionsPage() {
         {/* Bottom CTA Box */}
         <div className="rounded-3xl bg-[#F7F9FC] dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center space-y-6 shadow-sm">
           <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white font-heading">
-            Need a custom AI architecture or software platform?
+            Need a custom AI architecture or 7-Day Pilot Sprint?
           </h3>
           <p className="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
-            Tell us about your current workflow and operational bottlenecks. We provide a structured technical assessment and implementation roadmap.
+            Tell us about your current workflow and operational bottlenecks. Start with a focused 7-Day Pilot Sprint or a structured technical assessment.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Button variant="primary" size="lg" href="/start-a-project">

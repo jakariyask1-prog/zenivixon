@@ -304,7 +304,7 @@ export function StartProjectWizard() {
 
             <div className="space-y-2">
               <label htmlFor="wizard-tools" className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                What tools or databases does your team currently use?
+                What tools or databases does your team currently use? *
               </label>
               <input
                 id="wizard-tools"
@@ -324,7 +324,7 @@ export function StartProjectWizard() {
                       const current = currentToolsValue || "";
                       if (!current.toLowerCase().includes(tool.toLowerCase())) {
                         const updated = current ? `${current}, ${tool}` : tool;
-                        setValue("currentTools", updated, { shouldDirty: true });
+                        setValue("currentTools", updated, { shouldDirty: true, shouldValidate: true });
                       }
                     }}
                     className="px-2.5 py-1 rounded-md text-xs bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"

@@ -275,19 +275,19 @@ export function HeroPlatformShowcase() {
                 </div>
               </div>
 
-              {/* Bottom: Production Stack Bar */}
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0B132B] text-white border border-slate-800 space-y-2.5">
+              {/* Bottom: Production Stack Bar (Adaptive Light/Dark) */}
+              <div className="p-4 rounded-2xl bg-slate-50/95 dark:bg-gradient-to-br dark:from-slate-900 dark:to-[#0B132B] text-[#0F172A] dark:text-white border border-slate-200/90 dark:border-slate-800 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-semibold">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-blue-700 dark:text-cyan-300 font-semibold">
                     Integrates With Your Existing Stack
                   </span>
-                  <span className="text-[10px] font-mono text-slate-400">API-First</span>
+                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">API-First</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {["Next.js 16", "LangGraph", "Qdrant RAG", "FastAPI", "n8n", "HubSpot / ERP", "PostgreSQL"].map((item) => (
                     <span
                       key={item}
-                      className="px-2.5 py-1 rounded-md bg-white/8 border border-white/10 text-[11px] font-mono text-slate-200"
+                      className="px-2.5 py-1 rounded-md bg-white dark:bg-white/8 border border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-700 dark:text-slate-200 shadow-2xs dark:shadow-none"
                     >
                       {item}
                     </span>

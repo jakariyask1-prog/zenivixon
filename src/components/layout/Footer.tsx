@@ -197,7 +197,7 @@ export function Footer() {
                   { label: "About ZENIVIXON", href: "/about" },
                   { label: "Projects & Case Studies", href: "/projects" },
                   { label: "Engineering Insights", href: "/insights" },
-                  { label: "Corporate Registrations", href: "/about" },
+                  { label: "Corporate Registrations", href: "/about#corporate-registrations" },
                   { label: "Careers & Open Roles", href: "/contact?subject=Careers%20%26%20Open%20Engineering%20Roles" },
                   { label: "Contact Us", href: "/contact" },
                 ].map((item) => (

@@ -75,8 +75,8 @@ export const SOLUTIONS_DATA: SolutionPillar[] = [
       },
       {
         step: "04",
-        title: "Controlled Pilot & Deployment",
-        description: "Deploy in shadow mode with real data, verify accuracy thresholds, and scale to full production.",
+        title: "7-Day Pilot Sprint & Deployment",
+        description: "Validate with a 7-day pilot in shadow mode using real data, verify accuracy thresholds, and scale to full production.",
       },
     ],
   },

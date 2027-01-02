@@ -13,7 +13,7 @@ export const PROJECTS_DATA: Project[] = [
     problem:
       "Enterprises and technical power users face severe vendor lock-in, cloud data privacy risks, fragmented AI subscriptions, lack of autonomous multi-step execution tools, and high recurring API fees across disconnected web tools.",
     solution:
-      "Engineered an offline-capable desktop AI workstation combining 16 premier AI cloud & local engines (Google Gemini 3.8/3.6, Groq 300+ tok/s, DeepSeek R1, Claude 3.7, Ollama 100% offline), an autonomous ReAct agent with 12 secure tools, live voice with barge-in interruption & voice cloning, AST security sandbox, and ReportLab bilingual document publishing.",
+      "Engineered an offline-capable desktop AI workstation combining 16 premier AI cloud & local engines (Google Gemini 2.5/2.0, Groq 300+ tok/s, DeepSeek R1, Claude 3.7, Ollama 100% offline), an autonomous ReAct agent with 12 secure tools, live voice with barge-in interruption & voice cloning, AST security sandbox, and ReportLab bilingual document publishing.",
     valueDelivered: [
       "Zero Vendor Lock-In: 16 premier engines (Gemini, Claude, Groq 300+ tok/s, DeepSeek, Ollama 100% offline)",
       "Autonomous ReAct Agent Loop: 12 built-in sandboxed tools with AST security & 1-click Auto Run flow",
@@ -25,7 +25,7 @@ export const PROJECTS_DATA: Project[] = [
     technologies: [
       "Python 3.11+",
       "PySide6 (Qt6)",
-      "Google Gemini 3.8 / 3.6",
+      "Google Gemini 2.5 / 2.0",
       "Groq LPU (300+ tok/s)",
       "DeepSeek R1 / V3",
       "Anthropic Claude 3.7",

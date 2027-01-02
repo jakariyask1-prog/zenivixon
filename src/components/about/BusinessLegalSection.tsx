@@ -77,7 +77,7 @@ export function BusinessLegalSection() {
   };
 
   return (
-    <section className="space-y-12">
+    <section id="corporate-registrations" className="space-y-12 scroll-mt-28">
       <ScrollReveal direction="up">
         <div className="space-y-3">
           <Badge variant="blue" size="sm" className="font-semibold text-xs tracking-widest">
